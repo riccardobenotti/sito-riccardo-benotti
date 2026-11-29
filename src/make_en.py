@@ -11,22 +11,21 @@ foot = (SRC / 'footer_it.html').read_text()
 a = it.index('  <section id="filo"'); b = it.index('</section>', a) + len('</section>\n')
 en = it[:a] + it[b:]
 
-FILO_EN = '''
-  <section id="filo">
-    <div class="sec">
-      <h2 class="label">Daily column</h2>
-      <div class="prose">
-        <h2 class="big">Leone, <em>il filo del giorno</em></h2>
+FILO_EN = '''  <section id="filo" class="filo-sec">
+    <div class="filo-head">
+      <div>
+        <span class="label gold">Daily column</span>
+        <h2 class="filo-title">Leone, <em>il filo del giorno</em></h2>
         {{SEGNO}}
-        <p>Every day Riccardo writes a daily account of Pope Leo XIV’s news and engagements, held together by a single thread: the <i>filo del giorno</i>. The column first appears in Italian, on this site and on <a href="https://www.linkedin.com/in/riccardo-benotti-0a0534362">LinkedIn</a>, and is adapted here into English. Latest instalments:</p>
-        <ol class="filo-en">{{FILO_EN}}</ol>
-        <p><a href="/en/filo/">All instalments in English</a> · <a href="/filo/" hreflang="it">Full archive</a> (in Italian)</p>
       </div>
+      <p class="filo-intro">Every day, a reading of the news and engagements of Leo XIV, held together by a single thread. The column first appears in Italian, on this site and on <a href="https://www.linkedin.com/in/riccardo-benotti-0a0534362">LinkedIn</a>, and is adapted here into English.</p>
+      <a class="btn-archivio" href="/en/filo/">All {{N_PUNTATE_EN}} instalments in English <span aria-hidden="true">→</span></a>
     </div>
+    <ol class="filo filo-linea">{{FILO_EN}}</ol>
+    <p class="filo-more"><a href="/en/filo/">The English edition: {{N_PUNTATE_EN}} instalments</a><a href="/filo/" hreflang="it" lang="it">Italian archive: {{N_PUNTATE}} instalments</a><a href="https://www.linkedin.com/in/riccardo-benotti-0a0534362/recent-activity/all/">The column on LinkedIn</a></p>
   </section>
 '''
-k = en.index('  <section id="contatti">')
-en = en[:k] + FILO_EN + '\n' + en[k:]
+en = it[:a] + FILO_EN + it[b:]
 
 PAIRS = [
     # ids

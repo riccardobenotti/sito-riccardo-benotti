@@ -37,12 +37,14 @@ def puntata_en(p, e):
         desc += ' ' + altro
     return {**p, 'titolo_html': html.escape(titolo_txt, quote=False), 'titolo_txt': titolo_txt, 'paras': paras_html,
             'sommario': plain[0], 'descrizione': taglia(desc, 158), 'fonti': e['fonti'], 'sintesi': e.get('sintesi'),
-            'nota': e.get('nota', ''), 'url_it': p['url'], 'url': f'/en/filo/{p["slug"]}/',
+            'nota': e.get('nota', ''), 'seo': e.get('seo'), 'url_it': p['url'], 'url': f'/en/filo/{p["slug"]}/',
             'parole': len(re.sub(r'<[^>]+>', ' ', ' '.join(paras_html)).split())}
 
 
 def titolo_seo_en(p):
     pre = f'Pope Leo XIV, {data_en(p["data"])}: '
+    if p.get('seo'):
+        return pre + p['seo']
     cap = max(84 - len(pre), 30)
     t = p['titolo_txt']
     frasi = re.split(r'(?<=[.!?”"])\s+(?=[A-Z“"])', t)
@@ -236,3 +238,31 @@ def filo_en(puntate_it, EN):
 '''
     write('/en/filo/feed.xml', rss)
     return urls, punt
+
+
+def _meta_en(p):
+    foto = f'<span>Photo {html.escape(p["credito"])}</span>' if p.get('credito') else ''
+    return (f'<div class="meta">{foto}<a href="{p["url_it"]}" hreflang="it" lang="it">Read the Italian original</a>'
+            f'<a href="{p["linkedin"]}">The Italian post on LinkedIn</a></div>')
+
+
+def home_items_en(punt):
+    """Le ultime tre puntate in inglese per la home /en/, nello stile della home italiana."""
+    out = []
+    for k, p in enumerate(punt[:3]):
+        p = {**p, 'alt': 'Photo of the instalment of ' + data_en(p['data']) + ': ' + p['titolo_txt'][:150]}
+        testa = (f'<time class="mono" datetime="{p["data"]}">{data_en(p["data"])}</time>{_nome_paese_en(p)}'
+                 f'<h3><a class="tit" href="{p["url"]}">{p["titolo_html"]}</a></h3>')
+        if k == 0:
+            sint = (f'<p>{html.escape(typo(p["sintesi"]), quote=False)}</p>' if p.get('sintesi')
+                    else re.sub(r'</?(?:b|i)>', '', p['paras'][0]))
+            seguito = (f'<div class="testo">{sint}</div>'
+                       f'<details><summary>Continue reading</summary><div class="testo">{"".join(p["paras"])}</div>'
+                       f'{_fonti_en(p)}{_meta_en(p)}</details>')
+            out.append(f'\n      <li class="puntata ultima"{attr_paese(p)}>\n        {figura(p, lazy=False, grande=True)}\n        '
+                       f'<div class="corpo">{testa}</div>\n        <div class="seguito">{seguito}</div>\n      </li>')
+            continue
+        corpo = (f'<details><summary>Read the instalment</summary><div class="testo">{"".join(p["paras"])}</div>'
+                 f'{_fonti_en(p)}{_meta_en(p)}</details>')
+        out.append(f'\n      <li class="puntata"{attr_paese(p)}>\n        <div class="corpo">{testa}{corpo}</div>\n        {figura(p, lazy=True)}\n      </li>')
+    return ''.join(out) + '\n    '

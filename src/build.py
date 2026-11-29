@@ -250,8 +250,8 @@ def nav(lang, home, switch):
                 ('scritti', 'Scritti e interventi'), ('ricerca', 'Ricerca'), ('contatti', 'Contatti')]
         base, aria, sw_lab, sw_title = '/', 'Sezioni', 'EN', 'English version'
     else:
-        voci = [('profile', 'Profile'), ('books', 'Books'), ('writing', 'Writing and talks'),
-                ('research', 'Research'), ('filo', 'Daily column'), ('contact', 'Contact')]
+        voci = [('filo', 'Daily column'), ('profile', 'Profile'), ('books', 'Books'), ('writing', 'Writing and talks'),
+                ('research', 'Research'), ('contact', 'Contact')]
         base, aria, sw_lab, sw_title = '/en/', 'Sections', 'IT', 'Versione italiana'
         pre = '' if home else '/en/'
     li = ''.join(f'\n      <li><a class="link" href="{"/filo/" if (a == "filo" and not home and lang == "it") else "/en/filo/" if (a == "filo" and not home and lang == "en" and EN_MAP) else pre + "#" + a}">{t}</a></li>' for a, t in voci)
@@ -420,12 +420,9 @@ def main():
 
     # Home EN
     body = (SRC / 'body_en.html').read_text()
-    en_ult = [x for x in puntate if x['slug'] in EN_MAP][:5]
-    if en_ult:
-        ultime = ''.join(f'<li><time class="mono" datetime="{p["data"]}">{data_en(p["data"])}{bandiera(p, "en")}</time> <a href="/en/filo/{p["slug"]}/">{html.escape(typo(EN_MAP[p["slug"]]["titolo"]), quote=False)}</a></li>' for p in en_ult)
-    else:
-        ultime = ''.join(f'<li><time class="mono" datetime="{p["data"]}">{data_en(p["data"])}{bandiera(p, "en")}</time> <a href="{p["url"]}" hreflang="it" lang="it">{p["titolo_html"]}</a></li>' for p in puntate[:5])
-    body = body.replace('{{FILO_EN}}', ultime).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('en'))
+    punt_en0 = [puntata_en(x, EN_MAP[x['slug']]) for x in puntate if x['slug'] in EN_MAP]
+    body = (body.replace('{{FILO_EN}}', home_items_en(punt_en0)).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('en'))
+            .replace('{{N_PUNTATE_EN}}', str(len(punt_en0))).replace('{{N_PUNTATE}}', str(len(puntate))))
     ld = {"@context": "https://schema.org", "@graph": [{**person_ld(), "jobTitle": "Senior editor",
           "description": "Italian journalist and author, senior editor at SIR – Servizio Informazione Religiosa, the news agency of the Italian Bishops' Conference, accredited to the Holy See Press Office."}]}
     page = head('en', 'Riccardo Benotti – Journalist and author',

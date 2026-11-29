@@ -42,6 +42,8 @@ Rubrica quotidiana di Riccardo Benotti sulle notizie e gli appuntamenti di Papa 
 
 - Archivio completo: https://riccardobenotti.it/filo/
 - Feed RSS: https://riccardobenotti.it/filo/feed.xml
+- English edition (adaptation in British English, from the Italian original): https://riccardobenotti.it/en/filo/
+- English RSS feed: https://riccardobenotti.it/en/filo/feed.xml
 
 ## Pagine principali
 
