@@ -1,0 +1,238 @@
+# «Leone, il filo del giorno» in inglese: indice /en/filo/, una pagina per puntata, feed RSS.
+# Eseguito da build.py (usa le sue funzioni). I testi inglesi stanno in data/filo_en.json:
+# una voce per puntata tradotta (slug, titolo, testo, sintesi, fonti, nota). Nel testo: **grassetto** e ~~corsivo~~.
+# L'originale italiano resta il testo di riferimento: ogni pagina inglese rimanda alla pagina italiana (hreflang).
+
+INTRO_EN = ('Every day, since December 2025, a reading of the news and engagements of Pope Leo XIV, held together by a single thread: '
+            'audiences, journeys, documents, appointments, the words of the Pope and of the Holy See. The column is written by '
+            'Riccardo Benotti in Italian, where it first appears, and is published here in an English adaptation.')
+NOTA_BASE = ('English adaptation of the <a href="{it}" hreflang="it" lang="it">Italian original</a>, which remains the reference text.')
+
+LEONE_LD_EN = {"@type": "Person", "name": "Pope Leo XIV", "alternateName": ["Leo XIV", "Robert Francis Prevost"],
+               "sameAs": ["https://www.wikidata.org/wiki/Q6109517", "https://en.wikipedia.org/wiki/Pope_Leo_XIV"]}
+SERIE_EN_URL = '/en/filo/'
+
+
+def carica_en():
+    f = ROOT / 'data' / 'filo_en.json'
+    return {e['slug']: e for e in json.loads(f.read_text())} if f.exists() else {}
+
+
+def _md(s):
+    s = html.escape(typo(s), quote=False)
+    s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
+    return re.sub(r'~~(.+?)~~', r'<i>\1</i>', s)
+
+
+def puntata_en(p, e):
+    """Puntata inglese: dati della puntata italiana p (data, urn, foto, credito, paese) con i testi di e."""
+    titolo_txt = typo(e['titolo'])
+    paras = [x.strip() for x in e['testo'].split('\n') if x.strip()]
+    paras_html = [f'<p>{_md(x)}</p>' for x in paras]
+    plain = [html.unescape(re.sub(r'<[^>]+>', '', h)) for h in paras_html]
+    desc = plain[0]
+    for altro in plain[1:]:
+        if len(desc) >= 140:
+            break
+        desc += ' ' + altro
+    return {**p, 'titolo_html': html.escape(titolo_txt, quote=False), 'titolo_txt': titolo_txt, 'paras': paras_html,
+            'sommario': plain[0], 'descrizione': taglia(desc, 158), 'fonti': e['fonti'], 'sintesi': e.get('sintesi'),
+            'nota': e.get('nota', ''), 'url_it': p['url'], 'url': f'/en/filo/{p["slug"]}/',
+            'parole': len(re.sub(r'<[^>]+>', ' ', ' '.join(paras_html)).split())}
+
+
+def titolo_seo_en(p):
+    pre = f'Pope Leo XIV, {data_en(p["data"])}: '
+    cap = max(84 - len(pre), 30)
+    t = p['titolo_txt']
+    frasi = re.split(r'(?<=[.!?”"])\s+(?=[A-Z“"])', t)
+    prima = frasi[0].rstrip('.')
+    for f in frasi[1:]:
+        if len(prima) >= 30:
+            break
+        if len(prima) + 2 + len(f) <= cap + 12:
+            prima = prima + ': ' + f.rstrip('.') if not prima.endswith((':', '?', '!')) else prima + ' ' + f.rstrip('.')
+    if len(prima) >= 20:
+        t = prima
+    if len(t) > cap:
+        taglio = max((i for i in (t.rfind(sep, 0, cap + 1) for sep in (': ', '. ', ', ', ' – ', ' and ', ' but ', ' for ', ' with ')) if i >= 16), default=None)
+        t = t[:taglio] if taglio else t[:cap + 1].rsplit(' ', 1)[0]
+        parole = t.split(' ')
+        while len(parole) > 3 and re.fullmatch(r'(?i)(and|is|are|not|as|of|to|from|in|with|on|for|between|the|a|an|at|that|but|or|by)', parole[-1].strip(',;:')):
+            parole.pop()
+        t = ' '.join(parole).rstrip(',;:.–—-')
+        if t.count('“') > t.count('”'):
+            t = t.rstrip(' ,;:.–—-') + '…”'
+    return pre + t
+
+
+def _serie_ld_en():
+    return {"@type": "CreativeWorkSeries", "@id": SITE + "/en/filo/#serie", "name": SERIE, "url": SITE + "/en/filo/",
+            "inLanguage": "en", "author": {"@id": SITE + "/#riccardo-benotti"}, "about": LEONE_LD_EN,
+            "translationOfWork": {"@id": SITE + "/filo/#serie"}}
+
+
+def _nome_paese_en(p):
+    c = p.get('paese')
+    return f'<span class="paese-nome">{html.escape(PAESI[c][1])}</span>' if c else ''
+
+
+def _fonti_en(p):
+    if not p.get('fonti'):
+        return ''
+    li = ''.join(f'<li><a href="{html.escape(u)}">{html.escape(t)}</a></li>' for t, u in p['fonti'])
+    return f'<div class="fonti"><span class="label">Sources</span><ul>{li}</ul></div>'
+
+
+def _pagina_en(title, desc, path, body, graph, alt, switch, og_type='website', img=None, extra=''):
+    page = head('en', title, desc, path, alt=alt, og_type=og_type,
+                jsonld={"@context": "https://schema.org", "@graph": graph}, extra=extra)
+    page = page.replace(f'title="Leone, il filo del giorno" href="{SITE}/filo/feed.xml"', f'title="Leone, il filo del giorno (English)" href="{SITE}/en/filo/feed.xml"')
+    if img:
+        page = page.replace(f'{SITE}/img/og.jpg', f'{SITE}/img/{img}').replace(
+            '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n', '')
+    write(path, page + nav('en', False, switch) + body + footer('en') + '</body>\n</html>\n')
+
+
+def filo_en(puntate_it, EN):
+    """Genera le pagine inglesi. Restituisce l'elenco per la sitemap e le puntate inglesi (dalla più recente)."""
+    from PIL import Image
+    urls = []
+    punt = [puntata_en(p, EN[p['slug']]) for p in puntate_it if p['slug'] in EN]
+    if not punt:
+        return urls, punt
+
+    # --- indice /en/filo/
+    mesi = {}
+    for p in punt:
+        mesi.setdefault(p['data'][:7], []).append(p)
+    blocchi = ''
+    for k in sorted(mesi, reverse=True):
+        righe = ''.join(f'\n        <li><time class="mono" datetime="{p["data"]}">{data_en(p["data"])}{bandiera(p, "en")}</time><a href="{p["url"]}">{p["titolo_html"]}</a></li>' for p in mesi[k])
+        blocchi += f'''
+    <section class="mese" id="m{k}">
+      <h2>{MONTHS[int(k[5:7]) - 1]} {k[:4]}</h2>
+      <ol class="archivio filo-linea">{righe}
+      </ol>
+    </section>'''
+    bric, bld = _briciole([('Home', '/en/'), (SERIE, None)], 'Breadcrumb')
+    n_it = len(puntate_it)
+    body = f'''<div class="wrap">
+  <main class="pagina larga">
+    {bric}
+    <span class="label gold">Daily column · {len(punt)} instalments in English</span>
+    <h1>Leone, <em>il filo del giorno</em></h1>
+    {SEGNO}
+    <p class="intro">{html.escape(INTRO_EN)} <a href="{LINKEDIN}">Follow it on LinkedIn</a> or with the <a href="/en/filo/feed.xml">RSS feed</a>.</p>
+    <p class="ultima-p"><span class="label">In Italian</span> <a href="/filo/" hreflang="it" lang="it">The complete archive: {n_it} instalments</a></p>
+    <p class="ultima-p"><span class="label">Latest instalment</span> <a href="{punt[0]["url"]}">{punt[0]["titolo_html"]}</a> <time datetime="{punt[0]["data"]}">({data_en(punt[0]["data"])})</time></p>
+    {blocchi}
+  </main>
+</div>
+'''
+    desc_idx = (f'English edition of “{SERIE}”, the daily column by Riccardo Benotti on Pope Leo XIV: '
+                f'{len(punt)} instalments, from {data_en(punt[-1]["data"])} to {data_en(punt[0]["data"])}.')
+    graph = [{"@type": "CollectionPage", "@id": SITE + "/en/filo/", "url": SITE + "/en/filo/", "name": SERIE + " – English edition",
+              "description": INTRO_EN, "inLanguage": "en", "isPartOf": {"@id": SITE + "/#sito"}, "mainEntity": {"@id": SITE + "/en/filo/#serie"},
+              "author": {"@id": SITE + "/#riccardo-benotti"}}, _serie_ld_en(), bld]
+    _pagina_en(f'{SERIE}: Pope Leo XIV, day by day, in English | Riccardo Benotti', desc_idx, '/en/filo/', body, graph,
+               alt=[('it', '/filo/'), ('en', '/en/filo/'), ('x-default', '/filo/')], switch='/filo/')
+    urls.append(('/en/filo/', punt[0]['data']))
+
+    # --- una pagina per puntata
+    for i, p in enumerate(punt):
+        prec = punt[i + 1] if i + 1 < len(punt) else None
+        succ = punt[i - 1] if i > 0 else None
+        vic = '<nav class="vicine">'
+        vic += f'<a href="{prec["url"]}" rel="prev"><span class="label">← Previous instalment</span>{prec["titolo_html"]}</a>' if prec else '<span></span>'
+        vic += f'<a href="{succ["url"]}" rel="next" style="text-align:right"><span class="label">Next instalment →</span>{succ["titolo_html"]}</a>' if succ else '<span></span>'
+        vic += '</nav>'
+        fig, grande, gw, gh, w, h, alt_img = '', None, None, None, None, None, ''
+        if p.get('foto'):
+            w, h = Image.open(PUB / 'img' / 'filo' / p['foto']).size
+            alt_img = html.escape(('Photo of the instalment of ' + data_en(p['data']) + ': ' + p['titolo_txt'])[:180])
+            cap = f'<figcaption>Photo {html.escape(p["credito"])}</figcaption>' if p.get('credito') else ''
+            g = p['foto'].rsplit('.', 1)[0] + '-1200.webp'
+            if (PUB / 'img' / 'filo' / g).exists():
+                grande = g
+                gw, gh = Image.open(PUB / 'img' / 'filo' / g).size
+            srcset = f' srcset="/img/filo/{p["foto"]} {w}w, /img/filo/{grande} {gw}w" sizes="(max-width: 760px) 100vw, 720px"' if grande else ''
+            fig = f'<figure class="foto-grande"><img src="/img/filo/{p["foto"]}"{srcset} width="{w}" height="{h}" alt="{alt_img}" fetchpriority="high">{cap}</figure>'
+        bric, bld = _briciole([('Home', '/en/'), (SERIE, '/en/filo/'), (taglia(p['titolo_txt'], 60), None)], 'Breadcrumb')
+        nota = NOTA_BASE.format(it=p['url_it']) + (' ' + p['nota'] if p.get('nota') else '')
+        body = f'''<div class="wrap">
+  <main class="pagina">
+    {bric}
+    <article{attr_paese(p)}>
+      <header>
+        <span class="label gold"><a href="/en/filo/">{SERIE}</a> · <time datetime="{p["pubblicato"]}">{data_en(p["data"])}</time>{_nome_paese_en(p)}</span>
+        <h1>{p["titolo_html"]}</h1>
+        <p class="firma-art">by <a href="/en/" rel="author">Riccardo Benotti</a></p>
+      </header>
+      {fig}
+      <div class="testo">{"".join(p["paras"])}</div>
+      <div class="filo-chiusa">{CHIUSA}</div>
+      <p class="nota-trad">{nota}</p>
+      {_fonti_en(p)}
+      <div class="meta puntata-meta"><a href="{p["url_it"]}" hreflang="it" lang="it">Read the Italian original</a><a href="{p["linkedin"]}">The Italian post on LinkedIn</a><a href="/en/filo/">All instalments in English</a></div>
+    </article>
+    {vic}
+  </main>
+</div>
+'''
+        art = {"@type": "NewsArticle", "@id": SITE + p['url'] + '#articolo', "headline": p['titolo_txt'][:110],
+               "description": p['descrizione'], "datePublished": p['pubblicato'], "dateModified": p['pubblicato'],
+               "inLanguage": "en", "url": SITE + p['url'], "mainEntityOfPage": SITE + p['url'],
+               "wordCount": p['parole'], "articleSection": SERIE,
+               "translationOfWork": {"@id": SITE + p['url_it'] + '#articolo'},
+               "author": {"@type": "Person", "@id": SITE + "/#riccardo-benotti", "name": "Riccardo Benotti", "url": SITE + "/en/"},
+               "publisher": {"@id": SITE + "/#riccardo-benotti"},
+               "isPartOf": {"@id": SITE + "/en/filo/#serie"}, "about": LEONE_LD_EN,
+               "keywords": "Pope Leo XIV, Leo XIV, Holy See, Vatican, " + SERIE + ", " + data_en(p['data'])}
+        if p.get('paese'):
+            art["contentLocation"] = {"@type": "Country", "name": PAESI[p['paese']][1], "sameAs": "https://www.wikidata.org/wiki/" + PAESI[p['paese']][2]}
+        if p.get('fonti'):
+            art["isBasedOn"] = [{"@type": "WebPage", "name": t, "url": u, "publisher": {"@type": "Organization", "name": _editore(u)}} for t, u in p['fonti']]
+        if p.get('foto'):
+            art["thumbnailUrl"] = SITE + '/img/filo/' + p['foto']
+            art["image"] = {"@type": "ImageObject", "url": SITE + '/img/filo/' + (grande or p['foto']), "width": gw or w, "height": gh or h,
+                            **({"creditText": p['credito'], "copyrightNotice": "© " + p['credito'],
+                                "creator": {"@type": "Organization", "name": p['credito']},
+                                "license": SITE + "/crediti/", "acquireLicensePage": SITE + "/crediti/"} if p.get('credito') else {})}
+        extra = (f'<meta property="article:published_time" content="{p["pubblicato"]}">\n'
+                 f'<meta property="article:modified_time" content="{p["pubblicato"]}">\n'
+                 f'<meta property="article:author" content="{SITE}/en/">\n<meta property="article:section" content="{SERIE}">\n')
+        if p.get('foto'):
+            extra += (f'<meta property="og:image:width" content="{gw or w}">\n<meta property="og:image:height" content="{gh or h}">\n'
+                      f'<meta property="og:image:alt" content="{alt_img}">\n<meta name="twitter:image:alt" content="{alt_img}">\n')
+        if prec:
+            extra += f'<link rel="prev" href="{SITE}{prec["url"]}">\n'
+        if succ:
+            extra += f'<link rel="next" href="{SITE}{succ["url"]}">\n'
+        _pagina_en(titolo_seo_en(p), p['descrizione'], p['url'], body, [art, _serie_ld_en(), bld],
+                   alt=[('it', p['url_it']), ('en', p['url']), ('x-default', p['url_it'])], switch=p['url_it'],
+                   og_type='article', img=('filo/' + (grande or p['foto'])) if p.get('foto') else None, extra=extra)
+        urls.append((p['url'], p['data'], ('filo/' + (grande or p['foto'])) if p.get('foto') else None))
+
+    # --- feed RSS (ultime 40 puntate in inglese)
+    items = ''
+    for p in punt[:40]:
+        dt = datetime.datetime.fromisoformat(p['pubblicato'])
+        enc = f'<enclosure url="{SITE}/img/filo/{p["foto"]}" type="image/webp" length="{(PUB / "img" / "filo" / p["foto"]).stat().st_size}"/>' if p.get('foto') else ''
+        items += (f'<item><title>{html.escape(p["titolo_txt"])}</title><link>{SITE}{p["url"]}</link><guid isPermaLink="true">{SITE}{p["url"]}</guid>'
+                  f'<pubDate>{format_datetime(dt)}</pubDate><dc:creator>Riccardo Benotti</dc:creator>'
+                  f'<description>{html.escape("".join(p["paras"]))}</description>{enc}</item>\n')
+    rss = f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+<title>{SERIE} (English)</title>
+<link>{SITE}/en/filo/</link>
+<atom:link href="{SITE}/en/filo/feed.xml" rel="self" type="application/rss+xml"/>
+<description>{html.escape(INTRO_EN)}</description>
+<language>en</language>
+<copyright>Riccardo Benotti</copyright>
+{items}</channel>
+</rss>
+'''
+    write('/en/filo/feed.xml', rss)
+    return urls, punt

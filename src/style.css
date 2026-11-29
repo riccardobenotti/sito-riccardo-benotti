@@ -555,3 +555,5 @@ body.lp-body-new-journalism {
 .libro .cover a img { transition: transform .2s ease, box-shadow .2s ease; }
 .libro .cover a:hover img, .libro .cover a:focus-visible img { transform: translateY(-3px); }
 @media (prefers-reduced-motion: reduce) { .libro .cover a img { transition: none; } .libro .cover a:hover img, .libro .cover a:focus-visible img { transform: none; } }
+
+.nota-trad { margin: 1.2rem 0 0; font-size: 0.92rem; color: var(--ink-soft); font-style: italic; }

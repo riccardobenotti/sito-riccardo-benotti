@@ -21,12 +21,12 @@ def _mese_url(iso):
     return f'/filo/{iso[:4]}/{iso[5:7]}/'
 
 
-def _briciole(voci):
+def _briciole(voci, aria='Percorso'):
     vis = ' <span aria-hidden="true">›</span> '.join(
         f'<a href="{u}">{html.escape(t)}</a>' if u else f'<span aria-current="page">{html.escape(t)}</span>' for t, u in voci)
     ld = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": t, **({"item": SITE + u} if u else {})} for i, (t, u) in enumerate(voci)]}
-    return f'<nav class="briciole" aria-label="Percorso">{vis}</nav>', ld
+    return f'<nav class="briciole" aria-label="{aria}">{vis}</nav>', ld
 
 
 LEONE_LD = {"@type": "Person", "name": "Leone XIV", "alternateName": ["Papa Leone XIV", "Robert Francis Prevost"],
@@ -71,15 +71,15 @@ def _serie_ld():
             "inLanguage": "it", "author": {"@id": SITE + "/#riccardo-benotti"}, "about": LEONE_LD}
 
 
-def _pagina(title, desc, path, body, graph, og_type='website', img=None, extra='', body_cls=''):
-    page = head('it', title, desc, path, og_type=og_type,
+def _pagina(title, desc, path, body, graph, og_type='website', img=None, extra='', body_cls='', alt=None, switch='/en/'):
+    page = head('it', title, desc, path, alt=alt, og_type=og_type,
                 jsonld={"@context": "https://schema.org", "@graph": graph}, extra=extra)
     if img:
         page = page.replace(f'{SITE}/img/og.jpg', f'{SITE}/img/{img}').replace(
             '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n', '')
     if body_cls:
         page = page.replace('<body>\n', f'<body class="{body_cls}">\n', 1)
-    write(path, page + nav('it', False, '/en/') + body + footer('it') + '</body>\n</html>\n')
+    write(path, page + nav('it', False, switch) + body + footer('it') + '</body>\n</html>\n')
 
 
 def archivio(puntate):
@@ -120,7 +120,8 @@ def archivio(puntate):
               "author": {"@id": SITE + "/#riccardo-benotti"}}, _serie_ld(), bld]
     _pagina(f'{SERIE}: archivio completo su papa Leone XIV | Riccardo Benotti',
             'Archivio completo di «Leone, il filo del giorno», la rubrica quotidiana di Riccardo Benotti su papa Leone XIV: '
-            f'{len(puntate)} puntate da dicembre 2025, ordinate per mese.', '/filo/', body, graph)
+            f'{len(puntate)} puntate da dicembre 2025, ordinate per mese.', '/filo/', body, graph,
+            alt=[('it', '/filo/'), ('en', '/en/filo/'), ('x-default', '/filo/')] if EN_MAP else None, switch='/en/filo/' if EN_MAP else '/en/')
     urls.append(('/filo/', puntate[0]['data']))
 
     # --- pagine mensili
@@ -244,7 +245,10 @@ def archivio(puntate):
             extra += f'<link rel="prev" href="{SITE}{prec["url"]}">\n'
         if succ:
             extra += f'<link rel="next" href="{SITE}{succ["url"]}">\n'
+        en_p = EN_MAP.get(p['slug'])
         _pagina(titolo_seo(p), p['descrizione'], p['url'], body, [art, _serie_ld(), bld],
+                alt=[('it', p['url']), ('en', f'/en/filo/{p["slug"]}/'), ('x-default', p['url'])] if en_p else None,
+                switch=f'/en/filo/{p["slug"]}/' if en_p else '/en/',
                 og_type='article', img=('filo/' + (grande or p['foto'])) if p.get('foto') else None, extra=extra)
         urls.append((p['url'], p['data'], ('filo/' + (grande or p['foto'])) if p.get('foto') else None))
 

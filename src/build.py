@@ -254,7 +254,7 @@ def nav(lang, home, switch):
                 ('research', 'Research'), ('filo', 'Daily column'), ('contact', 'Contact')]
         base, aria, sw_lab, sw_title = '/en/', 'Sections', 'IT', 'Versione italiana'
         pre = '' if home else '/en/'
-    li = ''.join(f'\n      <li><a class="link" href="{"/filo/" if (a == "filo" and not home and lang == "it") else pre + "#" + a}">{t}</a></li>' for a, t in voci)
+    li = ''.join(f'\n      <li><a class="link" href="{"/filo/" if (a == "filo" and not home and lang == "it") else "/en/filo/" if (a == "filo" and not home and lang == "en" and EN_MAP) else pre + "#" + a}">{t}</a></li>' for a, t in voci)
     hl = 'en' if lang == 'it' else 'it'
     li += f'\n      <li><a class="lang" href="{switch}" hreflang="{hl}" lang="{hl}" title="{sw_title}">{sw_lab}</a></li>'
     return f'''<nav class="nav" aria-label="{aria}">
@@ -408,6 +408,7 @@ def main():
                                           key=lambda x: (x['data'], x.get('slug', '')), reverse=True)]
     oggi = datetime.date.today().isoformat()
     urls = []
+    EN_MAP.clear(); EN_MAP.update(carica_en())
 
     # Home IT
     body = (SRC / 'body_it.html').read_text().replace('{{FILO}}', home_items(puntate)).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('it')).replace('{{N_PUNTATE}}', str(len(puntate)))
@@ -419,7 +420,11 @@ def main():
 
     # Home EN
     body = (SRC / 'body_en.html').read_text()
-    ultime = ''.join(f'<li><time class="mono" datetime="{p["data"]}">{data_en(p["data"])}{bandiera(p, "en")}</time> <a href="{p["url"]}" hreflang="it" lang="it">{p["titolo_html"]}</a></li>' for p in puntate[:5])
+    en_ult = [x for x in puntate if x['slug'] in EN_MAP][:5]
+    if en_ult:
+        ultime = ''.join(f'<li><time class="mono" datetime="{p["data"]}">{data_en(p["data"])}{bandiera(p, "en")}</time> <a href="/en/filo/{p["slug"]}/">{html.escape(typo(EN_MAP[p["slug"]]["titolo"]), quote=False)}</a></li>' for p in en_ult)
+    else:
+        ultime = ''.join(f'<li><time class="mono" datetime="{p["data"]}">{data_en(p["data"])}{bandiera(p, "en")}</time> <a href="{p["url"]}" hreflang="it" lang="it">{p["titolo_html"]}</a></li>' for p in puntate[:5])
     body = body.replace('{{FILO_EN}}', ultime).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('en'))
     ld = {"@context": "https://schema.org", "@graph": [{**person_ld(), "jobTitle": "Senior editor",
           "description": "Italian journalist and author, senior editor at SIR – Servizio Informazione Religiosa, the news agency of the Italian Bishops' Conference, accredited to the Holy See Press Office."}]}
@@ -431,6 +436,11 @@ def main():
 
     TEMI = calcola_temi(puntate)
     urls += archivio(puntate)
+    u_en, punt_en = filo_en(puntate, EN_MAP)
+    urls += u_en
+    en_coppie = {p['url_it']: p['url'] for p in punt_en}
+    if punt_en:
+        en_coppie['/filo/'] = '/en/filo/'
     urls += temi(puntate, TEMI)
     urls += viaggi(puntate)
     urls += libri()
@@ -464,6 +474,9 @@ def main():
             sm += f'<image:image><image:loc>{SITE}/img/{img[0]}</image:loc></image:image>'
         if u in ('/', '/en/'):
             sm += f'<xhtml:link rel="alternate" hreflang="it" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}/en/"/>'
+        elif u in en_coppie or u in en_coppie.values():
+            it_u = u if u in en_coppie else next(k for k, v in en_coppie.items() if v == u)
+            sm += f'<xhtml:link rel="alternate" hreflang="it" href="{SITE}{it_u}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}{en_coppie[it_u]}"/>'
         sm += '</url>\n'
     sm += '</urlset>\n'
     write('/sitemap.xml', sm)
@@ -496,7 +509,9 @@ def main():
     print(f'OK: {len(puntate)} puntate, {len(urls)} pagine in sitemap')
 
 
+EN_MAP = {}
 exec((SRC / 'archivio.py').read_text())
+exec((SRC / 'filo_en.py').read_text())
 exec((SRC / 'temi.py').read_text())
 exec((SRC / 'viaggi.py').read_text())
 exec((SRC / 'libri.py').read_text())
