@@ -21,6 +21,7 @@ def carica_en():
 def _md(s):
     s = html.escape(typo(s), quote=False)
     s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
+    s = re.sub(r'(?<!\*)\*(?!\s)([^*\n]+?)(?<!\s)\*(?!\*)', r'<i>\1</i>', s)
     return re.sub(r'~~(.+?)~~', r'<i>\1</i>', s)
 
 
