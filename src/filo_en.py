@@ -11,6 +11,8 @@ NOTA_BASE = ('English adaptation of the <a href="{it}" hreflang="it" lang="it">I
 LEONE_LD_EN = {"@type": "Person", "name": "Pope Leo XIV", "alternateName": ["Leo XIV", "Robert Francis Prevost"],
                "sameAs": ["https://www.wikidata.org/wiki/Q6109517", "https://en.wikipedia.org/wiki/Pope_Leo_XIV"]}
 SERIE_EN_URL = '/en/filo/'
+SERIE_EN = 'Leo, the Thread of the Day'
+ORIGINALE = 'Originally published in Italian as <a href="/filo/" hreflang="it" lang="it"><i>Leone, il filo del giorno</i></a>.'
 
 
 def carica_en():
@@ -70,7 +72,7 @@ def titolo_seo_en(p):
 
 
 def _serie_ld_en():
-    return {"@type": "CreativeWorkSeries", "@id": SITE + "/en/filo/#serie", "name": SERIE, "url": SITE + "/en/filo/",
+    return {"@type": "CreativeWorkSeries", "@id": SITE + "/en/filo/#serie", "name": SERIE_EN, "alternateName": "Leone, il filo del giorno", "url": SITE + "/en/filo/",
             "inLanguage": "en", "author": {"@id": SITE + "/#riccardo-benotti"}, "about": LEONE_LD_EN,
             "translationOfWork": {"@id": SITE + "/filo/#serie"}}
 
@@ -90,7 +92,7 @@ def _fonti_en(p):
 def _pagina_en(title, desc, path, body, graph, alt, switch, og_type='website', img=None, extra=''):
     page = head('en', title, desc, path, alt=alt, og_type=og_type,
                 jsonld={"@context": "https://schema.org", "@graph": graph}, extra=extra)
-    page = page.replace(f'title="Leone, il filo del giorno" href="{SITE}/filo/feed.xml"', f'title="Leone, il filo del giorno (English)" href="{SITE}/en/filo/feed.xml"')
+    page = page.replace(f'title="Leone, il filo del giorno" href="{SITE}/filo/feed.xml"', f'title="Leo, the Thread of the Day" href="{SITE}/en/filo/feed.xml"')
     if img:
         page = page.replace(f'{SITE}/img/og.jpg', f'{SITE}/img/{img}').replace(
             '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n', '')
@@ -118,27 +120,28 @@ def filo_en(puntate_it, EN):
       <ol class="archivio filo-linea">{righe}
       </ol>
     </section>'''
-    bric, bld = _briciole([('Home', '/en/'), (SERIE, None)], 'Breadcrumb')
+    bric, bld = _briciole([('Home', '/en/'), (SERIE_EN, None)], 'Breadcrumb')
     n_it = len(puntate_it)
     body = f'''<div class="wrap">
   <main class="pagina larga">
     {bric}
     <span class="label gold">Daily column · {len(punt)} instalments in English</span>
-    <h1>Leone, <em>il filo del giorno</em></h1>
+    <h1>Leo, <em>the Thread of the Day</em></h1>
     {SEGNO}
     <p class="intro">{html.escape(INTRO_EN)} <a href="{LINKEDIN}">Follow it on LinkedIn</a> or with the <a href="/en/filo/feed.xml">RSS feed</a>.</p>
+    <p class="nota-trad">{ORIGINALE}</p>
     <p class="ultima-p"><span class="label">In Italian</span> <a href="/filo/" hreflang="it" lang="it">The complete archive: {n_it} instalments</a></p>
     <p class="ultima-p"><span class="label">Latest instalment</span> <a href="{punt[0]["url"]}">{punt[0]["titolo_html"]}</a> <time datetime="{punt[0]["data"]}">({data_en(punt[0]["data"])})</time></p>
     {blocchi}
   </main>
 </div>
 '''
-    desc_idx = (f'English edition of “{SERIE}”, the daily column by Riccardo Benotti on Pope Leo XIV: '
+    desc_idx = (f'English edition of “{SERIE_EN}”, the daily column by Riccardo Benotti on Pope Leo XIV: '
                 f'{len(punt)} instalments, from {data_en(punt[-1]["data"])} to {data_en(punt[0]["data"])}.')
-    graph = [{"@type": "CollectionPage", "@id": SITE + "/en/filo/", "url": SITE + "/en/filo/", "name": SERIE + " – English edition",
+    graph = [{"@type": "CollectionPage", "@id": SITE + "/en/filo/", "url": SITE + "/en/filo/", "name": SERIE_EN + " – English edition",
               "description": INTRO_EN, "inLanguage": "en", "isPartOf": {"@id": SITE + "/#sito"}, "mainEntity": {"@id": SITE + "/en/filo/#serie"},
               "author": {"@id": SITE + "/#riccardo-benotti"}}, _serie_ld_en(), bld]
-    _pagina_en(f'{SERIE}: Pope Leo XIV, day by day, in English | Riccardo Benotti', desc_idx, '/en/filo/', body, graph,
+    _pagina_en(f'{SERIE_EN}: Pope Leo XIV, day by day, in English | Riccardo Benotti', desc_idx, '/en/filo/', body, graph,
                alt=[('it', '/filo/'), ('en', '/en/filo/'), ('x-default', '/filo/')], switch='/filo/')
     urls.append(('/en/filo/', punt[0]['data']))
 
@@ -161,14 +164,14 @@ def filo_en(puntate_it, EN):
                 gw, gh = Image.open(PUB / 'img' / 'filo' / g).size
             srcset = f' srcset="/img/filo/{p["foto"]} {w}w, /img/filo/{grande} {gw}w" sizes="(max-width: 760px) 100vw, 720px"' if grande else ''
             fig = f'<figure class="foto-grande"><img src="/img/filo/{p["foto"]}"{srcset} width="{w}" height="{h}" alt="{alt_img}" fetchpriority="high">{cap}</figure>'
-        bric, bld = _briciole([('Home', '/en/'), (SERIE, '/en/filo/'), (taglia(p['titolo_txt'], 60), None)], 'Breadcrumb')
+        bric, bld = _briciole([('Home', '/en/'), (SERIE_EN, '/en/filo/'), (taglia(p['titolo_txt'], 60), None)], 'Breadcrumb')
         nota = NOTA_BASE.format(it=p['url_it']) + (' ' + p['nota'] if p.get('nota') else '')
         body = f'''<div class="wrap">
   <main class="pagina">
     {bric}
     <article{attr_paese(p)}>
       <header>
-        <span class="label gold"><a href="/en/filo/">{SERIE}</a> · <time datetime="{p["pubblicato"]}">{data_en(p["data"])}</time>{_nome_paese_en(p)}</span>
+        <span class="label gold"><a href="/en/filo/">{SERIE_EN}</a> · <time datetime="{p["pubblicato"]}">{data_en(p["data"])}</time>{_nome_paese_en(p)}</span>
         <h1>{p["titolo_html"]}</h1>
         <p class="firma-art">by <a href="/en/" rel="author">Riccardo Benotti</a></p>
       </header>
@@ -186,12 +189,12 @@ def filo_en(puntate_it, EN):
         art = {"@type": "NewsArticle", "@id": SITE + p['url'] + '#articolo', "headline": p['titolo_txt'][:110],
                "description": p['descrizione'], "datePublished": p['pubblicato'], "dateModified": p['pubblicato'],
                "inLanguage": "en", "url": SITE + p['url'], "mainEntityOfPage": SITE + p['url'],
-               "wordCount": p['parole'], "articleSection": SERIE,
+               "wordCount": p['parole'], "articleSection": SERIE_EN,
                "translationOfWork": {"@id": SITE + p['url_it'] + '#articolo'},
                "author": {"@type": "Person", "@id": SITE + "/#riccardo-benotti", "name": "Riccardo Benotti", "url": SITE + "/en/"},
                "publisher": {"@id": SITE + "/#riccardo-benotti"},
                "isPartOf": {"@id": SITE + "/en/filo/#serie"}, "about": LEONE_LD_EN,
-               "keywords": "Pope Leo XIV, Leo XIV, Holy See, Vatican, " + SERIE + ", " + data_en(p['data'])}
+               "keywords": "Pope Leo XIV, Leo XIV, Holy See, Vatican, " + SERIE_EN + ", " + data_en(p['data'])}
         if p.get('paese'):
             art["contentLocation"] = {"@type": "Country", "name": PAESI[p['paese']][1], "sameAs": "https://www.wikidata.org/wiki/" + PAESI[p['paese']][2]}
         if p.get('fonti'):
@@ -204,7 +207,7 @@ def filo_en(puntate_it, EN):
                                 "license": SITE + "/crediti/", "acquireLicensePage": SITE + "/crediti/"} if p.get('credito') else {})}
         extra = (f'<meta property="article:published_time" content="{p["pubblicato"]}">\n'
                  f'<meta property="article:modified_time" content="{p["pubblicato"]}">\n'
-                 f'<meta property="article:author" content="{SITE}/en/">\n<meta property="article:section" content="{SERIE}">\n')
+                 f'<meta property="article:author" content="{SITE}/en/">\n<meta property="article:section" content="{SERIE_EN}">\n')
         if p.get('foto'):
             extra += (f'<meta property="og:image:width" content="{gw or w}">\n<meta property="og:image:height" content="{gh or h}">\n'
                       f'<meta property="og:image:alt" content="{alt_img}">\n<meta name="twitter:image:alt" content="{alt_img}">\n')
@@ -228,7 +231,7 @@ def filo_en(puntate_it, EN):
     rss = f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
-<title>{SERIE} (English)</title>
+<title>{SERIE_EN} (English)</title>
 <link>{SITE}/en/filo/</link>
 <atom:link href="{SITE}/en/filo/feed.xml" rel="self" type="application/rss+xml"/>
 <description>{html.escape(INTRO_EN)}</description>

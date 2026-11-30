@@ -15,10 +15,10 @@ FILO_EN = '''  <section id="filo" class="filo-sec">
     <div class="filo-head">
       <div>
         <span class="label gold">Daily column</span>
-        <h2 class="filo-title">Leone, <em>il filo del giorno</em></h2>
+        <h2 class="filo-title">Leo, <em>the Thread of the Day</em></h2>
         {{SEGNO}}
       </div>
-      <p class="filo-intro">Every day, a reading of the news and engagements of Leo XIV, held together by a single thread. The column first appears in Italian, on this site and on <a href="https://www.linkedin.com/in/riccardo-benotti-0a0534362">LinkedIn</a>, and is adapted here into English.</p>
+      <p class="filo-intro">Every day, a reading of the news and engagements of Leo XIV, held together by a single thread. The column first appears in Italian, as <i lang="it">Leone, il filo del giorno</i>, on this site and on <a href="https://www.linkedin.com/in/riccardo-benotti-0a0534362">LinkedIn</a>, and is adapted here into English.</p>
       <a class="btn-archivio" href="/en/filo/">All {{N_PUNTATE_EN}} instalments in English <span aria-hidden="true">→</span></a>
     </div>
     <ol class="filo filo-linea">{{FILO_EN}}</ol>

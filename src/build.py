@@ -250,7 +250,7 @@ def nav(lang, home, switch):
                 ('scritti', 'Scritti e interventi'), ('ricerca', 'Ricerca'), ('contatti', 'Contatti')]
         base, aria, sw_lab, sw_title = '/', 'Sezioni', 'EN', 'English version'
     else:
-        voci = [('filo', 'Daily column'), ('profile', 'Profile'), ('books', 'Books'), ('writing', 'Writing and talks'),
+        voci = [('filo', 'Thread of the Day'), ('profile', 'Profile'), ('books', 'Books'), ('writing', 'Writing and talks'),
                 ('research', 'Research'), ('contact', 'Contact')]
         base, aria, sw_lab, sw_title = '/en/', 'Sections', 'IT', 'Versione italiana'
         pre = '' if home else '/en/'
@@ -448,7 +448,7 @@ def main():
     <p>Il ritratto di Riccardo Benotti pubblicato su questo sito è di sua proprietà. Per utilizzarlo, ad esempio nei materiali di presentazione di un incontro, scrivere a <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>.</p>
     <p>Le fotografie delle puntate di «Leone, il filo del giorno» sono di Vatican Media, salvo diversa indicazione nella didascalia, e sono pubblicate a corredo dell’informazione con il credito dell’autore. I diritti restano ai titolari: per riutilizzarle occorre rivolgersi a Vatican Media.</p>
     <p>Le copertine dei libri sono riprodotte per illustrare i volumi e appartengono ai rispettivi editori.</p>
-    <p lang="en">Image credits: the portrait belongs to Riccardo Benotti (contact info@riccardobenotti.it for use). Photos in “Leone, il filo del giorno” are by Vatican Media unless stated otherwise; rights remain with the copyright holders.</p></main></div>
+    <p lang="en">Image credits: the portrait belongs to Riccardo Benotti (contact info@riccardobenotti.it for use). Photos in “Leo, the Thread of the Day” (“Leone, il filo del giorno” in Italian) are by Vatican Media unless stated otherwise; rights remain with the copyright holders.</p></main></div>
 '''
     page = head('it', 'Crediti delle immagini | Riccardo Benotti', 'Crediti e diritti delle immagini pubblicate su riccardobenotti.it.', '/crediti/')
     write('/crediti/', page + nav('it', False, '/en/') + body + footer('it') + '</body>\n</html>\n')
