@@ -10,7 +10,7 @@
   "slug": "bartolomeo-i",
   "nome": "Bartolomeo I",
   "tipo": "persona",
-  "rx": "Bartolomeo I\\b|[Pp]atriarca ecumenico|Costantinopoli",
+  "rx": "Bartolomeo I\\b|Patriarca Bartolomeo|\\ba Bartolomeo\\b|[Pp]atriarca ecumenico|Costantinopoli",
   "qid": "Q44501"
  },
  {
@@ -332,7 +332,7 @@
   "slug": "lavoro",
   "nome": "Lavoro",
   "tipo": "tema",
-  "rx": "\\blavoro\\b|\\blavorator|disoccupa|sindacat",
+  "rx": "\\blavoro\\b(?! sul)|\\blavorator|disoccupa|sindacat",
   "qid": "Q192581"
  },
  {
