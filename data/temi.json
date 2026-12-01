@@ -4,439 +4,565 @@
   "nome": "Papa Francesco",
   "tipo": "persona",
   "rx": "(?<!San )(?<!Sant’)(?<!Sant')Francesco(?! d)(?! [A-ZÀ-Ý][a-zà-ý])|Bergoglio",
-  "qid": "Q450675"
+  "qid": "Q450675",
+  "slug_en": "pope-francis",
+  "nome_en": "Pope Francis"
  },
  {
   "slug": "bartolomeo-i",
   "nome": "Bartolomeo I",
   "tipo": "persona",
   "rx": "Bartolomeo I\\b|Patriarca Bartolomeo|\\ba Bartolomeo\\b|[Pp]atriarca ecumenico|Costantinopoli",
-  "qid": "Q44501"
+  "qid": "Q44501",
+  "slug_en": "bartholomew-i",
+  "nome_en": "Bartholomew I"
  },
  {
   "slug": "benedetto-xvi",
   "nome": "Benedetto XVI",
   "tipo": "persona",
   "rx": "Benedetto XVI|Ratzinger",
-  "qid": "Q2494"
+  "qid": "Q2494",
+  "slug_en": "benedict-xvi",
+  "nome_en": "Benedict XVI"
  },
  {
   "slug": "giovanni-paolo-ii",
   "nome": "Giovanni Paolo II",
   "tipo": "persona",
   "rx": "Giovanni Paolo II|Wojtyła",
-  "qid": "Q989"
+  "qid": "Q989",
+  "slug_en": "john-paul-ii",
+  "nome_en": "John Paul II"
  },
  {
   "slug": "paolo-vi",
   "nome": "Paolo VI",
   "tipo": "persona",
   "rx": "(?<!Aula )(?<!Sala )(?<!Auletta )(?<!Scuola )(?<!pontificia )(?<!Auditorium )Paolo VI(?! Hall)",
-  "qid": "Q16975"
+  "qid": "Q16975",
+  "slug_en": "paul-vi",
+  "nome_en": "Paul VI"
  },
  {
   "slug": "sant-agostino",
   "nome": "Sant’Agostino",
   "tipo": "persona",
   "rx": "Agostino",
-  "qid": "Q8018"
+  "qid": "Q8018",
+  "slug_en": "saint-augustine",
+  "nome_en": "Saint Augustine"
  },
  {
   "slug": "san-francesco-d-assisi",
   "nome": "Assisi e san Francesco",
   "tipo": "luogo",
   "rx": "San Francesco|Francesco d['’]Assisi|(?<!Roma e )Assisi|Porziuncola",
-  "qid": "Q676555"
+  "qid": "Q676555",
+  "slug_en": "assisi-and-saint-francis",
+  "nome_en": "Assisi and Saint Francis"
  },
  {
   "slug": "pietro-parolin",
   "nome": "Pietro Parolin",
   "tipo": "persona",
   "rx": "Parolin",
-  "qid": "Q574058"
+  "qid": "Q574058",
+  "slug_en": "pietro-parolin",
+  "nome_en": "Pietro Parolin"
  },
  {
   "slug": "medio-oriente",
   "nome": "Medio Oriente",
   "tipo": "luogo",
   "rx": "Medio Oriente|Gaza|Israele|Terra Santa|Palestin|Gerusalemme|\\bIran\\b|Siria",
-  "qid": "Q7204"
+  "qid": "Q7204",
+  "slug_en": "middle-east",
+  "nome_en": "Middle East"
  },
  {
   "slug": "ucraina",
   "nome": "Ucraina",
   "tipo": "luogo",
   "rx": "Ucrain|Zelensk|Shevchuk|Kyiv|Kiev|Oleshk",
-  "qid": "Q212"
+  "qid": "Q212",
+  "slug_en": "ukraine",
+  "nome_en": "Ukraine"
  },
  {
   "slug": "libano",
   "nome": "Libano",
   "tipo": "luogo",
   "rx": "Liban|Beirut",
-  "qid": "Q822"
+  "qid": "Q822",
+  "slug_en": "lebanon",
+  "nome_en": "Lebanon"
  },
  {
   "slug": "stati-uniti",
   "nome": "Stati Uniti",
   "tipo": "luogo",
   "rx": "Stati Uniti|\\bUsa\\b|Trump|Vance|statunitens|Chicago",
-  "qid": "Q30"
+  "qid": "Q30",
+  "slug_en": "united-states",
+  "nome_en": "United States"
  },
  {
   "slug": "spagna",
   "nome": "Spagna",
   "tipo": "luogo",
   "rx": "Spagna|Madrid|Barcellona|Canarie|Tenerife|Gran Canaria|Montserrat|Sagrada",
-  "qid": "Q29"
+  "qid": "Q29",
+  "slug_en": "spain",
+  "nome_en": "Spain"
  },
  {
   "slug": "uruguay",
   "nome": "Uruguay",
   "tipo": "luogo",
   "rx": "Uruguay|Montevideo|Paysand|Paisand",
-  "qid": "Q77"
+  "qid": "Q77",
+  "slug_en": "uruguay",
+  "nome_en": "Uruguay"
  },
  {
   "slug": "francia",
   "nome": "Francia",
   "tipo": "luogo",
   "rx": "Francia|Parigi|Lourdes(?! romana)|Metz|Macron|Notre-Dame|Stade de France",
-  "qid": "Q142"
+  "qid": "Q142",
+  "slug_en": "france",
+  "nome_en": "France"
  },
  {
   "slug": "peru",
   "nome": "Perù",
   "tipo": "luogo",
   "rx": "Perù|Peru\\b|Chiclayo",
-  "qid": "Q419"
+  "qid": "Q419",
+  "slug_en": "peru",
+  "nome_en": "Peru"
  },
  {
   "slug": "africa",
   "nome": "Africa",
   "tipo": "luogo",
   "rx": "Africa|Camerun|Angola|Guinea Equatoriale|Algeria|Yaoundé|Congo",
-  "qid": "Q15"
+  "qid": "Q15",
+  "slug_en": "africa",
+  "nome_en": "Africa"
  },
  {
   "slug": "castel-gandolfo",
   "nome": "Castel Gandolfo",
   "tipo": "luogo",
   "rx": "Castel Gandolfo|Villa Barberini",
-  "qid": "Q242105"
+  "qid": "Q242105",
+  "slug_en": "castel-gandolfo",
+  "nome_en": "Castel Gandolfo"
  },
  {
   "slug": "angelus",
   "nome": "Angelus e Regina Caeli",
   "tipo": "evento",
   "rx": "Angelus|Regina Caeli",
-  "qid": "Q623699"
+  "qid": "Q623699",
+  "slug_en": "angelus",
+  "nome_en": "Angelus and Regina Caeli"
  },
  {
   "slug": "udienza-generale",
   "nome": "Udienza generale",
   "tipo": "evento",
   "rx": "[Uu]dienza generale|[Uu]dienze generali",
-  "qid": "Q3494805"
+  "qid": "Q3494805",
+  "slug_en": "general-audience",
+  "nome_en": "General Audience"
  },
  {
   "slug": "giubileo",
   "nome": "Giubileo",
   "tipo": "evento",
   "rx": "Giubileo|Porta Santa",
-  "qid": "Q838794"
+  "qid": "Q838794",
+  "slug_en": "jubilee",
+  "nome_en": "Jubilee"
  },
  {
   "slug": "pasqua",
   "nome": "Pasqua e Settimana Santa",
   "tipo": "evento",
   "rx": "Pasqua|Settimana Santa|Triduo|Domenica delle Palme|Via Crucis|Giovedì Santo|Venerdì Santo",
-  "qid": "Q21196"
+  "qid": "Q21196",
+  "slug_en": "easter",
+  "nome_en": "Easter and Holy Week"
  },
  {
   "slug": "natale",
   "nome": "Natale",
   "tipo": "evento",
   "rx": "Natale|Presepe|Epifania",
-  "qid": "Q19809"
+  "qid": "Q19809",
+  "slug_en": "christmas",
+  "nome_en": "Christmas"
  },
  {
   "slug": "quaresima",
   "nome": "Quaresima",
   "tipo": "evento",
   "rx": "Quaresima|Ceneri",
-  "qid": "Q82866"
+  "qid": "Q82866",
+  "slug_en": "lent",
+  "nome_en": "Lent"
  },
  {
   "slug": "concistoro",
   "nome": "Concistoro",
   "tipo": "evento",
   "rx": "Concistoro",
-  "qid": "Q841535"
+  "qid": "Q841535",
+  "slug_en": "consistory",
+  "nome_en": "Consistory"
  },
  {
   "slug": "sinodo",
   "nome": "Sinodo",
   "tipo": "evento",
   "rx": "Sinodo",
-  "qid": "Q866210"
+  "qid": "Q866210",
+  "slug_en": "synod",
+  "nome_en": "Synod"
  },
  {
   "slug": "concilio-vaticano-ii",
   "nome": "Concilio Vaticano II",
   "tipo": "evento",
   "rx": "Concilio Vaticano II|Vaticano II|Concilio(?! di )(?! ecumenico)(?! Vaticano I\\b)|Sacrosanctum|Gaudium et spes|Lumen gentium|Dei Verbum|Nostra aetate",
-  "qid": "Q169789"
+  "qid": "Q169789",
+  "slug_en": "second-vatican-council",
+  "nome_en": "Second Vatican Council"
  },
  {
   "slug": "gaudium-et-spes",
   "nome": "Gaudium et spes",
   "tipo": "tema",
   "rx": "Gaudium et spes",
-  "qid": "Q473068"
+  "qid": "Q473068",
+  "slug_en": "gaudium-et-spes",
+  "nome_en": "Gaudium et spes"
  },
  {
   "slug": "magnifica-humanitas",
   "nome": "Magnifica humanitas",
   "tipo": "tema",
   "rx": "Magnifica [Hh]umanitas",
-  "qid": "Q139027804"
+  "qid": "Q139027804",
+  "slug_en": "magnifica-humanitas",
+  "nome_en": "Magnifica humanitas"
  },
  {
   "slug": "intelligenza-artificiale",
   "nome": "Intelligenza artificiale",
   "tipo": "tema",
   "rx": "(?i:intelligenza artificiale)|\\bIA\\b|(?i:nuove tecnologie)|programmi informatici",
-  "qid": "Q11660"
+  "qid": "Q11660",
+  "slug_en": "artificial-intelligence",
+  "nome_en": "Artificial intelligence"
  },
  {
   "slug": "migranti",
   "nome": "Migranti e rifugiati",
   "tipo": "tema",
   "rx": "migrant|rifugiat",
-  "qid": "Q177626"
+  "qid": "Q177626",
+  "slug_en": "migrants-and-refugees",
+  "nome_en": "Migrants and refugees"
  },
  {
   "slug": "maria-madre-di-gesu",
   "nome": "La Madonna",
   "tipo": "persona",
   "rx": "Madonna|Vergine Maria|Maria Santissima|Madre di Dio|\\bmarian[ao]\\b|\\bRosario\\b|Lourdes|Fatima|Fátima|Guadalupe|Pompei",
-  "qid": "Q345"
+  "qid": "Q345",
+  "slug_en": "virgin-mary",
+  "nome_en": "The Virgin Mary"
  },
  {
   "slug": "luis-antonio-tagle",
   "nome": "Luis Antonio Tagle",
   "tipo": "persona",
   "rx": "Tagle",
-  "qid": "Q26901"
+  "qid": "Q26901",
+  "slug_en": "luis-antonio-tagle",
+  "nome_en": "Luis Antonio Tagle"
  },
  {
   "slug": "matteo-zuppi",
   "nome": "Matteo Zuppi",
   "tipo": "persona",
   "rx": "Zuppi",
-  "qid": "Q600191"
+  "qid": "Q600191",
+  "slug_en": "matteo-zuppi",
+  "nome_en": "Matteo Zuppi"
  },
  {
   "slug": "pierbattista-pizzaballa",
   "nome": "Pierbattista Pizzaballa",
   "tipo": "persona",
   "rx": "Pizzaballa",
-  "qid": "Q2092723"
+  "qid": "Q2092723",
+  "slug_en": "pierbattista-pizzaballa",
+  "nome_en": "Pierbattista Pizzaballa"
  },
  {
   "slug": "diocesi-di-roma",
   "nome": "Diocesi di Roma",
   "tipo": "luogo",
   "rx": "diocesi di Roma|Laterano|[Vv]icario di Roma|parrocchi[ae] (?:di Roma|romane)|Sant.Andrea delle Fratte",
-  "qid": "Q665037"
+  "qid": "Q665037",
+  "slug_en": "diocese-of-rome",
+  "nome_en": "Diocese of Rome"
  },
  {
   "slug": "dialogo-interreligioso",
   "nome": "Dialogo interreligioso",
   "tipo": "tema",
   "rx": "musulman|\\bislam|\\bebrei\\b|ebraic|rabbin|interreligios",
-  "qid": "Q1304214"
+  "qid": "Q1304214",
+  "slug_en": "interreligious-dialogue",
+  "nome_en": "Interreligious dialogue"
  },
  {
   "slug": "sport",
   "nome": "Sport",
   "tipo": "tema",
   "rx": "\\bsport\\b|atlet|Olimpiad|basket|Milano-Cortina",
-  "qid": "Q349"
+  "qid": "Q349",
+  "slug_en": "sport",
+  "nome_en": "Sport"
  },
  {
   "slug": "europa",
   "nome": "Europa",
   "tipo": "luogo",
   "rx": "\\bEuropa\\b|\\beurope[aio]\\b|Unione europea",
-  "qid": "Q46"
+  "qid": "Q46",
+  "slug_en": "europe",
+  "nome_en": "Europe"
  },
  {
   "slug": "turchia",
   "nome": "Turchia",
   "tipo": "luogo",
   "rx": "Turchia|İznik|Iznik|Istanbul|Ankara|Antalya",
-  "qid": "Q43"
+  "qid": "Q43",
+  "slug_en": "turkey",
+  "nome_en": "Turkey"
  },
  {
   "slug": "india",
   "nome": "India",
   "tipo": "luogo",
   "rx": "\\bIndia\\b|Kerala|indian[aoei]\\b",
-  "qid": "Q668"
+  "qid": "Q668",
+  "slug_en": "india",
+  "nome_en": "India"
  },
  {
   "slug": "polonia",
   "nome": "Polonia",
   "tipo": "luogo",
   "rx": "Polonia|polacc",
-  "qid": "Q36"
+  "qid": "Q36",
+  "slug_en": "poland",
+  "nome_en": "Poland"
  },
  {
   "slug": "salute-del-papa",
   "nome": "La salute del Papa",
   "tipo": "tema",
   "rx": "Margaritora|convalescen|chirurgia toracica|post[- ]operatori|radiografia|\\bdecorso\\b|[Pp]apa operato|ricoverato|dimissioni dal Gemelli|decimo piano|intervento al torace|intervento chirurgico|appena operato|condizioni cliniche|intervento al Gemelli|in degenza|un referto|per la mia salute|(?i:il tumore)|(?i:l’operazione)|Non sono al 100%",
-  "qid": ""
+  "qid": "",
+  "slug_en": "the-popes-health",
+  "nome_en": "The Pope’s health"
  },
  {
   "slug": "pace",
   "nome": "Pace",
   "tipo": "tema",
   "rx": "\\bpace\\b|\\bdisarm",
-  "qid": "Q454"
+  "qid": "Q454",
+  "slug_en": "peace",
+  "nome_en": "Peace"
  },
  {
   "slug": "famiglia",
   "nome": "Famiglia",
   "tipo": "tema",
   "rx": "\\bfamigli[ae]\\b(?! umana)",
-  "qid": "Q8436"
+  "qid": "Q8436",
+  "slug_en": "family",
+  "nome_en": "Family"
  },
  {
   "slug": "giovani",
   "nome": "Giovani",
   "tipo": "tema",
   "rx": "\\bgiovani\\b|Jesus Youth|Gmg|Giubileo dei giovani",
-  "qid": "Q190007"
+  "qid": "Q190007",
+  "slug_en": "young-people",
+  "nome_en": "Young people"
  },
  {
   "slug": "poveri",
   "nome": "Poveri e povertà",
   "tipo": "tema",
   "rx": "\\bpoveri\\b|\\bpovertà\\b|Dilexi te|Caritas|\\bmense?\\b",
-  "qid": "Q10294"
+  "qid": "Q10294",
+  "slug_en": "the-poor-and-poverty",
+  "nome_en": "The poor and poverty"
  },
  {
   "slug": "lavoro",
   "nome": "Lavoro",
   "tipo": "tema",
   "rx": "\\blavoro\\b(?! sul)|\\blavorator|disoccupa|sindacat",
-  "qid": "Q192581"
+  "qid": "Q192581",
+  "slug_en": "work",
+  "nome_en": "Work"
  },
  {
   "slug": "educazione",
   "nome": "Educazione e scuola",
   "tipo": "tema",
   "rx": "\\beduca|\\bscuol[ae]\\b|universit|studenti|insegnant",
-  "qid": "Q8434"
+  "qid": "Q8434",
+  "slug_en": "education-and-schools",
+  "nome_en": "Education and schools"
  },
  {
   "slug": "santi-e-beati",
   "nome": "Santi, beati e venerabili",
   "tipo": "tema",
   "rx": "canonizz|beatificaz|venerabil|Cause dei Santi|nuovi santi|Rosa da Lima|Martín de Porres|Toribio de Mogrovejo|Juan Macías|Francisco Solano|reliquiari|(?i:cause dei santi)|virtù eroiche",
-  "qid": "Q43115"
+  "qid": "Q43115",
+  "slug_en": "saints-and-blesseds",
+  "nome_en": "Saints, Blesseds and Venerables"
  },
  {
   "slug": "cura-del-creato",
   "nome": "Cura del creato",
   "tipo": "tema",
   "rx": "\\bcreato\\b|ambiental|\\bclima|Laudato si|ecologi|inquinare la creazione|violenza fatta alla terra|(?i:deforestazione)",
-  "qid": "Q7150"
+  "qid": "Q7150",
+  "slug_en": "care-for-creation",
+  "nome_en": "Care for creation"
  },
  {
   "slug": "comunicazione",
   "nome": "Comunicazione e giornalismo",
   "tipo": "tema",
   "rx": "giornalist|comunicazion|\\bmedia\\b|\\bsocial\\b",
-  "qid": "Q11030"
+  "qid": "Q11030",
+  "slug_en": "communication-and-journalism",
+  "nome_en": "Communication and journalism"
  },
  {
   "slug": "malati",
   "nome": "Malati e sofferenza",
   "tipo": "tema",
   "rx": "\\bmalat[io]\\b|\\bmalattia|ospedal|sofferen",
-  "qid": "Q12136"
+  "qid": "Q12136",
+  "slug_en": "the-sick-and-suffering",
+  "nome_en": "The sick and suffering"
  },
  {
   "slug": "ecumenismo",
   "nome": "Ecumenismo",
   "tipo": "tema",
   "rx": "ecumenic|ortodoss|anglican|luteran|unità dei cristiani|Bartolomeo|Costantinopoli|Nicea",
-  "qid": "Q156112"
+  "qid": "Q156112",
+  "slug_en": "ecumenism",
+  "nome_en": "Ecumenism"
  },
  {
   "slug": "carcere",
   "nome": "Carcere e detenuti",
   "tipo": "tema",
   "rx": "carcer|detenut",
-  "qid": "Q40357"
+  "qid": "Q40357",
+  "slug_en": "prisons-and-prisoners",
+  "nome_en": "Prisons and prisoners"
  },
  {
   "slug": "donne",
   "nome": "Donne",
   "tipo": "tema",
   "rx": "(?<!uomini e )\\bdonne\\b",
-  "qid": "Q467"
+  "qid": "Q467",
+  "slug_en": "women",
+  "nome_en": "Women"
  },
  {
   "slug": "giornata-mondiale-della-gioventu",
   "nome": "Giornata mondiale della gioventù",
   "tipo": "evento",
   "rx": "Giornat[ae] [Mm]ondial[ei] della [Gg]ioventù|\\bGmg\\b|\\bGMG\\b|Seul",
-  "qid": "Q273039"
+  "qid": "Q273039",
+  "slug_en": "world-youth-day",
+  "nome_en": "World Youth Day"
  },
  {
   "slug": "curia-romana",
   "nome": "Curia romana",
   "tipo": "tema",
   "rx": "\\bCuria\\b|[Dd]icaster",
-  "qid": "Q108169"
+  "qid": "Q108169",
+  "slug_en": "roman-curia",
+  "nome_en": "Roman Curia"
  },
  {
   "slug": "agostiniani",
   "nome": "Agostiniani",
   "tipo": "tema",
   "rx": "agostinian|Ordine di Sant.Agostino",
-  "qid": "Q29075"
+  "qid": "Q29075",
+  "slug_en": "augustinians",
+  "nome_en": "Augustinians"
  },
  {
   "slug": "dilexi-te",
   "nome": "Dilexi te",
   "tipo": "tema",
   "rx": "Dilexi te",
-  "qid": "Q136450956"
+  "qid": "Q136450956",
+  "slug_en": "dilexi-te",
+  "nome_en": "Dilexi te"
  },
  {
   "slug": "argentina",
   "nome": "Argentina",
   "tipo": "luogo",
   "rx": "Argentina|Buenos Aires|Luján",
-  "qid": "Q414"
+  "qid": "Q414",
+  "slug_en": "argentina",
+  "nome_en": "Argentina"
  },
  {
   "slug": "terremoti",
   "nome": "Terremoti e ricostruzione",
   "tipo": "tema",
-  "rx": "terremot|sisma|sismic|ricostruzion"
+  "rx": "terremot|sisma|sismic|ricostruzion",
+  "slug_en": "earthquakes-and-reconstruction",
+  "nome_en": "Earthquakes and reconstruction"
  },
  {
   "slug": "guerra",
   "nome": "Guerra",
   "tipo": "tema",
   "rx": "\\bguerr[ae]\\b",
-  "qid": "Q198"
+  "qid": "Q198",
+  "slug_en": "war",
+  "nome_en": "War"
  }
 ]

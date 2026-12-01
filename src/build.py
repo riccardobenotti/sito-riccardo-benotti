@@ -431,6 +431,7 @@ def main():
     page += nav('en', True, '/') + '<main id="contenuto">' + body + '</main>' + footer('en') + COPY_JS + '</body>\n</html>\n'
     write('/en/', page); urls.append(('/en/', oggi))
 
+    EN_COPPIE.clear(); EN_COPPIE.update(coppie_en(EN_MAP))
     TEMI = calcola_temi(puntate)
     urls += archivio(puntate)
     u_en, punt_en = filo_en(puntate, EN_MAP)
@@ -440,6 +441,10 @@ def main():
         en_coppie['/filo/'] = '/en/filo/'
     urls += temi(puntate, TEMI)
     urls += viaggi(puntate)
+    u_te = temi_en(punt_en, TEMI) + viaggi_en(punt_en)
+    urls += u_te
+    fatte_en = {u for u, *_ in u_en + u_te}
+    en_coppie.update({k: v for k, v in EN_COPPIE.items() if v in fatte_en})
     urls += libri()
 
     # crediti delle immagini (licenza e acquisizione per i metadati immagine)
@@ -507,10 +512,12 @@ def main():
 
 
 EN_MAP = {}
+EN_COPPIE = {}
 exec((SRC / 'archivio.py').read_text())
 exec((SRC / 'filo_en.py').read_text())
 exec((SRC / 'temi.py').read_text())
 exec((SRC / 'viaggi.py').read_text())
+exec((SRC / 'temi_en.py').read_text())
 exec((SRC / 'libri.py').read_text())
 
 

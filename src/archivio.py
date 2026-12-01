@@ -72,6 +72,9 @@ def _serie_ld():
 
 
 def _pagina(title, desc, path, body, graph, og_type='website', img=None, extra='', body_cls='', alt=None, switch='/en/'):
+    if alt is None and path in EN_COPPIE:
+        alt = [('it', path), ('en', EN_COPPIE[path]), ('x-default', path)]
+        switch = EN_COPPIE[path]
     page = head('it', title, desc, path, alt=alt, og_type=og_type,
                 jsonld={"@context": "https://schema.org", "@graph": graph}, extra=extra)
     if img:

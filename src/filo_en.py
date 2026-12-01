@@ -116,12 +116,13 @@ def filo_en(puntate_it, EN):
         righe = ''.join(f'\n        <li><time class="mono" datetime="{p["data"]}">{data_en(p["data"])}{bandiera(p, "en")}</time><a href="{p["url"]}">{p["titolo_html"]}</a></li>' for p in mesi[k])
         blocchi += f'''
     <section class="mese" id="m{k}">
-      <h2>{MONTHS[int(k[5:7]) - 1]} {k[:4]}</h2>
+      <h2><a href="/en/filo/{k[:4]}/{k[5:7]}/">{MONTHS[int(k[5:7]) - 1]} {k[:4]}</a></h2>
       <ol class="archivio filo-linea">{righe}
       </ol>
     </section>'''
     bric, bld = _briciole([('Home', '/en/'), (SERIE_EN, None)], 'Breadcrumb')
     n_it = len(puntate_it)
+    indice_mesi = ''.join(f'<li><a href="/en/filo/{k[:4]}/{k[5:7]}/">{MONTHS[int(k[5:7]) - 1]} {k[:4]}</a> <span class="n">{len(mesi[k])}</span></li>' for k in sorted(mesi, reverse=True))
     body = f'''<div class="wrap">
   <main class="pagina larga">
     {bric}
@@ -130,6 +131,8 @@ def filo_en(puntate_it, EN):
     {SEGNO}
     <p class="intro">{html.escape(INTRO_EN)} <a href="{LINKEDIN}">Follow it on LinkedIn</a> or with the <a href="/en/filo/feed.xml">RSS feed</a>.</p>
     <p class="nota-trad">{ORIGINALE}</p>
+    <nav class="mesi" aria-label="Archive by month"><span class="label">Archive by month</span><ul>{indice_mesi}</ul></nav>
+    <p class="ultima-p"><span class="label">By subject</span> <a href="/en/filo/topics/">People, places and topics of the instalments</a> · <a href="/en/filo/journeys/">The Pope’s journeys</a></p>
     <p class="ultima-p"><span class="label">In Italian</span> <a href="/filo/" hreflang="it" lang="it">The complete archive: {n_it} instalments</a></p>
     <p class="ultima-p"><span class="label">Latest instalment</span> <a href="{punt[0]["url"]}">{punt[0]["titolo_html"]}</a> <time datetime="{punt[0]["data"]}">({data_en(punt[0]["data"])})</time></p>
     {blocchi}
@@ -144,6 +147,55 @@ def filo_en(puntate_it, EN):
     _pagina_en(f'{SERIE_EN}: Pope Leo XIV, day by day, in English | Riccardo Benotti', desc_idx, '/en/filo/', body, graph,
                alt=[('it', '/filo/'), ('en', '/en/filo/'), ('x-default', '/filo/')], switch='/filo/')
     urls.append(('/en/filo/', punt[0]['data']))
+
+    # --- pagine mensili /en/filo/AAAA/MM/
+    chiavi = sorted(mesi, reverse=True)
+    for i, k in enumerate(chiavi):
+        lista = mesi[k]
+        nome = f'{MONTHS[int(k[5:7]) - 1]} {k[:4]}'
+        voci = ''
+        for p in lista:
+            th = ''
+            if p.get('foto'):
+                th = f'<a class="th" href="{p["url"]}" tabindex="-1" aria-hidden="true"><img src="/img/filo/{p["foto"]}" alt="" loading="lazy" width="160" height="107"{fuoco(p)}></a>'
+            voci += f'''
+      <li class="voce-mese">
+        {th}<div><time class="mono" datetime="{p["data"]}">{data_en(p["data"])}{bandiera(p, "en")}</time>
+        <h2><a href="{p["url"]}">{p["titolo_html"]}</a></h2>
+        <p>{html.escape(taglia(p["sommario"], 260))}</p></div>
+      </li>'''
+        prec = chiavi[i + 1] if i + 1 < len(chiavi) else None
+        succ = chiavi[i - 1] if i > 0 else None
+        mu = lambda x: f'/en/filo/{x[:4]}/{x[5:7]}/'
+        mn = lambda x: f'{MONTHS[int(x[5:7]) - 1]} {x[:4]}'
+        vic = '<nav class="vicine">'
+        vic += f'<a href="{mu(prec)}"><span class="label">← Previous month</span>{mn(prec)}</a>' if prec else '<span></span>'
+        vic += f'<a href="{mu(succ)}" style="text-align:right"><span class="label">Next month →</span>{mn(succ)}</a>' if succ else '<span></span>'
+        vic += '</nav>'
+        path, path_it = mu(k), f'/filo/{k[:4]}/{k[5:7]}/'
+        bric, bld = _briciole([('Home', '/en/'), (SERIE_EN, '/en/filo/'), (nome, None)], 'Breadcrumb')
+        body = f'''<div class="wrap">
+  <main class="pagina larga">
+    {bric}
+    <span class="label gold">{SERIE_EN} · {len(lista)} instalments</span>
+    <h1>The Thread of the Day, <em>{nome}</em></h1>
+    {SEGNO}
+    <p class="intro">The {nome} instalments of Riccardo Benotti’s daily column on Pope Leo XIV, in English. <a href="{path_it}" hreflang="it" lang="it">The Italian originals</a>.</p>
+    <ol class="lista-mese filo-linea">{voci}
+    </ol>
+    {vic}
+  </main>
+</div>
+'''
+        graph = [{"@type": "CollectionPage", "@id": SITE + path, "url": SITE + path, "name": f'{SERIE_EN} – {nome}',
+                  "inLanguage": "en", "isPartOf": {"@id": SITE + "/en/filo/"},
+                  "hasPart": [{"@type": "NewsArticle", "headline": p['titolo_txt'][:110], "url": SITE + p['url'], "datePublished": p['pubblicato']} for p in lista]},
+                 bld]
+        _pagina_en(f'Pope Leo XIV, {nome}: instalments of “{SERIE_EN}” | Riccardo Benotti',
+                   taglia(f'The {len(lista)} instalments of {nome} of “{SERIE_EN}”, Riccardo Benotti’s daily column on the pontificate of Leo XIV: '
+                          + '; '.join(p['titolo_txt'] for p in lista[:3]), 158), path, body, graph,
+                   alt=[('it', path_it), ('en', path), ('x-default', path_it)], switch=path_it)
+        urls.append((path, lista[0]['data']))
 
     # --- una pagina per puntata
     for i, p in enumerate(punt):
@@ -180,6 +232,7 @@ def filo_en(puntate_it, EN):
       <div class="filo-chiusa">{CHIUSA}</div>
       <p class="nota-trad">{nota}</p>
       {_fonti_en(p)}
+      {temi_chip_en(p)}
       <div class="meta puntata-meta"><a href="{p["url_it"]}" hreflang="it" lang="it">Read the Italian original</a><a href="{p["linkedin"]}">The Italian post on LinkedIn</a><a href="/en/filo/">All instalments in English</a></div>
     </article>
     {vic}

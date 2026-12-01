@@ -23,7 +23,9 @@
     "2026-11-16",
     "2026-11-17",
     "2026-11-18"
-   ]
+   ],
+   "titolo_en": "Uruguay, Argentina and Peru",
+   "periodo_en": "November 2026"
   },
   {
    "slug": "francia",
@@ -38,7 +40,9 @@
     "2026-09-27",
     "2026-09-28",
     "2026-09-30"
-   ]
+   ],
+   "titolo_en": "France: Paris, Lourdes, Metz",
+   "periodo_en": "September 2026"
   },
   {
    "slug": "spagna",
@@ -55,7 +59,9 @@
     "2026-06-11",
     "2026-06-12",
     "2026-06-17"
-   ]
+   ],
+   "titolo_en": "Spain: Madrid, Barcelona, Canary Islands",
+   "periodo_en": "June 2026"
   },
   {
    "slug": "africa",
@@ -75,7 +81,9 @@
     "2026-04-21",
     "2026-04-22",
     "2026-04-23"
-   ]
+   ],
+   "titolo_en": "Algeria, Cameroon, Angola and Equatorial Guinea",
+   "periodo_en": "April 2026"
   },
   {
    "slug": "monaco",
@@ -84,7 +92,9 @@
    "periodo": "marzo 2026",
    "puntate": [
     "2026-03-28"
-   ]
+   ],
+   "titolo_en": "Principality of Monaco",
+   "periodo_en": "March 2026"
   },
   {
    "slug": "assisi-2026-10",
@@ -95,7 +105,9 @@
     "2026-10-03",
     "2026-10-23",
     "2026-10-25"
-   ]
+   ],
+   "titolo_en": "Assisi, 40 years of the Meeting for Peace (visit cancelled)",
+   "periodo_en": "October 2026"
   },
   {
    "slug": "genazzano",
@@ -104,7 +116,9 @@
    "periodo": "settembre 2026",
    "puntate": [
     "2026-09-07"
-   ]
+   ],
+   "titolo_en": "Genazzano",
+   "periodo_en": "September 2026"
   },
   {
    "slug": "san-marino-rimini",
@@ -114,7 +128,9 @@
    "puntate": [
     "2026-08-12",
     "2026-08-22"
-   ]
+   ],
+   "titolo_en": "San Marino and Rimini",
+   "periodo_en": "August 2026"
   },
   {
    "slug": "assisi-2026-08",
@@ -123,7 +139,9 @@
    "periodo": "agosto 2026",
    "puntate": [
     "2026-08-06"
-   ]
+   ],
+   "titolo_en": "Assisi, with young people",
+   "periodo_en": "August 2026"
   },
   {
    "slug": "vallepietra-subiaco",
@@ -132,7 +150,9 @@
    "periodo": "luglio 2026",
    "puntate": [
     "2026-07-22"
-   ]
+   ],
+   "titolo_en": "Vallepietra and Subiaco",
+   "periodo_en": "July 2026"
   },
   {
    "slug": "montecassino",
@@ -141,7 +161,9 @@
    "periodo": "luglio 2026",
    "puntate": [
     "2026-07-20"
-   ]
+   ],
+   "titolo_en": "Montecassino",
+   "periodo_en": "July 2026"
   },
   {
    "slug": "lampedusa",
@@ -150,7 +172,9 @@
    "periodo": "luglio 2026",
    "puntate": [
     "2026-07-04"
-   ]
+   ],
+   "titolo_en": "Lampedusa",
+   "periodo_en": "July 2026"
   },
   {
    "slug": "pavia",
@@ -160,7 +184,9 @@
    "puntate": [
     "2026-06-19",
     "2026-06-20"
-   ]
+   ],
+   "titolo_en": "Pavia",
+   "periodo_en": "June 2026"
   },
   {
    "slug": "acerra",
@@ -169,7 +195,9 @@
    "periodo": "maggio 2026",
    "puntate": [
     "2026-05-23"
-   ]
+   ],
+   "titolo_en": "Acerra, the Land of Fires",
+   "periodo_en": "May 2026"
   },
   {
    "slug": "pompei-napoli",
@@ -178,7 +206,10 @@
    "periodo": "maggio 2026",
    "puntate": [
     "2026-05-08"
-   ]
+   ],
+   "titolo_en": "Pompeii and Naples",
+   "periodo_en": "May 2026"
   }
- ]
+ ],
+ "intro_en": "The apostolic journeys and visits in Italy of Pope Leo XIV, told day by day in “Leo, the Thread of the Day”. For each journey, the instalments in date order."
 }
