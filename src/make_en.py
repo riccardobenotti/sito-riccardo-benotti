@@ -74,7 +74,7 @@ PAIRS = [
     ('">Il sito del libro</a>', '">The book’s website</a>'),
     ('<span class="label">Rassegna stampa</span>', '<span class="label">In the press</span>'),
     ('>«Intelligenza artificiale e patrimoni ecclesiastici, ecco come cambia la gestione degli investimenti»</a>', '>“Intelligenza artificiale e patrimoni ecclesiastici, ecco come cambia la gestione degli investimenti” (in Italian)</a>'),
-    ('<span class="tit">«I beni della Chiesa: custodire il futuro nel solco della missione»</span>', '<span class="tit">“I beni della Chiesa: custodire il futuro nel solco della missione” (preface to the book)</span>'),
+    ('<a href="https://www.governareilpatrimonio.it/assets/rassegna/2026-12-02-avvenire-baturi-i-beni-della-chiesa.pdf">«I beni della Chiesa: custodire il futuro nel solco della missione»</a>', '<a href="https://www.governareilpatrimonio.it/assets/rassegna/2026-12-02-avvenire-baturi-i-beni-della-chiesa.pdf">“I beni della Chiesa: custodire il futuro nel solco della missione” (preface to the book)</a>'),
     ('<span class="fonte">Avvenire (L’economia civile), mons. Giuseppe Baturi, 2 dicembre 2026</span>', '<span class="fonte">Avvenire (L’economia civile), Archbishop Giuseppe Baturi, 2 December 2026</span>'),
     ('<span class="fonte">MF Milano Finanza, Giusy Iorlano, 27 novembre 2026</span>', '<span class="fonte">MF Milano Finanza, Giusy Iorlano, 27 November 2026</span>'),
     ('LAS · in produzione', 'LAS · in production'),
