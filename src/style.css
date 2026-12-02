@@ -173,6 +173,8 @@ h2.big { font-family: var(--display); font-weight: 500; font-size: clamp(1.9rem,
 .libro .rassegna .label { color: var(--rosso); }
 .libro .rassegna a { color: var(--gold); font-weight: 600; line-height: 1.4; }
 .libro .rassegna .fonte { font-size: 0.88rem; }
+.libro .rassegna .tit { color: var(--ink); font-weight: 600; line-height: 1.4; }
+.libro .rassegna .fonte + a, .libro .rassegna .fonte + .tit { margin-top: 0.5rem; }
 .arrivo { margin-bottom: 2.5rem; background: var(--paper-alt); border-color: transparent; padding: 1.5rem 1.6rem; border: 1px solid var(--rule); border-radius: 6px; display: grid; gap: 1.2rem; }
 .arrivo .item h3 { font-family: var(--display); font-weight: 400; font-style: italic; font-size: 1.45rem; margin: 0.25rem 0 0.2rem; line-height: 1.2; }
 .arrivo .item p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
