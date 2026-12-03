@@ -567,10 +567,12 @@ body.lp-body-new-journalism {
 .btn-compra { display: inline-block; padding: 0.6rem 1.1rem; border-radius: 4px; background: var(--gold); color: var(--paper); font-weight: 700; font-size: 0.92rem; letter-spacing: 0.01em; line-height: 1.2; text-decoration: none; white-space: nowrap; box-shadow: 0 1px 2px rgba(27,35,54,.15); transition: filter .2s ease, transform .2s ease; }
 .btn-compra:hover, .btn-compra:focus-visible { filter: brightness(1.12); transform: translateY(-1px); }
 .libro .compra { margin: 0; }
+.libro > div > p:not(.compra), .voce p { text-wrap: pretty; }
 .lp-testa .compra { margin: 1.1rem 0 0; }
 @media (min-width: 900px) {
   .libro .compra { float: right; margin: 0.35rem 0 0.8rem 1.5rem; }
   .libro > div > p:not(.compra) { max-width: none; }
+  .libro h3 { text-wrap: pretty; }
 }
 @media (max-width: 899px) {
   .libro > div { display: flex; flex-direction: column; }
