@@ -3,7 +3,7 @@
   "slug": "papa-francesco",
   "nome": "Papa Francesco",
   "tipo": "persona",
-  "rx": "(?<!San )(?<!Sant’)(?<!Sant')Francesco(?! d)(?! [A-ZÀ-Ý][a-zà-ý])|Bergoglio",
+  "rx": "(?<!San )(?<!Sant’)(?<!Sant')Francesco(?! d['’]| di | de )(?! [A-ZÀ-Ý][a-zà-ý])|Bergoglio",
   "qid": "Q450675",
   "slug_en": "pope-francis",
   "nome_en": "Pope Francis"
@@ -75,7 +75,7 @@
   "slug": "medio-oriente",
   "nome": "Medio Oriente",
   "tipo": "luogo",
-  "rx": "Medio Oriente|Gaza|Israele|Terra Santa|Palestin|Gerusalemme|\\bIran\\b|Siria",
+  "rx": "Medio Oriente|Gaza|Israele|Terra Santa|Palestin|Gerusalemme|\\bIran\\b|Siria|palestines",
   "qid": "Q7204",
   "slug_en": "middle-east",
   "nome_en": "Middle East"
