@@ -69,7 +69,7 @@ PAIRS = [
     ('2026 · Marcianum Press · con Dario Sgrulletti', '2026 · Marcianum Press · with Dario Sgrulletti'),
     ('<p>Come governare i beni di diocesi e congregazioni quando l’intelligenza artificiale entra nelle analisi e nelle decisioni finanziarie: un quadro di governo per economi, superiori e amministratori, con checklist, modelli e glossario. Il principio è uno: «L’esecuzione si delega, la coscienza no». Prefazione di mons. Giuseppe Baturi, note introduttive di padre Arturo Sosa e suor Oonah O’Shea.</p>',
      '<p>How to govern the assets of dioceses and religious congregations once artificial intelligence enters financial analysis and decision-making: a governance framework for bursars, superiors and administrators, with checklists, templates and a glossary. One principle runs through it: “Execution can be delegated, conscience cannot.” Preface by Archbishop Giuseppe Baturi, with introductory notes by Fr Arturo Sosa and Sr Oonah O’Shea.</p>'),
-    ('<span class="label gold uscita">In libreria dal 4 dicembre 2026</span>', '<span class="label gold uscita">In bookshops from 4 December 2026</span>'),
+    ('<span class="label gold uscita">In libreria</span>', '<span class="label gold uscita">Now in bookshops</span>'),
     ('<div class="dati"><span>320 pagine</span>', '<div class="dati"><span>320 pages</span>'),
     ('">Il sito del libro</a>', '">The book’s website</a>'),
     ('<span class="label">Rassegna stampa</span>', '<span class="label">In the press</span>'),
