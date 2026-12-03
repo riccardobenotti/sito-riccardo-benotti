@@ -75,6 +75,10 @@
    ],
    "dove": [
     [
+     "Acquista su Amazon",
+     "https://www.amazon.it/dp/889222381X"
+    ],
+    [
      "Scheda dell’editore, Edizioni San Paolo",
      "https://www.edizionisanpaolo.it/varie_1/narrativa/le-vele_1/libro/covid-19-preti-in-prima-linea.aspx"
     ],
@@ -165,7 +169,8 @@
     "preti morti di Covid",
     "sacerdoti e pandemia",
     "Covid-19 e Chiesa italiana"
-   ]
+   ],
+   "amazon": "https://www.amazon.it/dp/889222381X"
   },
   {
    "slug": "viaggio-nella-vita-religiosa",
@@ -271,6 +276,10 @@
    ],
    "dove": [
     [
+     "Acquista su Amazon",
+     "https://www.amazon.it/dp/8820997304"
+    ],
+    [
      "Catalogo SBN, biblioteche italiane che lo possiedono",
      "https://opac.sbn.it/bid/UM10163501"
     ],
@@ -315,7 +324,8 @@
     "superiori generali",
     "Anno della vita consacrata",
     "interviste ai superiori generali"
-   ]
+   ],
+   "amazon": "https://www.amazon.it/dp/8820997304"
   },
   {
    "slug": "viaggio-nel-new-journalism-americano",
@@ -338,6 +348,10 @@
     "Il ritmo serrato di quel pezzo e i continui cambi di scena segnano, nel libro, l’inizio del New Journalism: un movimento dalla fama breve, che ha lasciato però in eredità stili e tecniche confluiti nella «nonfiction novel», espressione di un modo diverso di percepire la realtà."
    ],
    "dove": [
+    [
+     "Acquista su Amazon",
+     "https://www.amazon.it/dp/8854822930"
+    ],
     [
      "Catalogo SBN, biblioteche italiane che lo possiedono",
      "https://opac.sbn.it/bid/MIL0768869"
@@ -395,7 +409,8 @@
      "Gianpaolo Altamura, «The Dramatic Writing of Oriana Fallaci between Journalism and Literature», Journal of Contemporary Philology 6(1)",
      "https://doi.org/10.37834/JCP2361051a"
     ]
-   ]
+   ],
+   "amazon": "https://www.amazon.it/dp/8854822930"
   }
  ],
  "aggiornato": "2026-11-11"

@@ -90,6 +90,7 @@ def libri():
           <h1>{e(l["titolo"])}{('<span class="sub">' + e(l["sottotitolo"]) + '</span>') if l["sottotitolo"] else ''}</h1>
           <p class="lp-lead">{e(l["lead"])}</p>
           <div class="dati lp-dati">{dati}</div>
+          {('<p class="compra"><a class="btn-compra" href="' + l["amazon"] + '" rel="noopener">Acquista su Amazon</a></p>') if l.get("amazon") else ''}
         </div>
       </div>
     </div>

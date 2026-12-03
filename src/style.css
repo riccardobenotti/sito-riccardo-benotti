@@ -562,3 +562,8 @@ body.lp-body-new-journalism {
 
 /* Contributi in volume, sotto i libri */
 .contrib-h { margin-top: 3rem; }
+
+/* Pulsante «Acquista su Amazon» nei libri */
+.compra { margin: 0.95rem 0 0; }
+.btn-compra { display: inline-block; padding: 0.5rem 1rem; border: 1px solid var(--gold); border-radius: 3px; color: var(--gold); font-weight: 600; font-size: 0.92rem; letter-spacing: 0.01em; text-decoration: none; transition: background-color .2s ease, color .2s ease; }
+.btn-compra:hover, .btn-compra:focus-visible { background: var(--gold); color: var(--paper); }
