@@ -559,3 +559,6 @@ body.lp-body-new-journalism {
 @media (prefers-reduced-motion: reduce) { .libro .cover a img { transition: none; } .libro .cover a:hover img, .libro .cover a:focus-visible img { transform: none; } }
 
 .nota-trad { margin: 1.2rem 0 0; font-size: 0.92rem; color: var(--ink-soft); font-style: italic; }
+
+/* Contributi in volume, sotto i libri */
+.contrib-h { margin-top: 3rem; }
