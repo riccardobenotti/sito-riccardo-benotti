@@ -157,6 +157,8 @@ PAIRS = [
     ('>Patrimonio ecclesiale e imprese sociali: quando il bene affidato diventa lavoro</a></h4>', '>Patrimonio ecclesiale e imprese sociali: quando il bene affidato diventa lavoro (Church property and social enterprises: when the goods entrusted become work)</a></h4>'),
     ('<a href="https://www.rivistaimpresasociale.it/forum/articolo/patrimonio-ecclesiale-e-imprese-sociali-quando-il-bene-affidato-diventa-lavoro">Patrimonio ecclesiale e imprese sociali: quando il bene affidato diventa lavoro</a>', '<a href="https://www.rivistaimpresasociale.it/forum/articolo/patrimonio-ecclesiale-e-imprese-sociali-quando-il-bene-affidato-diventa-lavoro">Patrimonio ecclesiale e imprese sociali: quando il bene affidato diventa lavoro</a>'),
     ('<span class="fonte">Impresa Sociale, IS Forum, Riccardo Benotti, 3 dicembre 2026</span>', '<span class="fonte">Impresa Sociale, IS Forum, Riccardo Benotti, 3 December 2026</span>'),
+    ('<span class="fonte">SIR, Filippo Passantino, 4 dicembre 2026</span>', '<span class="fonte">SIR, Filippo Passantino, 4 December 2026</span>'),
+    ('<span class="fonte">SIR, 4 dicembre 2026</span>', '<span class="fonte">SIR, 4 December 2026</span>'),
     ('<span class="label tipo">Articolo in rivista</span>', '<span class="label tipo">Journal article</span>'),
     ('anno 7, n. 1, pp. 123–129.', 'vol. 7, no. 1, pp. 123–129.'),
     ('<p><i>Vocazioni</i>, n. 2, marzo–aprile 2017.</p>', '<p><i>Vocazioni</i>, no. 2, March–April 2017.</p>'),
