@@ -201,7 +201,7 @@
   "slug": "natale",
   "nome": "Natale",
   "tipo": "evento",
-  "rx": "Natale|Presepe|Epifania",
+  "rx": "Natale|Presepe|Epifania|natalizi\\b",
   "qid": "Q19809",
   "slug_en": "christmas",
   "nome_en": "Christmas"
