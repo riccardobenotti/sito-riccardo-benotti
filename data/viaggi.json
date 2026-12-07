@@ -3,6 +3,17 @@
  "intro": "I viaggi apostolici e le visite in Italia di papa Leone XIV, raccontati giorno per giorno in «Leone, il filo del giorno». Per ogni viaggio, le puntate in ordine di data.",
  "viaggi": [
   {
+   "slug": "croazia-slovenia",
+   "titolo": "Croazia e Slovenia",
+   "tipo": "estero",
+   "periodo": "maggio 2027",
+   "puntate": [
+    "2026-12-07"
+   ],
+   "titolo_en": "Croatia and Slovenia",
+   "periodo_en": "May 2027"
+  },
+  {
    "slug": "uruguay-argentina-peru",
    "titolo": "Uruguay, Argentina e Perù",
    "tipo": "estero",
