@@ -111,7 +111,7 @@
   "slug": "spagna",
   "nome": "Spagna",
   "tipo": "luogo",
-  "rx": "Spagna|Madrid|Barcellona|Canarie|Tenerife|Gran Canaria|Montserrat|Sagrada",
+  "rx": "(?<![Pp]iazza di )Spagna|Madrid|Barcellona|Canarie|Tenerife|Gran Canaria|Montserrat|Sagrada",
   "qid": "Q29",
   "slug_en": "spain",
   "nome_en": "Spain"
@@ -201,7 +201,7 @@
   "slug": "natale",
   "nome": "Natale",
   "tipo": "evento",
-  "rx": "Natale|Presepe|Epifania|natalizi\\b",
+  "rx": "Natale|Presepe|presep[ei]\\b|[Pp]resepi\\b|Epifania|natalizi\\b",
   "qid": "Q19809",
   "slug_en": "christmas",
   "nome_en": "Christmas"
@@ -255,7 +255,7 @@
   "slug": "magnifica-humanitas",
   "nome": "Magnifica humanitas",
   "tipo": "tema",
-  "rx": "Magnifica [Hh]umanitas",
+  "rx": "[Mm]agnifica [Hh]umanitas",
   "qid": "Q139027804",
   "slug_en": "magnifica-humanitas",
   "nome_en": "Magnifica humanitas"
@@ -282,7 +282,7 @@
   "slug": "maria-madre-di-gesu",
   "nome": "La Madonna",
   "tipo": "persona",
-  "rx": "Madonna|Vergine Maria|Maria Santissima|Madre di Dio|\\bmarian[ao]\\b|\\bRosario\\b|Lourdes|Fatima|Fátima|Guadalupe|Pompei",
+  "rx": "Madonna|Vergine Maria|Maria Santissima|Madre di Dio|\\bmarian[ao]\\b|\\bRosario\\b|Lourdes|Fatima|Fátima|Guadalupe|Pompei|(?<!Oblati di )Maria Immacolata(?! della)|(?:per l|all|dell)['’]Immacolata(?! Concezione)|Tota Pulchra",
   "qid": "Q345",
   "slug_en": "virgin-mary",
   "nome_en": "The Virgin Mary"
