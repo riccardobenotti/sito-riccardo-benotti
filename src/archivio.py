@@ -43,7 +43,7 @@ def titolo_seo(p):
     t = p['titolo_txt']
     pre = f'Papa Leone XIV, {data_it(p["data"])}: '
     cap = max(82 - len(pre), 30)
-    frasi = re.split(r'(?<=[.!?”"])\s+(?=[A-ZÀ-Ý“"])', t)
+    frasi = re.split(r'(?<=[.!?”"])(?<![Mm]ons\.)(?<![Cc]ard\.)\s+(?=[A-ZÀ-Ý“"])', t)
     prima = frasi[0].rstrip('.')
     for f in frasi[1:]:
         if len(prima) >= 30:
@@ -53,7 +53,12 @@ def titolo_seo(p):
     if len(prima) >= 20:
         t = prima
     if len(t) > cap:
-        taglio = max((i for i in (t.rfind(sep, 0, cap + 1) for sep in (': ', '. ', ', ', ' – ', ' e ', ' ma ', ' per ', ' con ')) if i >= 16), default=None)
+        def _ultimo(sep):
+            i = t.rfind(sep, 0, cap + 1)
+            while i >= 0 and sep == '. ' and t[:i].lower().endswith(('mons', 'card')):
+                i = t.rfind(sep, 0, i)
+            return i
+        taglio = max((i for i in map(_ultimo, (': ', '. ', ', ', ' – ', ' e ', ' ma ', ' per ', ' con ')) if i >= 16), default=None)
         t = t[:taglio] if taglio else t[:cap + 1].rsplit(' ', 1)[0]
         parole = t.split(' ')
         while len(parole) > 3 and re.fullmatch(r'(?i)(e|è|non|come|sono|sia|di|a|da|in|con|su|per|tra|fra|il|lo|la|le|i|gli|un|una|del|della|dei|delle|al|alla|ai|alle|nel|nella|che|ma|o)', parole[-1].strip(',;:')):
