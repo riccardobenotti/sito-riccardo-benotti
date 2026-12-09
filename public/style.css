@@ -23,12 +23,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #121A24; --paper-alt: #1A2431; --ink: #ECE9E2; --ink-soft: #A9B3BC; --rule: #2B3644; --gold: #A6BFD3; --rosso: #D2AE5C;
-    --band: #0B1119; --band-ink: #ECE9E2; --band-soft: #9FB0BF; --cover-box: #1F2A37; --cover-ombra: #0B1119; color-scheme: dark;
+    --band: #0B1119; --band-ink: #ECE9E2; --band-soft: #9FB0BF; --cover-box: #1F2A37; --cover-ombra: #2E3A4A; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #121A24; --paper-alt: #1A2431; --ink: #ECE9E2; --ink-soft: #A9B3BC; --rule: #2B3644; --gold: #A6BFD3; --rosso: #D2AE5C;
-    --band: #0B1119; --band-ink: #ECE9E2; --band-soft: #9FB0BF; --cover-box: #1F2A37; --cover-ombra: #0B1119; color-scheme: dark;
+    --band: #0B1119; --band-ink: #ECE9E2; --band-soft: #9FB0BF; --cover-box: #1F2A37; --cover-ombra: #2E3A4A; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -830,3 +830,10 @@ p.big { font-family: var(--display); font-weight: 600; font-size: clamp(1.4rem, 
 /* Titolo della rubrica in home: porta all'archivio del Filo */
 .filo-title > a.filo-tit-link { min-width: 0; color: inherit; text-decoration: none; }
 .filo-title > a.filo-tit-link:hover { color: var(--rosso); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
+
+/* Computer: copertina del libro in libreria più grande e in vista */
+@media (min-width: 761px) {
+  .libro-primo { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); }
+  .libro-primo .vl-cover a { aspect-ratio: auto; padding: 2rem 2.4rem 2.4rem; }
+  .libro-primo .vl-cover img { width: 100%; max-width: 15rem; box-shadow: 9px 10px 0 var(--cover-ombra); }
+}
