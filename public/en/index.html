@@ -21,15 +21,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1B2336">
+<meta name="theme-color" content="#FCFAF5">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=e918b44c">
+<link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=6a3ac0b1">
 <link rel="alternate" type="application/rss+xml" title="Leone, il filo del giorno" href="https://riccardobenotti.it/filo/feed.xml">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -179,170 +179,77 @@
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5dbe16ea38a5458b937287b9e55afe86"}'></script>
 </head>
 <body>
-<nav class="nav" aria-label="Sections">
+<header class="testata testata-home">
   <div class="wrap">
-    <a class="brand" href="/en/">Riccardo Benotti</a>
-    <ul>
-      <li><a class="link" href="#filo">Thread of the Day</a></li>
-      <li><a class="link" href="#profile">Profile</a></li>
-      <li><a class="link" href="#books">Books</a></li>
-      <li><a class="link" href="#writing">Writing and talks</a></li>
-      <li><a class="link" href="#research">Research</a></li>
-      <li><a class="link" href="#contact">Contact</a></li>
-      <li><a class="lang" href="/" hreflang="it" lang="it" title="Versione italiana">IT</a></li>
-    </ul>
+    <div class="testata-top">
+      <h1 class="testata-nome"><img class="testata-foto" src="/img/ritratto-2026b-360.webp" width="360" height="360" alt="Portrait of Riccardo Benotti" fetchpriority="high"><span>Riccardo Benotti</span></h1>
+      <p class="motto">I follow the Pope and the Church for SIR.<br>I study how artificial intelligence is changing journalism.</p>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu<span aria-hidden="true"></span></button>
+    </div>
+    <nav class="menu" id="menu" aria-label="Sections">
+      <ul>
+        <li><a class="link filo-link" href="#filo">Thread of the Day</a></li>
+        <li><a class="link" href="#writing">Writing and talks</a></li>
+        <li><a class="link" href="#books">Books</a></li>
+        <li><a class="link" href="#research">Research</a></li>
+        <li><a class="link" href="#profile">Profile</a></li>
+        <li><a class="link" href="#contact">Contact</a></li>
+      </ul>
+      <a class="lang" href="/" hreflang="it" lang="it" title="Versione italiana">IT</a>
+    </nav>
   </div>
-</nav>
-<main id="contenuto">
-<div class="wrap" id="top">
-  <header class="hero">
-    <div class="hero-top">
-      <div class="hero-text">
-        <span class="label">Journalist · Accredited to the Holy See Press Office</span>
-        <h1>Riccardo<br><em>Benotti</em></h1>
-    <p class="lede">He reports on the Pope and the Church for SIR, the news agency of the Italian Bishops’ Conference, and studies how artificial intelligence is changing journalism.</p>
-      </div>
-      <figure class="ritratto">
-        <img src="/img/ritratto-2026b.webp" srcset="/img/ritratto-2026b-360.webp 360w, /img/ritratto-2026b.webp 720w" sizes="(max-width: 760px) 40vw, 22rem" width="720" height="720" fetchpriority="high" alt="Portrait of Riccardo Benotti">
-      </figure>
-    </div>
-    <dl class="facts">
-      <div><dt class="label">SIR</dt><dd>Senior editor, on staff since 2006</dd></div>
-      <div><dt class="label">Books</dt><dd>Four books, two new projects</dd></div>
-      <div><dt class="label">CEI Film Commission</dt><dd>Member since 2020, current term 2024–2029</dd></div>
-      <div><dt class="label">PhD</dt><dd>Pontifical Salesian University, 2025</dd></div>
-    </dl>
-  </header>
-
+</header>
+<script>(function(){var t=document.querySelector('.testata');if(t)t.classList.add('js');var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');if(b&&m)b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.classList.toggle('aperto',!o);});})();</script>
+<main id="contenuto"><div class="wrap" id="top">
   <section id="filo" class="filo-sec">
-    <div class="filo-head">
-      <div>
-        <span class="label gold">Daily column</span>
-        <h2 class="filo-title">Leo, <em>the Thread of the Day</em></h2>
-        <svg class="filo-segno" viewBox="0 0 320 44" width="320" height="44" aria-hidden="true" focusable="false"><path class="gom" d="M12.0 33.9 A16 16 0 1 1 28.0 6.1 A16 16 0 1 1 12.0 33.9 M21.4 35.6 Q8.6 29.5 4.9 16.0 M27.1 33.9 Q12.3 26.5 7.6 10.6 M31.4 30.5 Q16.4 23.0 11.6 6.9 M34.6 25.7 Q21.1 19.0 16.9 4.7 M35.8 20.2 Q25.0 15.8 22.6 4.4 M5.1 24.7 Q19.6 19.5 27.2 6.2 M8.1 30.0 Q23.9 24.6 31.9 10.0" pathLength="1"/><path class="coda" d="M25.5 35.0 C26.5 35.5 28.4 37.2 31.5 37.5 C34.6 37.9 38.2 37.8 44.0 37.0 C49.8 36.2 57.3 35.2 66.0 33.0 C74.7 30.8 85.7 25.8 96.0 24.0 C106.3 22.2 117.3 21.0 128.0 22.0 C138.7 23.0 148.7 28.2 160.0 30.0 C171.3 31.8 184.0 33.8 196.0 33.0 C208.0 32.2 220.3 27.2 232.0 25.0 C243.7 22.8 254.7 20.2 266.0 19.5 C277.3 18.8 291.3 20.1 300.0 21.0 C308.7 21.9 315.0 24.3 318.0 25.0" pathLength="1"/></svg>
-      </div>
-      <p class="filo-intro">Every day, a reading of the news and engagements of Leo XIV, held together by a single thread. The column first appears in Italian, as <i lang="it">Leone, il filo del giorno</i>, on this site and on <a href="https://www.linkedin.com/in/riccardo-benotti-0a0534362">LinkedIn</a>, and is adapted here into English.</p>
-      <a class="btn-archivio" href="/en/filo/">All 277 instalments in English <span aria-hidden="true">→</span></a>
-    </div>
-    <ol class="filo filo-linea">
-      <li class="puntata ultima">
-        <figure class="foto"><img src="/img/filo/2026-12-09.webp" srcset="/img/filo/2026-12-09.webp 640w, /img/filo/2026-12-09-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 32rem" width="640" height="426" alt="Photo of the instalment of 9 December 2026: A single bishop for Nuoro and Lanusei, as Giovanni Caliandro is appointed. The Pope: “The diocese, to be loved like a spouse”"></figure>
-        <div class="corpo"><time class="mono" datetime="2026-12-09">9 December 2026</time><h3><a class="tit" href="/en/filo/2026-12-09/">A single bishop for Nuoro and Lanusei, as Giovanni Caliandro is appointed. The Pope: “The diocese, to be loved like a spouse”</a></h3></div>
-        <div class="seguito"><div class="testo"><p>At the General Audience the Pope recalls that the diocese is a portion of the people of God which the bishop is called to love like a spouse, and stresses shared responsibility through a pastoral commission of priests, religious and laity. At Unidroit he warns that a just international order cannot emerge from a technocratic logic. In the Bulletin, the dioceses of Nuoro and Lanusei are united again under one bishop, Giovanni Caliandro.</p></div><details><summary>Continue reading</summary><div class="testo"><p>General Audience in the Paul VI Hall, a catechesis on the decree <b>Christus Dominus</b>, and a Sardinian appointment in the Bulletin.</p><p>🪑 The foundation is sacramental, with the Council: “by Episcopal consecration the fullness of the sacrament of Orders is conferred”, and the diocese is “<b>a portion of the people of God</b>”, which the bishop “is called upon to love like a spouse”. His care does not stop at its boundaries. It reaches those “who have strayed from the faith” and those “who do not yet know the Gospel”.</p><p>🤝 The passage that carries weight: shared responsibility. The Synod of Bishops, established by Paul VI, has from the outset involved other members of the People of God, “a dimension which has been strengthened in recent years”, and the decree proposes in every diocese a pastoral commission “composed of priests, religious and laity”, so that the bishop’s authority takes on a more <b>participatory</b> form.</p><p>⚖️ In the morning, Unidroit, the International Institute for the Unification of Private Law, in its centenary year and with the Holy See a member since 1945. Leo XIV recalls that “a just and stable international order cannot emerge from the mere balance of power or from a <b>purely technocratic logic</b>”, and welcomes the instruments that support small-scale farmers and the forms of association that counterbalance “the power of large retail chains”.</p><p>🇮🇹 Nuoro and Lanusei are once again united in persona Episcopi under Giovanni Caliandro, rector of the Pontifical Regional Seminary of Apulia, following the resignation of Bishop Antonio Mura. Also appointed: the Archbishop of Pelotas and the Bishop of Nikopol.</p><p>The thread of the day lies in a <b>doctrine made flesh</b> on the very same day. In the morning, the bishop as the spouse of his Church. In the Bulletin, two Sardinian dioceses that once again share one.</p></div><div class="fonti"><span class="label">Sources</span><ul><li><a href="https://www.vatican.va/content/leo-xiv/en/audiences/2026/documents/20261209-udienza-generale.html">Holy See, General Audience, 9 December 2026</a></li><li><a href="https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/09/1001/01839.html">Holy See Press Office, Bulletin no. 1001: The General Audience (in Italian)</a></li><li><a href="https://www.vatican.va/content/leo-xiv/en/speeches/2026/december/documents/20261209-diritto-italiano.html">Holy See, Address to a Delegation of the International Institute for the Unification of Private Law (UNIDROIT), 9 December 2026</a></li><li><a href="https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/09/1000/01838.html">Holy See Press Office, Bulletin no. 1000: Audience with the Delegation of Unidroit (in Italian)</a></li><li><a href="https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/09/1002/01850.html">Holy See Press Office, Bulletin no. 1002: Resignations and appointments (in Italian)</a></li></ul></div><div class="meta"><span>Photo Vatican Media</span><a href="/filo/2026-12-09/" hreflang="it" lang="it">Read the Italian original</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7536487460885790721/">The Italian post on LinkedIn</a></div></details></div>
-      </li>
-      <li class="puntata">
-        <div class="corpo"><time class="mono" datetime="2026-12-08">8 December 2026</time><h3><a class="tit" href="/en/filo/2026-12-08/">Leo XIV in Piazza di Spagna for the Immaculate Conception. At the Angelus: “Corruption and arrogance arise from the heart”</a></h3><details><summary>Read the instalment</summary><div class="testo"><p>Solemnity of the Immaculate Conception. The Angelus from the window, the act of veneration in Piazza di Spagna in the afternoon, the hundred Nativity scenes under the colonnade.</p><p>🌹 At the Angelus Mary is the Tota Pulchra, and her beauty, the Pope says, “is that of a <b>magnifica humanitas</b>”. With the Council, Mary was not “merely a passive instrument”, and the feast turns on two questions, “What truly ennobles our humanity? Are we truly free from all that disfigures and degrades it?”. The answer passes through the heart, because “corruption and arrogance” arise from one that “allows itself to be seduced by evil”, reaching “extreme forms of inhumanity”.</p><p>💐 At 3.30 pm the Pope leaves the Vatican, stops in front of the church of the Santissima Trinità for the homage of the shopkeepers of Via Condotti and reaches the column. In the prayer, the same word as in the morning, “you show us in fullness our magnificent humanity”, and a thought for those who govern, “on whose shoulders rests the weight of <b>grave and urgent</b> responsibilities”, and for the children “whose life begins to beat in their mother’s womb”.</p><p>🏠 Before returning, he opens “100 Nativity Scenes in the Vatican” under the right-hand colonnade, with Archbishop Fisichella. The Pope pauses at each Nativity scene and greets the master crib-makers.</p><p>🤝 After the Angelus, a greeting to Italian Catholic Action, which renews its membership today, and to the delegation from Rocca di Papa with the torch for the star on the Fortress. In the Bulletin, four appointments, two in the Philippines, one in Malawi and one in Nigeria.</p><p>The thread of the day lies in a title that becomes a measure. The encyclical’s <b>magnifica humanitas</b> returns twice in one day, in the morning to describe Mary’s beauty, in the afternoon to ask for ours.</p></div><div class="fonti"><span class="label">Sources</span><ul><li><a href="https://www.vatican.va/content/leo-xiv/en/angelus/2026/documents/20261208-angelus.html">Holy See, Angelus, 8 December 2026</a></li><li><a href="https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/08/0997/01832.html">Holy See Press Office, Bulletin no. 997: The Pope’s words at the Angelus (in Italian)</a></li><li><a href="https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/08/0999/01837.html">Holy See Press Office, Bulletin no. 999: Act of veneration of the Immaculate Conception in Piazza di Spagna (in Italian)</a></li><li><a href="https://www.vatican.va/content/leo-xiv/it/prayers/documents/20261208-immacolata.html">Holy See, Prayer of the Holy Father to the Immaculate, 8 December 2026 (in Italian)</a></li><li><a href="https://www.vatican.va/content/leo-xiv/it/speeches/2026/december/documents/20261208-mostra-100-presepi-vaticano.html">Holy See, Visit of the Holy Father to the exhibition “100 Nativity Scenes in the Vatican”, 8 December 2026 (in Italian)</a></li><li><a href="https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html">Holy See, Encyclical Letter Magnifica Humanitas, 15 May 2026</a></li><li><a href="https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/08/0998/01833.html">Holy See Press Office, Bulletin no. 998: Resignations and appointments (in Italian)</a></li></ul></div><div class="meta"><a href="/filo/2026-12-08/" hreflang="it" lang="it">Read the Italian original</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7536150458546065408/">The Italian post on LinkedIn</a></div></details></div>
-        <figure class="foto"><img src="/img/filo/2026-12-08.webp" width="640" height="427" alt="Photo of the instalment of 8 December 2026: Leo XIV in Piazza di Spagna for the Immaculate Conception. At the Angelus: “Corruption and arrogance arise from the heart”" loading="lazy"></figure>
-      </li>
-      <li class="puntata">
-        <div class="corpo"><time class="mono" datetime="2026-12-07">7 December 2026</time><h3><a class="tit" href="/en/filo/2026-12-07/">Journey to Croatia and Slovenia in May. From Amman: “Decisions over life or death cannot be delegated to an algorithm”</a></h3><details><summary>Read the instalment</summary><div class="testo"><p>The journey is announced by the Press Office. Leo XIV will be in <b>Croatia from 15 to 16 May</b> and in Slovenia from 16 to 17 May 2027, at the invitation of the Heads of State and the Church authorities.</p><p>🤖 In Amman, at the Red Cross conference “Humanity in War”, Cardinal Parolin delivers a message from the Pope that sets a limit, “decisions over life or death cannot be delegated to a machine or an algorithm”, in conflicts that artificial intelligence is making even “more impersonal”. With human dignity violated “in the name of so-called military or political demands”, the call is for a peace that is “<b>unarmed and disarming</b>”.</p><p>🇳🇵 Nepal has its first diocese: the Apostolic Vicariate becomes the <b>Diocese of Kathmandu</b>, immediately subject to the Holy See, with Pius Joseph Perumana as its first bishop. A new Archbishop of Beira, in Mozambique, is also appointed.</p><p>🎄 In the Paul VI Hall, the donors. The Nativity scene in St Peter’s Square, “The Great Mystery”, comes from Chieti-Vasto, now led by Cardinal Gambetti, and inmates in Vasto helped to build it, a sign that “the dignity of every person can flourish again”. The fir tree from the Pollino has clay decorations made by children in paediatric oncology, because “fragility, when accompanied by love and care, generates a beauty that illuminates the whole world”.</p><p>🎓 To the Irish, Scots and Beda Colleges he points to prayer, study and mission, with Europe facing “the challenge of preserving and revitalizing its Christian identity”. The Ambassador of Austria is also received in audience.</p><p>The thread of the day lies in what must not be handed over. War to an algorithm, beauty to those who make it from <b>a prison cell or an oncology ward</b>.</p></div><div class="fonti"><span class="label">Sources</span><ul><li><a href="https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/07/0995/01828.html">Holy See Press Office, Bulletin no. 995: Statement of the Director of the Holy See Press Office, Matteo Bruni (Apostolic Journey to Croatia and Slovenia, with English translation)</a></li><li><a href="https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/07/0996/01831.html">Holy See Press Office, Bulletin no. 996: Message of His Holiness Pope Leo XIV delivered by Cardinal Secretary of State Pietro Parolin to the High-Level Conference “Humanity in War”</a></li><li><a href="https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/07/0995/01829.html">Holy See Press Office, Bulletin no. 995: Resignations and appointments (in Italian)</a></li><li><a href="https://www.vatican.va/content/leo-xiv/en/speeches/2026/december/documents/20261207-delegazioni-presepe-albero.html">Holy See, Address of the Holy Father to the donor delegations of the Christmas tree and Nativity scenes, 7 December 2026</a></li><li><a href="https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/07/0994/01825.html">Holy See Press Office, Bulletin no. 994: Audience with the donors of the Nativity scenes and the Christmas tree (in Italian)</a></li><li><a href="https://www.vatican.va/content/leo-xiv/en/speeches/2026/december/documents/20261207-pont-coll-irl-scoz-beda.html">Holy See, Address of the Holy Father to the Pontifical Irish, Scots and Beda Colleges, 7 December 2026</a></li><li><a href="https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/07/0993/01824.html">Holy See Press Office, Bulletin no. 993: Audience with the communities of the Pontifical Irish, Scots and Beda Colleges (in Italian)</a></li><li><a href="https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/07/0995/01827.html">Holy See Press Office, Bulletin no. 995: Letters of Credence of the Ambassador of Austria to the Holy See (in Italian)</a></li></ul></div><div class="meta"><span>Photo Vatican Media</span><a href="/filo/2026-12-07/" hreflang="it" lang="it">Read the Italian original</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7535730370441273346/">The Italian post on LinkedIn</a></div></details></div>
-        <figure class="foto"><img src="/img/filo/2026-12-07.webp" width="640" height="426" alt="Photo of the instalment of 7 December 2026: Journey to Croatia and Slovenia in May. From Amman: “Decisions over life or death cannot be delegated to an algorithm”" loading="lazy"></figure>
-      </li>
-    </ol>
-    <p class="filo-more"><a href="/en/filo/">The English edition: 277 instalments</a><a href="/filo/" hreflang="it" lang="it">Italian archive: 277 instalments</a><a href="https://www.linkedin.com/in/riccardo-benotti-0a0534362/recent-activity/all/">The column on LinkedIn</a></p>
-  </section>
-
-  <section id="profile">
-    <div class="sec">
-      <p class="label">Profile</p>
-      <div>
-        <h2 class="big">Reporting on the Church, understanding how journalism is changing</h2>
-        <div class="prose">
-          <p>Riccardo Benotti is an Italian professional journalist and author. He has worked since 2006 at SIR, the Servizio Informazione Religiosa, where he is now a senior editor. He covers the Pope, the Holy See and the life of the Church in Italy and around the world, and is accredited to the Holy See Press Office.</p>
-          <p>He holds a degree in Social Communication, specialising in journalism, from the Pontifical Salesian University in Rome, where he also earned his doctorate in 2025. His research looks at communication, culture and society, with a focus on how artificial intelligence is reshaping the work of newsrooms.</p>
-          <p>He is a person with a disability and uses a wheelchair. It is an experience he brings to his work: it has taught him to look at those who are usually left out of the story, and to see accessibility, digital accessibility included, as a matter of justice and not only of technology. He contributes to the interdisciplinary study group on disability of the Italian Bishops’ Conference national service for the pastoral care of people with disabilities.</p>
-          <p>He has sat on the Film Commission of the Italian Bishops’ Conference since 2020, now for the 2024–2029 term. He teaches courses and workshops on digital communication, editorial planning and artificial intelligence.</p>
-        </div>
-        <div class="temi">
-          <div class="tema">
-            <h3>The Pope and the Holy See</h3>
-            <p>The pontificate of Leo XIV, the Roman Curia, Vatican diplomacy, appointments and documents.</p>
-          </div>
-          <div class="tema">
-            <h3>Church and religious life</h3>
-            <p>Dioceses, communities, orders and congregations: church life as reported by the Italian bishops’ news agency.</p>
-          </div>
-          <div class="tema">
-            <h3>Artificial intelligence and journalism</h3>
-            <p>What newsrooms hand over to automated tools, and where responsibility stays with the person who signs the piece.</p>
-          </div>
-        </div>
-      </div>
+    <h2 class="filo-title"><svg class="filo-nodo" viewBox="0 0 56 16" aria-hidden="true"><path d="M1 9.5 H19 C 23 9.5 25.5 7.6 26.6 5.2 C 27.8 2.6 31.4 2.8 31.6 5.6 C 31.8 8.4 28.2 9.9 25.2 9.2 C 23 8.7 22.5 10.4 24.6 10.7 C 29 11.3 34 9.5 37 9.5 H55"/></svg>Leo, <em>the Thread of the Day</em></h2>
+    <p class="filo-nota">The column first appears in Italian, as <i lang="it">Leone, il filo del giorno</i>, and is adapted here into English. <a href="/filo/" hreflang="it" lang="it">Archivio italiano: 277 puntate</a></p>
+    <article class="apertura">
+      <div class="ap-testo"><p class="data"><time datetime="2026-12-09">9 December 2026</time></p><h3><a href="/en/filo/2026-12-09/">A single bishop for Nuoro and Lanusei, as Giovanni Caliandro is appointed. The Pope: “The diocese, to be loved like a spouse”</a></h3><p class="sintesi">At the General Audience the Pope recalls that the diocese is a portion of the people of God which the bishop is called to love like a spouse, and stresses shared responsibility through a pastoral commission of priests, religious and laity. At Unidroit he warns that a just and stable international order cannot emerge from a technocratic logic. In the Bulletin, the dioceses of Nuoro and Lanusei are united again with a single bishop, Giovanni Caliandro.</p><a class="leggi" href="/en/filo/2026-12-09/">Read the instalment <span aria-hidden="true">→</span></a></div>
+      <figure class="foto"><img src="/img/filo/2026-12-09.webp" srcset="/img/filo/2026-12-09.webp 640w, /img/filo/2026-12-09-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 40rem" width="640" height="426" alt="Photo of the instalment of 9 December 2026: A single bishop for Nuoro and Lanusei, as Giovanni Caliandro is appointed. The Pope: “The diocese, to be loved like a spouse”"></figure>
+    </article>
+    <div class="precedenti">
+      <div class="prec-testa"><h3 class="label">Previous instalments</h3><a class="leggi" href="/en/filo/">All 277 instalments in English <span aria-hidden="true">→</span></a></div>
+      <ul>
+        <li><p class="data"><time datetime="2026-12-08">8 December</time></p><h3><a href="/en/filo/2026-12-08/">Leo XIV in Piazza di Spagna for the Immaculate Conception. At the Angelus: “Corruption and arrogance arise from the heart”</a></h3></li>
+        <li><p class="data"><time datetime="2026-12-07">7 December</time></p><h3><a href="/en/filo/2026-12-07/">Journey to Croatia and Slovenia in May. From Amman: “Decisions over life or death cannot be delegated to an algorithm”</a></h3></li>
+      </ul>
     </div>
   </section>
 
-  <section id="books">
-    <div class="sec">
-      <h2 class="label">Books</h2>
-      <div>
-        <div class="arrivo">
-          <span class="label gold">Forthcoming</span>
-          <div class="item">
-            <span class="label">Marcianum Press · Il Crogiolo series</span>
-            <h3>Il disegno di Leone XIV</h3>
-          </div>
-          <div class="item">
-            <span class="label">LAS · in production</span>
-            <h3>Abitare la tecnica. L’intelligenza artificiale nelle redazioni cattoliche</h3>
-          </div>
+  <section id="in-evidenza" class="vetrina" aria-label="Highlights">
+    <div class="in-libreria">
+      <h2 class="label rosso">Out now</h2>
+      <div class="vl-corpo">
+        <a class="vl-cover" href="https://www.governareilpatrimonio.it/" tabindex="-1" aria-hidden="true"><img src="/img/cover-governare-patrimonio.webp" loading="lazy" width="300" height="420" alt=""></a>
+        <div class="vl-testo">
+          <p class="label">Marcianum Press · 2026</p>
+          <h3><a href="https://www.governareilpatrimonio.it/">Governare il patrimonio ecclesiale nell’era dell’IA</a></h3>
+          <p class="vl-autori">Riccardo Benotti and Dario Sgrulletti</p>
+          <p class="vl-domanda">Who decides how a diocese invests its assets when even the financial analysis runs through artificial intelligence?</p>
+          <a class="leggi" href="https://www.governareilpatrimonio.it/">The book’s website <span aria-hidden="true">→</span></a>
         </div>
-        <ol class="libri">
-          <li class="libro">
-            <figure class="cover"><a href="https://www.governareilpatrimonio.it/" tabindex="-1" aria-hidden="true"><img src="/img/cover-governare-patrimonio.webp" loading="lazy" width="300" height="420" alt="Cover of Governare il patrimonio ecclesiale nell’era dell’IA"></a></figure>
-            <div>
-              <p class="compra"><a class="btn-compra" href="https://www.amazon.it/dp/B0GYVB8MLR" rel="noopener">Buy on Amazon</a></p>
-              <span class="label gold uscita">Now in bookshops</span>
-              <h3><a class="titolo-libro" href="https://www.governareilpatrimonio.it/">Governare il patrimonio ecclesiale nell’era dell’IA</a><span class="sub">Discernimento, governance e asset management per enti religiosi</span></h3>
-              <div class="ed label">2026 · Marcianum Press · with Dario Sgrulletti</div>
-              <p>How to govern the assets of dioceses and religious congregations once artificial intelligence enters financial analysis and decision-making: a governance framework for bursars, superiors and administrators, with checklists, templates and a glossary. One principle runs through it: “Execution can be delegated, conscience cannot.” Preface by Archbishop Giuseppe Baturi, with introductory notes by Fr Arturo Sosa and Sr Oonah O’Shea.</p>
-              <div class="dati"><span>320 pages</span><span>ISBN 979-12-5627-244-0</span><a href="https://www.governareilpatrimonio.it/">The book’s website</a></div>
-              <p class="rassegna"><span class="label">In the press</span><a href="https://www.ansa.it/vaticano/notizie/chiesa_italia/2026/12/04/le-risorse-della-chiesa-quale-gestione-ai-tempi-dellintelligenza-artificiale_289c5efa-6864-4627-8a3d-9acdc0f6554c.html">Le risorse della Chiesa, quale gestione ai tempi dell’intelligenza artificiale</a><span class="fonte">ANSA, 4&nbsp;December&nbsp;2026</span><a href="https://www.governareilpatrimonio.it/assets/rassegna/2026-12-04-agenzia-dire-patrimonio-ecclesiale-era-ia.pdf">Libri. Patrimonio ecclesiale in era IA, futuro da non delegare</a><span class="fonte">Agenzia DIRE, 4&nbsp;December&nbsp;2026</span><a href="https://www.usgroma.org/l/governing-church-assets-in-the-age-of-ai/">Governing Church Assets in the Age of AI. A Book for Superiors and Treasurers</a><span class="fonte">USG, Union of Superiors General, 4&nbsp;December&nbsp;2026</span><a href="https://www.difesapopolo.it/beni-ecclesiastici-mons-baturi-cei-la-cura-del-patrimonio-non-e-mai-separabile-dalla-cura-delle-persone/">Beni ecclesiastici: mons. Baturi (Cei), “la cura del patrimonio non è mai separabile dalla cura delle persone”</a><span class="fonte">La Difesa del Popolo, from SIR, 4&nbsp;December&nbsp;2026</span><a href="https://www.difesapopolo.it/investimenti-e-ia-sgrulletti-diocesi-e-congregazioni-vigilino-anche-sugli-algoritmi-dei-gestori/">Investimenti e IA. Sgrulletti: “Diocesi e congregazioni vigilino anche sugli algoritmi dei gestori”</a><span class="fonte">La Difesa del Popolo, from SIR, 4&nbsp;December&nbsp;2026</span><a href="https://www.agensir.it/italia/2026/12/04/investimenti-ecclesiali-ia-sgrulletti-diocesi-congregazioni/">Investimenti e IA. Sgrulletti: “Diocesi e congregazioni vigilino anche sugli algoritmi dei gestori”</a><span class="fonte">SIR, Filippo Passantino, 4&nbsp;December&nbsp;2026</span><a href="https://www.agensir.it/quotidiano/2026/12/4/governare-patrimonio-ecclesiale-intelligenza-artificiale-libro-benotti-sgrulletti/">Editoria: in libreria “Governare il patrimonio ecclesiale nell’era dell’IA” di Benotti e Sgrulletti. Prefazione di mons. Baturi</a><span class="fonte">SIR, 4&nbsp;December&nbsp;2026</span><a href="https://www.agensir.it/quotidiano/2026/12/4/baturi-prefazione-governare-patrimonio-ecclesiale-intelligenza-artificiale/">Beni ecclesiastici: mons. Baturi (Cei), “la cura del patrimonio non è mai separabile dalla cura delle persone”</a><span class="fonte">SIR, 4&nbsp;December&nbsp;2026</span><a href="https://www.rivistaimpresasociale.it/forum/articolo/patrimonio-ecclesiale-e-imprese-sociali-quando-il-bene-affidato-diventa-lavoro">Patrimonio ecclesiale e imprese sociali: quando il bene affidato diventa lavoro</a><span class="fonte">Impresa Sociale, IS Forum, Riccardo Benotti, 3&nbsp;December&nbsp;2026</span><a href="https://www.governareilpatrimonio.it/assets/rassegna/2026-12-02-avvenire-baturi-i-beni-della-chiesa.pdf">I beni della Chiesa: custodire il futuro nel solco della missione (preface to the book)</a><span class="fonte">Avvenire, Archbishop Giuseppe Baturi, 2&nbsp;December&nbsp;2026</span><a href="https://comunicazionisociali.chiesacattolica.it/governare-il-patrimonio-ecclesiale-nellera-dellia/">Governare il patrimonio ecclesiale nell’era dell’IA</a><span class="fonte">Italian Bishops’ Conference, National Office for Social Communications, 2&nbsp;December&nbsp;2026</span><a href="https://www.milanofinanza.it/news/intelligenza-artificiale-e-patrimoni-ecclesiastici-ecco-come-cambia-la-gestione-degli-investimenti-202611271926382229">Intelligenza artificiale e patrimoni ecclesiastici, ecco come cambia la gestione degli investimenti (in Italian)</a><span class="fonte">MF Milano Finanza, Giusy Iorlano, 27&nbsp;November&nbsp;2026</span></p>
-            </div>
-          </li>
-          <li class="libro">
-            <figure class="cover"><a href="/libri/covid-19-preti-in-prima-linea/" hreflang="it" tabindex="-1" aria-hidden="true"><img src="/img/cover-covid19.webp" loading="lazy" width="300" height="431" alt="Cover of Covid-19: preti in prima linea"></a></figure>
-            <div>
-              <p class="compra"><a class="btn-compra" href="https://www.amazon.it/dp/889222381X" rel="noopener">Buy on Amazon</a></p>
-              <h3><a class="titolo-libro" href="/libri/covid-19-preti-in-prima-linea/" hreflang="it">Covid-19: preti in&nbsp;prima linea</a><span class="sub">Storie stra-ordinarie di chi ha dato la vita e di chi non si è arreso</span></h3>
-              <div class="ed label">2021 · San Paolo</div>
-              <p>Accounts from priests during the pandemic years, and a memorial to the Italian diocesan priests who died in that period. Introduced by Cardinal Gualtiero Bassetti, with a preface by Cardinal Angelo De Donatis.</p>
-              <div class="dati"><span>464 pages</span><span>ISBN 978-88-922-2381-3</span><a href="/libri/covid-19-preti-in-prima-linea/" hreflang="it">Book page (in Italian)</a><a href="https://www.edizionisanpaolo.it/varie_1/narrativa/le-vele_1/libro/covid-19-preti-in-prima-linea.aspx">Publisher’s page</a></div>
-            </div>
-          </li>
-          <li class="libro">
-            <figure class="cover"><a href="/libri/viaggio-nella-vita-religiosa/" hreflang="it" tabindex="-1" aria-hidden="true"><img src="/img/cover-vita-religiosa.webp" loading="lazy" width="480" height="714" alt="Cover of Viaggio nella vita religiosa"></a></figure>
-            <div>
-              <p class="compra"><a class="btn-compra" href="https://www.amazon.it/dp/8820997304" rel="noopener">Buy on Amazon</a></p>
-              <h3><a class="titolo-libro" href="/libri/viaggio-nella-vita-religiosa/" hreflang="it">Viaggio nella vita religiosa</a><span class="sub">Interviste e incontri</span></h3>
-              <div class="ed label">2016 · Libreria Editrice Vaticana</div>
-              <p>Conversations with fourteen superiors general, published for the close of the Year of Consecrated Life: the charisms of the Church described by those who lead them.</p>
-              <div class="dati"><span>232 pages</span><span>Preface by Timothy Radcliffe</span><span>ISBN 978-88-209-9730-4</span><a href="/libri/viaggio-nella-vita-religiosa/" hreflang="it">Book page (in Italian)</a><a href="https://opac.sbn.it/bid/UM10163501">Italian national library catalogue</a><a href="https://viaggionellavitareligiosa.wordpress.com/">The book’s blog</a></div>
-            </div>
-          </li>
-          <li class="libro">
-            <figure class="cover"><a href="/libri/viaggio-nel-new-journalism-americano/" hreflang="it" tabindex="-1" aria-hidden="true"><img src="/img/cover-new-journalism.webp" loading="lazy" width="480" height="723" alt="Cover of Viaggio nel New Journalism americano"></a></figure>
-            <div>
-              <p class="compra"><a class="btn-compra" href="https://www.amazon.it/dp/8854822930" rel="noopener">Buy on Amazon</a></p>
-              <h3><a class="titolo-libro" href="/libri/viaggio-nel-new-journalism-americano/" hreflang="it">Viaggio nel&nbsp;New Journalism americano</a></h3>
-              <div class="ed label">2009 · Aracne</div>
-              <p>A journey through the era of American narrative journalism, its authors and its techniques. Cited in doctoral theses and scholarly articles.</p>
-              <div class="dati"><span>143 pages</span><span>ISBN 978-88-548-2293-1</span><a href="/libri/viaggio-nel-new-journalism-americano/" hreflang="it">Book page (in Italian)</a><a href="https://opac.sbn.it/bid/MIL0768869">Italian national library catalogue</a></div>
-            </div>
-          </li>
-        </ol>
-        <h3 class="label gold sub-h contrib-h">Book chapters</h3>
-        <ol class="libri contributi">
-          <li class="libro">
-            <figure class="cover"><a href="https://www.cremit.it/libro-commenti-al-messaggio-del-papa-per-la-60-giornata-delle-comunicazioni-sociali-un-testo-a-cura-di-corrado-e-carenzio/" tabindex="-1" aria-hidden="true"><img src="/img/cover-custodire-voci.webp" loading="lazy" width="491" height="855" alt="Cover of Custodire voci e volti umani"></a></figure>
-            <div>
-              <p class="compra"><a class="btn-compra" href="https://www.amazon.it/dp/8828408014" rel="noopener">Buy on Amazon</a></p>
-              <h3><a class="titolo-libro" href="https://www.cremit.it/libro-commenti-al-messaggio-del-papa-per-la-60-giornata-delle-comunicazioni-sociali-un-testo-a-cura-di-corrado-e-carenzio/">Il pensiero non è&nbsp;delegabile</a><span class="sub">IA e giornalismo nell’epoca della simulazione (AI and journalism in the age of simulation)</span></h3>
-              <div class="ed label">2026 · Scholé · book chapter</div>
-              <p>In Vincenzo Corrado and Alessandra Carenzio (eds), <i>Custodire voci e volti umani. Commenti al Messaggio di papa Leone XIV per la 60ª Giornata mondiale delle comunicazioni sociali</i>, a collection of commentaries on Pope Leo XIV’s Message for the 60th World Communications Day, Scholé, Brescia 2026, pp. 169 ff.</p>
-              <div class="dati"><span>ISBN 978-88-284-0801-7</span><a href="https://www.cremit.it/libro-commenti-al-messaggio-del-papa-per-la-60-giornata-delle-comunicazioni-sociali-un-testo-a-cura-di-corrado-e-carenzio/">About the volume (in Italian)</a></div>
-            </div>
-          </li>
-        </ol>
+      </div>
+    </div>
+    <div class="scelti">
+      <div class="sc-ricerca">
+        <h2 class="label rosso">Research</h2>
+        <h3><a href="https://iusveducation.it/educare-al-discernimento-algoritmico-responsabilita-relazione-e-giudizio-professionale-nel-giornalismo-cattolico/">Educare al discernimento algoritmico</a></h3>
+        <p class="sc-fonte">IUSVEducation · no. 30 · November 2026</p>
+        <p class="sc-domanda">Who answers for a news story when the newsroom uses AI? A study built on 19 interviews, drawing on the experience of Avvenire, Tv2000, SIR and Vatican News.</p>
+        <a class="leggi" href="https://iusveducation.it/educare-al-discernimento-algoritmico-responsabilita-relazione-e-giudizio-professionale-nel-giornalismo-cattolico/">Read the article <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="sc-scritti">
+        <h2 class="label rosso">Writing and talks</h2>
+        <div class="sc-voce">
+          <p class="sc-tipo">Narrative <span aria-hidden="true">/</span> SIR</p>
+          <h3><a href="https://www.agensir.it/chiesa/2025/08/09/chi-regge-chichi-regge-chichi-regge-chichi-regge-chichi-regge-chi/">Chi regge chi</a></h3>
+          <p>A scene at Tor Vergata, before the vigil of the Jubilee of Youth.</p>
+        </div>
+        <div class="sc-voce">
+          <p class="sc-tipo">Interview <span aria-hidden="true">/</span> Avvenire</p>
+          <h3><a href="https://www.avvenire.it/agora/scienza/eli-pariser-verso-unia-disarmata-e-disarmante_115590">Eli Pariser: “Verso un’IA disarmata e disarmante”</a></h3>
+        </div>
       </div>
     </div>
   </section>
@@ -661,6 +568,81 @@
     </div>
   </section>
 
+  <section id="books">
+    <div class="sec">
+      <h2 class="label">Books</h2>
+      <div>
+        <div class="arrivo">
+          <span class="label gold">Forthcoming</span>
+          <div class="item">
+            <span class="label">Marcianum Press · Il Crogiolo series</span>
+            <h3>Il disegno di Leone XIV</h3>
+          </div>
+          <div class="item">
+            <span class="label">LAS · in production</span>
+            <h3>Abitare la tecnica. L’intelligenza artificiale nelle redazioni cattoliche</h3>
+          </div>
+        </div>
+        <ol class="libri">
+          <li class="libro">
+            <figure class="cover"><a href="https://www.governareilpatrimonio.it/" tabindex="-1" aria-hidden="true"><img src="/img/cover-governare-patrimonio.webp" loading="lazy" width="300" height="420" alt="Cover of Governare il patrimonio ecclesiale nell’era dell’IA"></a></figure>
+            <div>
+              <p class="compra"><a class="btn-compra" href="https://www.amazon.it/dp/B0GYVB8MLR" rel="noopener">Buy on Amazon</a></p>
+              <span class="label gold uscita">Now in bookshops</span>
+              <h3><a class="titolo-libro" href="https://www.governareilpatrimonio.it/">Governare il patrimonio ecclesiale nell’era dell’IA</a><span class="sub">Discernimento, governance e asset management per enti religiosi</span></h3>
+              <div class="ed label">2026 · Marcianum Press · with Dario Sgrulletti</div>
+              <p>How to govern the assets of dioceses and religious congregations once artificial intelligence enters financial analysis and decision-making: a governance framework for bursars, superiors and administrators, with checklists, templates and a glossary. One principle runs through it: “Execution can be delegated, conscience cannot.” Preface by Archbishop Giuseppe Baturi, with introductory notes by Fr Arturo Sosa and Sr Oonah O’Shea.</p>
+              <div class="dati"><span>320 pages</span><span>ISBN 979-12-5627-244-0</span><a href="https://www.governareilpatrimonio.it/">The book’s website</a><a href="https://www.governareilpatrimonio.it/#stampa">Press coverage</a></div>
+            </div>
+          </li>
+          <li class="libro">
+            <figure class="cover"><a href="/libri/covid-19-preti-in-prima-linea/" hreflang="it" tabindex="-1" aria-hidden="true"><img src="/img/cover-covid19.webp" loading="lazy" width="300" height="431" alt="Cover of Covid-19: preti in prima linea"></a></figure>
+            <div>
+              <p class="compra"><a class="btn-compra" href="https://www.amazon.it/dp/889222381X" rel="noopener">Buy on Amazon</a></p>
+              <h3><a class="titolo-libro" href="/libri/covid-19-preti-in-prima-linea/" hreflang="it">Covid-19: preti in&nbsp;prima linea</a><span class="sub">Storie stra-ordinarie di chi ha dato la vita e di chi non si è arreso</span></h3>
+              <div class="ed label">2021 · San Paolo</div>
+              <p>Accounts from priests during the pandemic years, and a memorial to the Italian diocesan priests who died in that period. Introduced by Cardinal Gualtiero Bassetti, with a preface by Cardinal Angelo De Donatis.</p>
+              <div class="dati"><span>464 pages</span><span>ISBN 978-88-922-2381-3</span><a href="/libri/covid-19-preti-in-prima-linea/" hreflang="it">Book page (in Italian)</a><a href="https://www.edizionisanpaolo.it/varie_1/narrativa/le-vele_1/libro/covid-19-preti-in-prima-linea.aspx">Publisher’s page</a></div>
+            </div>
+          </li>
+          <li class="libro">
+            <figure class="cover"><a href="/libri/viaggio-nella-vita-religiosa/" hreflang="it" tabindex="-1" aria-hidden="true"><img src="/img/cover-vita-religiosa.webp" loading="lazy" width="480" height="714" alt="Cover of Viaggio nella vita religiosa"></a></figure>
+            <div>
+              <p class="compra"><a class="btn-compra" href="https://www.amazon.it/dp/8820997304" rel="noopener">Buy on Amazon</a></p>
+              <h3><a class="titolo-libro" href="/libri/viaggio-nella-vita-religiosa/" hreflang="it">Viaggio nella vita religiosa</a><span class="sub">Interviste e incontri</span></h3>
+              <div class="ed label">2016 · Libreria Editrice Vaticana</div>
+              <p>Conversations with fourteen superiors general, published for the close of the Year of Consecrated Life: the charisms of the Church described by those who lead them.</p>
+              <div class="dati"><span>232 pages</span><span>Preface by Timothy Radcliffe</span><span>ISBN 978-88-209-9730-4</span><a href="/libri/viaggio-nella-vita-religiosa/" hreflang="it">Book page (in Italian)</a><a href="https://opac.sbn.it/bid/UM10163501">Italian national library catalogue</a><a href="https://viaggionellavitareligiosa.wordpress.com/">The book’s blog</a></div>
+            </div>
+          </li>
+          <li class="libro">
+            <figure class="cover"><a href="/libri/viaggio-nel-new-journalism-americano/" hreflang="it" tabindex="-1" aria-hidden="true"><img src="/img/cover-new-journalism.webp" loading="lazy" width="480" height="723" alt="Cover of Viaggio nel New Journalism americano"></a></figure>
+            <div>
+              <p class="compra"><a class="btn-compra" href="https://www.amazon.it/dp/8854822930" rel="noopener">Buy on Amazon</a></p>
+              <h3><a class="titolo-libro" href="/libri/viaggio-nel-new-journalism-americano/" hreflang="it">Viaggio nel&nbsp;New Journalism americano</a></h3>
+              <div class="ed label">2009 · Aracne</div>
+              <p>A journey through the era of American narrative journalism, its authors and its techniques. Cited in doctoral theses and scholarly articles.</p>
+              <div class="dati"><span>143 pages</span><span>ISBN 978-88-548-2293-1</span><a href="/libri/viaggio-nel-new-journalism-americano/" hreflang="it">Book page (in Italian)</a><a href="https://opac.sbn.it/bid/MIL0768869">Italian national library catalogue</a></div>
+            </div>
+          </li>
+        </ol>
+        <h3 class="label gold sub-h contrib-h">Book chapters</h3>
+        <ol class="libri contributi">
+          <li class="libro">
+            <figure class="cover"><a href="https://www.cremit.it/libro-commenti-al-messaggio-del-papa-per-la-60-giornata-delle-comunicazioni-sociali-un-testo-a-cura-di-corrado-e-carenzio/" tabindex="-1" aria-hidden="true"><img src="/img/cover-custodire-voci.webp" loading="lazy" width="491" height="855" alt="Cover of Custodire voci e volti umani"></a></figure>
+            <div>
+              <p class="compra"><a class="btn-compra" href="https://www.amazon.it/dp/8828408014" rel="noopener">Buy on Amazon</a></p>
+              <h3><a class="titolo-libro" href="https://www.cremit.it/libro-commenti-al-messaggio-del-papa-per-la-60-giornata-delle-comunicazioni-sociali-un-testo-a-cura-di-corrado-e-carenzio/">Il pensiero non è&nbsp;delegabile</a><span class="sub">IA e giornalismo nell’epoca della simulazione (AI and journalism in the age of simulation)</span></h3>
+              <div class="ed label">2026 · Scholé · book chapter</div>
+              <p>In Vincenzo Corrado and Alessandra Carenzio (eds), <i>Custodire voci e volti umani. Commenti al Messaggio di papa Leone XIV per la 60ª Giornata mondiale delle comunicazioni sociali</i>, a collection of commentaries on Pope Leo XIV’s Message for the 60th World Communications Day, Scholé, Brescia 2026, pp. 169 ff.</p>
+              <div class="dati"><span>ISBN 978-88-284-0801-7</span><a href="https://www.cremit.it/libro-commenti-al-messaggio-del-papa-per-la-60-giornata-delle-comunicazioni-sociali-un-testo-a-cura-di-corrado-e-carenzio/">About the volume (in Italian)</a></div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section id="research">
     <div class="sec">
       <h2 class="label">Research</h2>
@@ -732,6 +714,42 @@
     </div>
   </section>
 
+  <section id="profile">
+    <div class="sec">
+      <p class="label">Profile</p>
+      <div>
+        <h2 class="big">Reporting on the Church, understanding how journalism is changing</h2>
+        <div class="prose">
+          <p>Riccardo Benotti is an Italian professional journalist and author. He has worked since 2006 at SIR, the Servizio Informazione Religiosa, where he is now a senior editor. He covers the Pope, the Holy See and the life of the Church in Italy and around the world, and is accredited to the Holy See Press Office.</p>
+          <p>He holds a degree in Social Communication, specialising in journalism, from the Pontifical Salesian University in Rome, where he also earned his doctorate in 2025. His research looks at communication, culture and society, with a focus on how artificial intelligence is reshaping the work of newsrooms.</p>
+          <p>He is a person with a disability and uses a wheelchair. It is an experience he brings to his work: it has taught him to look at those who are usually left out of the story, and to see accessibility, digital accessibility included, as a matter of justice and not only of technology. He contributes to the interdisciplinary study group on disability of the Italian Bishops’ Conference national service for the pastoral care of people with disabilities.</p>
+          <p>He has sat on the Film Commission of the Italian Bishops’ Conference since 2020, now for the 2024–2029 term. He teaches courses and workshops on digital communication, editorial planning and artificial intelligence.</p>
+        </div>
+        <p class="label prof-cred">Journalist · Accredited to the Holy See Press Office</p>
+    <dl class="facts">
+      <div><dt class="label">SIR</dt><dd>Senior editor, on staff since 2006</dd></div>
+      <div><dt class="label">Books</dt><dd>Four books, two new projects</dd></div>
+      <div><dt class="label">CEI Film Commission</dt><dd>Member since 2020, current term 2024–2029</dd></div>
+      <div><dt class="label">PhD</dt><dd>Pontifical Salesian University, 2025</dd></div>
+    </dl>
+        <div class="temi">
+          <div class="tema">
+            <h3>The Pope and the Holy See</h3>
+            <p>The pontificate of Leo XIV, the Roman Curia, Vatican diplomacy, appointments and documents.</p>
+          </div>
+          <div class="tema">
+            <h3>Church and religious life</h3>
+            <p>Dioceses, communities, orders and congregations: church life as reported by the Italian bishops’ news agency.</p>
+          </div>
+          <div class="tema">
+            <h3>Artificial intelligence and journalism</h3>
+            <p>What newsrooms hand over to automated tools, and where responsibility stays with the person who signs the piece.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="sec">
       <h2 class="label">Contact</h2>
@@ -740,14 +758,13 @@
         <div class="kit">
           <h3 class="label gold sub-h">For event organisers</h3>
           <p class="nota-sel">A short biography for introductions and programmes, and a high-resolution photograph.</p>
-          <div class="bio" id="bio-breve"><p>Riccardo Benotti is an Italian journalist and senior editor at SIR – Servizio Informazione Religiosa, the news agency of the Italian Bishops’ Conference, where he has worked since 2006. He is accredited to the Holy See Press Office. He holds a PhD in Social Communication from the Pontifical Salesian University in Rome and studies how artificial intelligence is transforming journalism. His books include <i>Covid-19: preti in prima linea</i> (San Paolo, 2021) and <i>Viaggio nella vita religiosa</i> (Libreria Editrice Vaticana, 2016). He is a member of the Film Commission of the Italian Bishops’ Conference.</p></div>
+          <div class="bio" id="bio-breve"><p>Riccardo Benotti is an Italian journalist and senior editor at SIR – Servizio Informazione Religiosa, the news agency of the Italian Bishops’ Conference, where he has worked since 2006. He is accredited to the Holy See Press Office. He holds a PhD in Social Communication from the Pontifical Salesian University in Rome and studies how artificial intelligence is transforming journalism. His books include <i>Governare il patrimonio ecclesiale nell’era dell’IA</i> (with Dario Sgrulletti, Marcianum Press, 2026), <i>Covid-19: preti in prima linea</i> (San Paolo, 2021) and <i>Viaggio nella vita religiosa</i> (Libreria Editrice Vaticana, 2016). He is a member of the Film Commission of the Italian Bishops’ Conference.</p></div>
           <div class="azioni"><button type="button" data-copia="bio-breve" data-ok="Copied" data-ko="Copy failed: the text is selected, copy it manually">Copy the biography</button><a href="/img/riccardo-benotti-foto.jpg" download>Download the photo (JPG, 1254 × 1254)</a></div>
         </div>
       </div>
     </div>
   </section>
 </div>
-
 </main><footer>
   <div class="wrap">
     <div>
@@ -785,7 +802,6 @@ document.querySelectorAll('[data-copia]').forEach(function (b) {
     if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, ko); } else { ko(); }
   });
 });
-var menu = document.querySelector('.nav ul');
 if (menu) { var f = function () { menu.closest('.nav').classList.toggle('fine', menu.scrollLeft + menu.clientWidth >= menu.scrollWidth - 4); }; menu.addEventListener('scroll', f, {passive: true}); f(); }
 </script>
 </body>

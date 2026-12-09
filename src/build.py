@@ -165,32 +165,33 @@ def figura(p, cls='foto', lazy=True, grande=False):
         g = p['foto'].rsplit('.', 1)[0] + '-1200.webp'
         if (PUB / 'img' / 'filo' / g).exists():
             gw = Image.open(PUB / 'img' / 'filo' / g).size[0]
-            srcset = f' srcset="/img/filo/{p["foto"]} {w}w, /img/filo/{g} {gw}w" sizes="(max-width: 760px) 100vw, 32rem"'
+            srcset = f' srcset="/img/filo/{p["foto"]} {w}w, /img/filo/{g} {gw}w" sizes="(max-width: 760px) 100vw, 40rem"'
     return (f'<figure class="{cls}"><img src="/img/filo/{p["foto"]}"{srcset} width="{w}" height="{h}" alt="{alt}"'
             + fuoco(p) + (' loading="lazy"' if lazy else '') + '></figure>')
 
 
+def apertura_html(p, data_fmt, leggi, sint_vuota, figura_html):
+    """Puntata del giorno in home: data, titolo intero, sintesi scritta a mano, «Leggi la puntata», foto a destra."""
+    sint = (f'<p class="sintesi">{html.escape(typo(p["sintesi"]), quote=False)}</p>' if p.get('sintesi')
+            else '<p class="sintesi">' + re.sub(r'</?(?:b|i|p)>', '', p['paras'][0]) + '</p>')
+    return (f'\n    <article class="apertura"{attr_paese(p)}>\n      <div class="ap-testo">'
+            f'<p class="data"><time datetime="{p["data"]}">{data_fmt(p["data"])}</time>{sint_vuota(p)}</p>'
+            f'<h3><a href="{p["url"]}">{p["titolo_html"]}</a></h3>{sint}'
+            f'<a class="leggi" href="{p["url"]}">{leggi} <span aria-hidden="true">→</span></a></div>\n      {figura_html}\n    </article>')
+
+
+def precedenti_html(punt, data_breve, etichetta, tutte, href_tutte):
+    li = ''.join(f'\n        <li{attr_paese(p)}><p class="data"><time datetime="{p["data"]}">{data_breve(p["data"])}</time></p>'
+                 f'<h3><a href="{p["url"]}">{p["titolo_html"]}</a></h3></li>' for p in punt)
+    return (f'\n    <div class="precedenti">\n      <div class="prec-testa"><h3 class="label">{etichetta}</h3>'
+            f'<a class="leggi" href="{href_tutte}">{tutte} <span aria-hidden="true">→</span></a></div>\n      <ul>{li}\n      </ul>\n    </div>\n  ')
+
+
 def home_items(puntate):
-    out = []
-    for k, p in enumerate(puntate[:3]):
-        testa = (f'<time class="mono" datetime="{p["data"]}">{data_it(p["data"])}</time>{nome_paese(p)}'
-                 f'<h3><a class="tit" href="{p["url"]}">{p["titolo_html"]}</a></h3>')
-        if k == 0:
-            # puntata del giorno: in home un sommario di sintesi (campo "sintesi", scritto a mano, senza grassetti).
-            # Se manca, l'attacco della puntata senza grassetti. "Continua a leggere" apre la puntata intera.
-            sint = (f'<p>{html.escape(typo(p["sintesi"]), quote=False)}</p>' if p.get('sintesi')
-                    else re.sub(r'</?(?:b|i)>', '', p['paras'][0]))
-            seguito = (f'<div class="testo">{sint}</div>'
-                       f'<details><summary>Continua a leggere</summary><div class="testo">{"".join(p["paras"])}</div>'
-                       f'{fonti_html(p)}{meta_html(p)}</details>')
-            # la foto va per prima nel markup: il titolo e il sommario le scorrono accanto e poi sotto (float)
-            out.append(f'\n      <li class="puntata ultima"{attr_paese(p)}>\n        {figura(p, lazy=False, grande=True)}\n        '
-                       f'<div class="corpo">{testa}</div>\n        <div class="seguito">{seguito}</div>\n      </li>')
-            continue
-        corpo = (f'<details><summary>Leggi la puntata</summary><div class="testo">{"".join(p["paras"])}</div>'
-                 f'{fonti_html(p)}{meta_html(p)}</details>')
-        out.append(f'\n      <li class="puntata"{attr_paese(p)}>\n        <div class="corpo">{testa}{corpo}</div>\n        {figura(p, lazy=True)}\n      </li>')
-    return ''.join(out) + '\n    '
+    p = puntate[0]
+    return (apertura_html(p, data_it, 'Leggi la puntata', nome_paese, figura(p, lazy=False, grande=True))
+            + precedenti_html(puntate[1:3], lambda d: data_it(d).rsplit(' ', 1)[0], 'Le puntate precedenti',
+                              f'Tutte le {len(puntate)} puntate', '/filo/'))
 
 
 CSS_VER = None
@@ -227,14 +228,14 @@ def head(lang, title, desc, path, alt=None, og_type='website', jsonld=None, extr
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1B2336">
+<meta name="theme-color" content="#FCFAF5">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v={CSS_VER}">
 <link rel="alternate" type="application/rss+xml" title="Leone, il filo del giorno" href="{SITE}/filo/feed.xml">
 {ld}{extra}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "5dbe16ea38a5458b937287b9e55afe86"}}'></script>
@@ -244,26 +245,43 @@ def head(lang, title, desc, path, alt=None, og_type='website', jsonld=None, extr
 
 
 def nav(lang, home, switch):
+    """Testata: ritratto, nome, motto (solo in home) e menu tra due filetti. In home il nome è l'H1."""
     pre = '' if home else '/'
     if lang == 'it':
-        voci = [('filo', 'Il filo del giorno'), ('profilo', 'Profilo'), ('libri', 'Libri'),
-                ('scritti', 'Scritti e interventi'), ('ricerca', 'Ricerca'), ('contatti', 'Contatti')]
+        voci = [('filo', 'Il filo del giorno'), ('scritti', 'Scritti e interventi'), ('libri', 'Libri'),
+                ('ricerca', 'Ricerca'), ('profilo', 'Profilo'), ('contatti', 'Contatti')]
         base, aria, sw_lab, sw_title = '/', 'Sezioni', 'EN', 'English version'
+        motto = 'Seguo il Papa e la Chiesa per il SIR.<br>Studio come l’intelligenza artificiale cambia il giornalismo.'
+        alt_r, menu_lab = 'Ritratto di Riccardo Benotti', 'Menu'
     else:
-        voci = [('filo', 'Thread of the Day'), ('profile', 'Profile'), ('books', 'Books'), ('writing', 'Writing and talks'),
-                ('research', 'Research'), ('contact', 'Contact')]
+        voci = [('filo', 'Thread of the Day'), ('writing', 'Writing and talks'), ('books', 'Books'),
+                ('research', 'Research'), ('profile', 'Profile'), ('contact', 'Contact')]
         base, aria, sw_lab, sw_title = '/en/', 'Sections', 'IT', 'Versione italiana'
+        motto = 'I follow the Pope and the Church for SIR.<br>I study how artificial intelligence is changing journalism.'
+        alt_r, menu_lab = 'Portrait of Riccardo Benotti', 'Menu'
         pre = '' if home else '/en/'
-    li = ''.join(f'\n      <li><a class="link" href="{"/filo/" if (a == "filo" and not home and lang == "it") else "/en/filo/" if (a == "filo" and not home and lang == "en" and EN_MAP) else pre + "#" + a}">{t}</a></li>' for a, t in voci)
+    li = ''.join(f'\n        <li><a class="link{" filo-link" if a == "filo" else ""}" href="{"/filo/" if (a == "filo" and not home and lang == "it") else "/en/filo/" if (a == "filo" and not home and lang == "en" and EN_MAP) else pre + "#" + a}">{t}</a></li>' for a, t in voci)
     hl = 'en' if lang == 'it' else 'it'
-    li += f'\n      <li><a class="lang" href="{switch}" hreflang="{hl}" lang="{hl}" title="{sw_title}">{sw_lab}</a></li>'
-    return f'''<nav class="nav" aria-label="{aria}">
+    lang_a = f'<a class="lang" href="{switch}" hreflang="{hl}" lang="{hl}" title="{sw_title}">{sw_lab}</a>'
+    ritratto = (f'<img class="testata-foto" src="/img/ritratto-2026b-360.webp" width="360" height="360" alt="{alt_r if home else ""}"'
+                + (' fetchpriority="high"' if home else ' loading="lazy"') + '>')
+    nome = (f'<h1 class="testata-nome">{ritratto}<span>Riccardo Benotti</span></h1>' if home
+            else f'<a class="testata-nome" href="{base}">{ritratto}<span>Riccardo Benotti</span></a>')
+    mot = f'\n      <p class="motto">{motto}</p>' if home else ''
+    return f'''<header class="testata{" testata-home" if home else ""}">
   <div class="wrap">
-    <a class="brand" href="{base}">Riccardo Benotti</a>
-    <ul>{li}
-    </ul>
+    <div class="testata-top">
+      {nome}{mot}
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">{menu_lab}<span aria-hidden="true"></span></button>
+    </div>
+    <nav class="menu" id="menu" aria-label="{aria}">
+      <ul>{li}
+      </ul>
+      {lang_a}
+    </nav>
   </div>
-</nav>
+</header>
+<script>(function(){{var t=document.querySelector('.testata');if(t)t.classList.add('js');var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');if(b&&m)b.addEventListener('click',function(){{var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.classList.toggle('aperto',!o);}});}})();</script>
 '''
 
 
@@ -400,7 +418,6 @@ document.querySelectorAll('[data-copia]').forEach(function (b) {
     if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, ko); } else { ko(); }
   });
 });
-var menu = document.querySelector('.nav ul');
 if (menu) { var f = function () { menu.closest('.nav').classList.toggle('fine', menu.scrollLeft + menu.clientWidth >= menu.scrollWidth - 4); }; menu.addEventListener('scroll', f, {passive: true}); f(); }
 </script>
 '''

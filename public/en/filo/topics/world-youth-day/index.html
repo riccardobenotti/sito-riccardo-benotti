@@ -21,15 +21,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1B2336">
+<meta name="theme-color" content="#FCFAF5">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=e918b44c">
+<link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=6a3ac0b1">
 <link rel="alternate" type="application/rss+xml" title="Leo, the Thread of the Day" href="https://riccardobenotti.it/en/filo/feed.xml">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -135,20 +135,26 @@
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5dbe16ea38a5458b937287b9e55afe86"}'></script>
 </head>
 <body>
-<nav class="nav" aria-label="Sections">
+<header class="testata">
   <div class="wrap">
-    <a class="brand" href="/en/">Riccardo Benotti</a>
-    <ul>
-      <li><a class="link" href="/en/filo/">Thread of the Day</a></li>
-      <li><a class="link" href="/en/#profile">Profile</a></li>
-      <li><a class="link" href="/en/#books">Books</a></li>
-      <li><a class="link" href="/en/#writing">Writing and talks</a></li>
-      <li><a class="link" href="/en/#research">Research</a></li>
-      <li><a class="link" href="/en/#contact">Contact</a></li>
-      <li><a class="lang" href="/filo/temi/giornata-mondiale-della-gioventu/" hreflang="it" lang="it" title="Versione italiana">IT</a></li>
-    </ul>
+    <div class="testata-top">
+      <a class="testata-nome" href="/en/"><img class="testata-foto" src="/img/ritratto-2026b-360.webp" width="360" height="360" alt="" loading="lazy"><span>Riccardo Benotti</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu<span aria-hidden="true"></span></button>
+    </div>
+    <nav class="menu" id="menu" aria-label="Sections">
+      <ul>
+        <li><a class="link filo-link" href="/en/filo/">Thread of the Day</a></li>
+        <li><a class="link" href="/en/#writing">Writing and talks</a></li>
+        <li><a class="link" href="/en/#books">Books</a></li>
+        <li><a class="link" href="/en/#research">Research</a></li>
+        <li><a class="link" href="/en/#profile">Profile</a></li>
+        <li><a class="link" href="/en/#contact">Contact</a></li>
+      </ul>
+      <a class="lang" href="/filo/temi/giornata-mondiale-della-gioventu/" hreflang="it" lang="it" title="Versione italiana">IT</a>
+    </nav>
   </div>
-</nav>
+</header>
+<script>(function(){var t=document.querySelector('.testata');if(t)t.classList.add('js');var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');if(b&&m)b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.classList.toggle('aperto',!o);});})();</script>
 <div class="wrap">
   <main class="pagina larga">
     <nav class="briciole" aria-label="Breadcrumb"><a href="/en/">Home</a> <span aria-hidden="true">›</span> <a href="/en/filo/">Leo, the Thread of the Day</a> <span aria-hidden="true">›</span> <a href="/en/filo/topics/">Topics</a> <span aria-hidden="true">›</span> <span aria-current="page">World Youth Day</span></nav>

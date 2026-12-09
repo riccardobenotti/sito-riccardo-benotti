@@ -12,22 +12,26 @@ a = it.index('  <section id="filo"'); b = it.index('</section>', a) + len('</sec
 en = it[:a] + it[b:]
 
 FILO_EN = '''  <section id="filo" class="filo-sec">
-    <div class="filo-head">
-      <div>
-        <span class="label gold">Daily column</span>
-        <h2 class="filo-title">Leo, <em>the Thread of the Day</em></h2>
-        {{SEGNO}}
-      </div>
-      <p class="filo-intro">Every day, a reading of the news and engagements of Leo XIV, held together by a single thread. The column first appears in Italian, as <i lang="it">Leone, il filo del giorno</i>, on this site and on <a href="https://www.linkedin.com/in/riccardo-benotti-0a0534362">LinkedIn</a>, and is adapted here into English.</p>
-      <a class="btn-archivio" href="/en/filo/">All {{N_PUNTATE_EN}} instalments in English <span aria-hidden="true">→</span></a>
-    </div>
-    <ol class="filo filo-linea">{{FILO_EN}}</ol>
-    <p class="filo-more"><a href="/en/filo/">The English edition: {{N_PUNTATE_EN}} instalments</a><a href="/filo/" hreflang="it" lang="it">Italian archive: {{N_PUNTATE}} instalments</a><a href="https://www.linkedin.com/in/riccardo-benotti-0a0534362/recent-activity/all/">The column on LinkedIn</a></p>
-  </section>
+    <h2 class="filo-title"><svg class="filo-nodo" viewBox="0 0 56 16" aria-hidden="true"><path d="M1 9.5 H19 C 23 9.5 25.5 7.6 26.6 5.2 C 27.8 2.6 31.4 2.8 31.6 5.6 C 31.8 8.4 28.2 9.9 25.2 9.2 C 23 8.7 22.5 10.4 24.6 10.7 C 29 11.3 34 9.5 37 9.5 H55"/></svg>Leo, <em>the Thread of the Day</em></h2>
+    <p class="filo-nota">The column first appears in Italian, as <i lang="it">Leone, il filo del giorno</i>, and is adapted here into English. <a href="/filo/" hreflang="it" lang="it">Archivio italiano: {{N_PUNTATE}} puntate</a></p>{{FILO_EN}}</section>
 '''
 en = it[:a] + FILO_EN + it[b:]
 
 PAIRS = [
+    ('aria-label="In evidenza"', 'aria-label="Highlights"'),
+    ('<h2 class="label rosso">In libreria</h2>', '<h2 class="label rosso">Out now</h2>'),
+    ('<p class="vl-autori">Riccardo Benotti e Dario Sgrulletti</p>', '<p class="vl-autori">Riccardo Benotti and Dario Sgrulletti</p>'),
+    ('<p class="vl-domanda">Chi decide come investire i beni di una diocesi quando anche le analisi finanziarie passano per l’intelligenza artificiale?</p>', '<p class="vl-domanda">Who decides how a diocese invests its assets when even the financial analysis runs through artificial intelligence?</p>'),
+    ('>Il sito del libro <span', '>The book’s website <span'),
+    ('<h2 class="label rosso">Ricerca</h2>', '<h2 class="label rosso">Research</h2>'),
+    ('<p class="sc-fonte">IUSVEducation · n. 30 · novembre 2026</p>', '<p class="sc-fonte">IUSVEducation · no. 30 · November 2026</p>'),
+    ('<p class="sc-domanda">Chi risponde di una notizia quando in redazione si usa l’IA? Un’indagine in 19 interviste, con le esperienze di Avvenire, Tv2000, SIR e Vatican News.</p>', '<p class="sc-domanda">Who answers for a news story when the newsroom uses AI? A study built on 19 interviews, drawing on the experience of Avvenire, Tv2000, SIR and Vatican News.</p>'),
+    ('>Leggi il saggio <span', '>Read the article <span'),
+    ('<h2 class="label rosso">Scritti e interventi</h2>', '<h2 class="label rosso">Writing and talks</h2>'),
+    ('<p class="sc-tipo">Il racconto <span', '<p class="sc-tipo">Narrative <span'),
+    ('<p>Una scena a Tor Vergata, prima della veglia del Giubileo dei giovani.</p>', '<p>A scene at Tor Vergata, before the vigil of the Jubilee of Youth.</p>'),
+    ('<p class="sc-tipo">L’intervista <span', '<p class="sc-tipo">Interview <span'),
+    ('>La rassegna stampa</a>', '>Press coverage</a>'),
     # ids
     ('<section id="profilo">', '<section id="profile">'),
     ('<section id="libri">', '<section id="books">'),
@@ -37,9 +41,6 @@ PAIRS = [
     ('href="#ricerca"', 'href="#research"'),
     # hero
     ('Giornalista professionista · Accreditato alla Sala Stampa della Santa Sede', 'Journalist · Accredited to the Holy See Press Office'),
-    ('Racconta il Papa e la Chiesa per il SIR, l’agenzia della Conferenza episcopale italiana, e studia come l’intelligenza artificiale cambia il giornalismo.',
-     'He reports on the Pope and the Church for SIR, the news agency of the Italian Bishops’ Conference, and studies how artificial intelligence is changing journalism.'),
-    ('alt="Ritratto di Riccardo Benotti"', 'alt="Portrait of Riccardo Benotti"'),
     ('<dd>Caposervizio, in redazione dal 2006</dd>', '<dd>Senior editor, on staff since 2006</dd>'),
     ('<dt class="label">Libri</dt><dd>Quattro libri, due nuovi progetti editoriali</dd>', '<dt class="label">Books</dt><dd>Four books, two new projects</dd>'),
     ('<dt class="label">Commissione Film Cei</dt><dd>Membro dal 2020, mandato attuale 2024–2029</dd>', '<dt class="label">CEI Film Commission</dt><dd>Member since 2020, current term 2024–2029</dd>'),
@@ -72,14 +73,7 @@ PAIRS = [
     ('<span class="label gold uscita">In libreria</span>', '<span class="label gold uscita">Now in bookshops</span>'),
     ('<div class="dati"><span>320 pagine</span>', '<div class="dati"><span>320 pages</span>'),
     ('">Il sito del libro</a>', '">The book’s website</a>'),
-    ('<span class="label">Rassegna stampa</span>', '<span class="label">In the press</span>'),
-    ('>Intelligenza artificiale e patrimoni ecclesiastici, ecco come cambia la gestione degli investimenti</a>', '>Intelligenza artificiale e patrimoni ecclesiastici, ecco come cambia la gestione degli investimenti (in Italian)</a>'),
-    ('<a href="https://www.governareilpatrimonio.it/assets/rassegna/2026-12-02-avvenire-baturi-i-beni-della-chiesa.pdf">I beni della Chiesa: custodire il futuro nel solco della missione</a>', '<a href="https://www.governareilpatrimonio.it/assets/rassegna/2026-12-02-avvenire-baturi-i-beni-della-chiesa.pdf">I beni della Chiesa: custodire il futuro nel solco della missione (preface to the book)</a>'),
     ('rel="noopener">Acquista su Amazon</a>', 'rel="noopener">Buy on Amazon</a>'),
-    ('<span class="fonte">Avvenire, mons. Giuseppe Baturi, 2&nbsp;dicembre&nbsp;2026</span>', '<span class="fonte">Avvenire, Archbishop Giuseppe Baturi, 2&nbsp;December&nbsp;2026</span>'),
-    ('<a href="https://comunicazionisociali.chiesacattolica.it/governare-il-patrimonio-ecclesiale-nellera-dellia/">Governare il patrimonio ecclesiale nell’era dell’IA</a>', '<a href="https://comunicazionisociali.chiesacattolica.it/governare-il-patrimonio-ecclesiale-nellera-dellia/">Governare il patrimonio ecclesiale nell’era dell’IA</a>'),
-    ('<span class="fonte">Ufficio nazionale per le comunicazioni sociali della CEI, 2&nbsp;dicembre&nbsp;2026</span>', '<span class="fonte">Italian Bishops’ Conference, National Office for Social Communications, 2&nbsp;December&nbsp;2026</span>'),
-    ('<span class="fonte">MF Milano Finanza, Giusy Iorlano, 27&nbsp;novembre&nbsp;2026</span>', '<span class="fonte">MF Milano Finanza, Giusy Iorlano, 27&nbsp;November&nbsp;2026</span>'),
     ('LAS · in produzione', 'LAS · in production'),
     ('alt="Copertina di Covid-19: preti in prima linea"', 'alt="Cover of Covid-19: preti in prima linea"'),
     ('alt="Copertina di Viaggio nella vita religiosa"', 'alt="Cover of Viaggio nella vita religiosa"'),
@@ -155,15 +149,6 @@ PAIRS = [
     ('>Scheda del volume</a>', '>About the volume (in Italian)</a>'),
     ('<p><i>Impresa Sociale</i>, IS Forum, 3 dicembre 2026. Catacombe, ex conventi, edifici da rendere efficienti: i casi in cui i beni della Chiesa lavorano con l’impresa sociale, e le regole di governo che servono per farne una politica.</p>', '<p><i>Impresa Sociale</i>, IS Forum, 3 December 2026 (in Italian). Catacombs, former convents, buildings to be made energy-efficient: the cases in which Church property works with social enterprise, and the governance rules needed to turn them into a policy.</p>'),
     ('>Patrimonio ecclesiale e imprese sociali: quando il bene affidato diventa lavoro</a></h4>', '>Patrimonio ecclesiale e imprese sociali: quando il bene affidato diventa lavoro (Church property and social enterprises: when the goods entrusted become work)</a></h4>'),
-    ('<a href="https://www.rivistaimpresasociale.it/forum/articolo/patrimonio-ecclesiale-e-imprese-sociali-quando-il-bene-affidato-diventa-lavoro">Patrimonio ecclesiale e imprese sociali: quando il bene affidato diventa lavoro</a>', '<a href="https://www.rivistaimpresasociale.it/forum/articolo/patrimonio-ecclesiale-e-imprese-sociali-quando-il-bene-affidato-diventa-lavoro">Patrimonio ecclesiale e imprese sociali: quando il bene affidato diventa lavoro</a>'),
-    ('<span class="fonte">Impresa Sociale, IS Forum, Riccardo Benotti, 3&nbsp;dicembre&nbsp;2026</span>', '<span class="fonte">Impresa Sociale, IS Forum, Riccardo Benotti, 3&nbsp;December&nbsp;2026</span>'),
-    ('<span class="fonte">SIR, Filippo Passantino, 4&nbsp;dicembre&nbsp;2026</span>', '<span class="fonte">SIR, Filippo Passantino, 4&nbsp;December&nbsp;2026</span>'),
-    ('<span class="fonte">SIR, 4&nbsp;dicembre&nbsp;2026</span>', '<span class="fonte">SIR, 4&nbsp;December&nbsp;2026</span>'),
-    ('<a href="https://www.usgroma.org/l/governare-il-patrimonio-ecclesiale/">Governare il patrimonio ecclesiale nell’era dell’IA. Un libro per Superiori ed economi</a>', '<a href="https://www.usgroma.org/l/governing-church-assets-in-the-age-of-ai/">Governing Church Assets in the Age of AI. A Book for Superiors and Treasurers</a>'),
-    ('<span class="fonte">USG, Unione Superiori Generali, 4&nbsp;dicembre&nbsp;2026</span>', '<span class="fonte">USG, Union of Superiors General, 4&nbsp;December&nbsp;2026</span>'),
-    ('<span class="fonte">ANSA, 4&nbsp;dicembre&nbsp;2026</span>', '<span class="fonte">ANSA, 4&nbsp;December&nbsp;2026</span>'),
-    ('<span class="fonte">Agenzia DIRE, 4&nbsp;dicembre&nbsp;2026</span>', '<span class="fonte">Agenzia DIRE, 4&nbsp;December&nbsp;2026</span>'),
-    ('<span class="fonte">La Difesa del Popolo, dal SIR, 4&nbsp;dicembre&nbsp;2026</span>', '<span class="fonte">La Difesa del Popolo, from SIR, 4&nbsp;December&nbsp;2026</span>'),
     ('<span class="label tipo">Articolo in rivista</span>', '<span class="label tipo">Journal article</span>'),
     ('anno 7, n. 1, pp. 123–129.', 'vol. 7, no. 1, pp. 123–129.'),
     ('<p><i>Vocazioni</i>, n. 2, marzo–aprile 2017.</p>', '<p><i>Vocazioni</i>, no. 2, March–April 2017.</p>'),
@@ -222,8 +207,8 @@ PAIRS = [
     ('<h2 class="label">Contatti</h2>', '<h2 class="label">Contact</h2>'),
     ('<h3 class="label gold sub-h">Per chi organizza un incontro</h3>', '<h3 class="label gold sub-h">For event organisers</h3>'),
     ('Una biografia breve da usare per presentazioni e locandine, e una fotografia in alta risoluzione.', 'A short biography for introductions and programmes, and a high-resolution photograph.'),
-    ('id="bio-breve"><p>Riccardo Benotti è giornalista professionista e caposervizio del SIR – Servizio Informazione Religiosa, l’agenzia della Conferenza episcopale italiana, dove lavora dal 2006. È accreditato presso la Sala Stampa della Santa Sede. Dottore di ricerca in Scienze della comunicazione sociale all’Università Pontificia Salesiana, studia come l’intelligenza artificiale trasforma il giornalismo. Ha pubblicato <i>Covid-19: preti in prima linea</i> (San Paolo, 2021) e <i>Viaggio nella vita religiosa</i> (Libreria Editrice Vaticana, 2016). È membro della Commissione Film Cei.</p>',
-     'id="bio-breve"><p>Riccardo Benotti is an Italian journalist and senior editor at SIR – Servizio Informazione Religiosa, the news agency of the Italian Bishops’ Conference, where he has worked since 2006. He is accredited to the Holy See Press Office. He holds a PhD in Social Communication from the Pontifical Salesian University in Rome and studies how artificial intelligence is transforming journalism. His books include <i>Covid-19: preti in prima linea</i> (San Paolo, 2021) and <i>Viaggio nella vita religiosa</i> (Libreria Editrice Vaticana, 2016). He is a member of the Film Commission of the Italian Bishops’ Conference.</p>'),
+    ('id="bio-breve"><p>Riccardo Benotti è giornalista professionista e caposervizio del SIR – Servizio Informazione Religiosa, l’agenzia della Conferenza episcopale italiana, dove lavora dal 2006. È accreditato presso la Sala Stampa della Santa Sede. Dottore di ricerca in Scienze della comunicazione sociale all’Università Pontificia Salesiana, studia come l’intelligenza artificiale trasforma il giornalismo. Ha pubblicato <i>Governare il patrimonio ecclesiale nell’era dell’IA</i> (con Dario Sgrulletti, Marcianum Press, 2026), <i>Covid-19: preti in prima linea</i> (San Paolo, 2021) e <i>Viaggio nella vita religiosa</i> (Libreria Editrice Vaticana, 2016). È membro della Commissione Film Cei.</p>',
+     'id="bio-breve"><p>Riccardo Benotti is an Italian journalist and senior editor at SIR – Servizio Informazione Religiosa, the news agency of the Italian Bishops’ Conference, where he has worked since 2006. He is accredited to the Holy See Press Office. He holds a PhD in Social Communication from the Pontifical Salesian University in Rome and studies how artificial intelligence is transforming journalism. His books include <i>Governare il patrimonio ecclesiale nell’era dell’IA</i> (with Dario Sgrulletti, Marcianum Press, 2026), <i>Covid-19: preti in prima linea</i> (San Paolo, 2021) and <i>Viaggio nella vita religiosa</i> (Libreria Editrice Vaticana, 2016). He is a member of the Film Commission of the Italian Bishops’ Conference.</p>'),
     ('data-ok="Copiata" data-ko="Copia non riuscita: il testo è selezionato, copialo tu">Copia la biografia</button>', 'data-ok="Copied" data-ko="Copy failed: the text is selected, copy it manually">Copy the biography</button>'),
     ('Scarica la foto (JPG, 1254 × 1254)', 'Download the photo (JPG, 1254 × 1254)'),
 ]

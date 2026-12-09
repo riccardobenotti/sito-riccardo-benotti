@@ -21,15 +21,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1B2336">
+<meta name="theme-color" content="#FCFAF5">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=e918b44c">
+<link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=6a3ac0b1">
 <link rel="alternate" type="application/rss+xml" title="Leone, il filo del giorno" href="https://riccardobenotti.it/filo/feed.xml">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -361,20 +361,26 @@
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5dbe16ea38a5458b937287b9e55afe86"}'></script>
 </head>
 <body>
-<nav class="nav" aria-label="Sezioni">
+<header class="testata">
   <div class="wrap">
-    <a class="brand" href="/">Riccardo Benotti</a>
-    <ul>
-      <li><a class="link" href="/filo/">Il filo del giorno</a></li>
-      <li><a class="link" href="/#profilo">Profilo</a></li>
-      <li><a class="link" href="/#libri">Libri</a></li>
-      <li><a class="link" href="/#scritti">Scritti e interventi</a></li>
-      <li><a class="link" href="/#ricerca">Ricerca</a></li>
-      <li><a class="link" href="/#contatti">Contatti</a></li>
-      <li><a class="lang" href="/en/filo/topics/" hreflang="en" lang="en" title="English version">EN</a></li>
-    </ul>
+    <div class="testata-top">
+      <a class="testata-nome" href="/"><img class="testata-foto" src="/img/ritratto-2026b-360.webp" width="360" height="360" alt="" loading="lazy"><span>Riccardo Benotti</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu<span aria-hidden="true"></span></button>
+    </div>
+    <nav class="menu" id="menu" aria-label="Sezioni">
+      <ul>
+        <li><a class="link filo-link" href="/filo/">Il filo del giorno</a></li>
+        <li><a class="link" href="/#scritti">Scritti e interventi</a></li>
+        <li><a class="link" href="/#libri">Libri</a></li>
+        <li><a class="link" href="/#ricerca">Ricerca</a></li>
+        <li><a class="link" href="/#profilo">Profilo</a></li>
+        <li><a class="link" href="/#contatti">Contatti</a></li>
+      </ul>
+      <a class="lang" href="/en/filo/topics/" hreflang="en" lang="en" title="English version">EN</a>
+    </nav>
   </div>
-</nav>
+</header>
+<script>(function(){var t=document.querySelector('.testata');if(t)t.classList.add('js');var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');if(b&&m)b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.classList.toggle('aperto',!o);});})();</script>
 <div class="wrap">
   <main class="pagina larga">
     <nav class="briciole" aria-label="Percorso"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/filo/">Leone, il filo del giorno</a> <span aria-hidden="true">›</span> <span aria-current="page">Temi</span></nav>

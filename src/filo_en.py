@@ -304,22 +304,8 @@ def _meta_en(p):
 
 
 def home_items_en(punt):
-    """Le ultime tre puntate in inglese per la home /en/, nello stile della home italiana."""
-    out = []
-    for k, p in enumerate(punt[:3]):
-        p = {**p, 'alt': 'Photo of the instalment of ' + data_en(p['data']) + ': ' + p['titolo_txt'][:150]}
-        testa = (f'<time class="mono" datetime="{p["data"]}">{data_en(p["data"])}</time>{_nome_paese_en(p)}'
-                 f'<h3><a class="tit" href="{p["url"]}">{p["titolo_html"]}</a></h3>')
-        if k == 0:
-            sint = (f'<p>{html.escape(typo(p["sintesi"]), quote=False)}</p>' if p.get('sintesi')
-                    else re.sub(r'</?(?:b|i)>', '', p['paras'][0]))
-            seguito = (f'<div class="testo">{sint}</div>'
-                       f'<details><summary>Continue reading</summary><div class="testo">{"".join(p["paras"])}</div>'
-                       f'{_fonti_en(p)}{_meta_en(p)}</details>')
-            out.append(f'\n      <li class="puntata ultima"{attr_paese(p)}>\n        {figura(p, lazy=False, grande=True)}\n        '
-                       f'<div class="corpo">{testa}</div>\n        <div class="seguito">{seguito}</div>\n      </li>')
-            continue
-        corpo = (f'<details><summary>Read the instalment</summary><div class="testo">{"".join(p["paras"])}</div>'
-                 f'{_fonti_en(p)}{_meta_en(p)}</details>')
-        out.append(f'\n      <li class="puntata"{attr_paese(p)}>\n        <div class="corpo">{testa}{corpo}</div>\n        {figura(p, lazy=True)}\n      </li>')
-    return ''.join(out) + '\n    '
+    """Apertura e due richiami per la home /en/, come nella home italiana."""
+    q = {**punt[0], 'alt': 'Photo of the instalment of ' + data_en(punt[0]['data']) + ': ' + punt[0]['titolo_txt'][:150]}
+    return (apertura_html(q, data_en, 'Read the instalment', _nome_paese_en, figura(q, lazy=False, grande=True))
+            + precedenti_html(punt[1:3], lambda d: data_en(d).rsplit(' ', 1)[0], 'Previous instalments',
+                              f'All {len(punt)} instalments in English', '/en/filo/'))
