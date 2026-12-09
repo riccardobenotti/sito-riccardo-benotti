@@ -129,7 +129,7 @@ def temi(puntate, TEMI):
         bric, bld = _briciole([('Home', '/'), (SERIE, '/filo/'), ('Temi', '/filo/temi/'), (t['nome'], None)])
         wd = f' <a href="https://www.wikidata.org/wiki/{t["qid"]}" rel="noopener">Scheda su Wikidata</a>.' if t.get('qid') else ''
         body = f'''<div class="wrap">
-  <main class="pagina larga">
+  <main id="contenuto" class="pagina larga">
     {bric}
     <span class="label gold">{etichetta} · {n} puntate</span>
     <h1>{html.escape(t["nome"])}</h1>
@@ -164,7 +164,7 @@ def temi(puntate, TEMI):
             gruppi += f'\n    <section class="temi-gruppo"><h2>{nome_g}</h2><ul>{li}</ul></section>'
     bric, bld = _briciole([('Home', '/'), (SERIE, '/filo/'), ('Temi', None)])
     body = f'''<div class="wrap">
-  <main class="pagina larga">
+  <main id="contenuto" class="pagina larga">
     {bric}
     <span class="label gold">{SERIE} · {len(TEMI)} temi</span>
     <h1>Temi, <em>persone e luoghi</em></h1>
@@ -178,7 +178,6 @@ def temi(puntate, TEMI):
               "inLanguage": "it", "isPartOf": {"@id": SITE + "/filo/"}, "author": {"@id": SITE + "/#riccardo-benotti"},
               "hasPart": [{"@type": "CollectionPage", "name": t['nome'], "url": SITE + f'/filo/temi/{t["slug"]}/'} for t in TEMI]}, bld]
     _pagina('Temi, persone e luoghi del pontificato di Leone XIV | Il filo del giorno',
-            f'Le puntate di «{SERIE}» di Riccardo Benotti raccolte per tema: Papa Francesco, Giovanni Paolo II, Agostino, Medio Oriente, '
-            'Ucraina, intelligenza artificiale, Natale, Pasqua e altri argomenti.', '/filo/temi/', body, graph)
+            f'Le puntate di «{SERIE}» raccolte per tema: i Papi, i santi, i Paesi e i viaggi, i tempi liturgici, la pace, l’intelligenza artificiale.', '/filo/temi/', body, graph)
     urls.append(('/filo/temi/', puntate[0]['data']))
     return urls

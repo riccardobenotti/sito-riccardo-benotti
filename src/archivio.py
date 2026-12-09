@@ -83,7 +83,7 @@ def _pagina(title, desc, path, body, graph, og_type='website', img=None, extra='
     page = head('it', title, desc, path, alt=alt, og_type=og_type,
                 jsonld={"@context": "https://schema.org", "@graph": graph}, extra=extra)
     if img:
-        page = page.replace(f'{SITE}/img/og.jpg', f'{SITE}/img/{img}').replace(
+        page = page.replace(f'{SITE}/img/og-2.jpg', f'{SITE}/img/{img}').replace(
             '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n', '')
     if body_cls:
         page = page.replace('<body>\n', f'<body class="{body_cls}">\n', 1)
@@ -110,7 +110,7 @@ def archivio(puntate):
     </section>'''
     bric, bld = _briciole([('Home', '/'), (SERIE, None)])
     body = f'''<div class="wrap">
-  <main class="pagina larga">
+  <main id="contenuto" class="pagina larga">
     {bric}
     <span class="label gold">Rubrica quotidiana · {len(puntate)} puntate</span>
     <h1>Leone, <em>il filo del giorno</em></h1>
@@ -155,7 +155,7 @@ def archivio(puntate):
         vic += '</nav>'
         bric, bld = _briciole([('Home', '/'), (SERIE, '/filo/'), (nome.capitalize(), None)])
         body = f'''<div class="wrap">
-  <main class="pagina larga">
+  <main id="contenuto" class="pagina larga">
     {bric}
     <span class="label gold">{SERIE} · {len(lista)} puntate</span>
     <h1>Il filo del giorno, <em>{nome}</em></h1>
@@ -204,7 +204,7 @@ def archivio(puntate):
         nome_mese = _mese(p['data'])
         bric, bld = _briciole([('Home', '/'), (SERIE, '/filo/'), (nome_mese.capitalize(), _mese_url(p['data'])), (taglia(p['titolo_txt'], 60), None)])
         body = f'''<div class="wrap">
-  <main class="pagina">
+  <main id="contenuto" class="pagina">
     {bric}
     <article{attr_paese(p)}>
       <header>

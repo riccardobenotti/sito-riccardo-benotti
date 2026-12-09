@@ -33,7 +33,7 @@ def puntata_en(p, e):
     paras = [x.strip() for x in e['testo'].split('\n') if x.strip()]
     paras_html = [f'<p>{_md(x)}</p>' for x in paras]
     plain = [html.unescape(re.sub(r'<[^>]+>', '', h)) for h in paras_html]
-    desc = plain[0]
+    desc = typo(e['sintesi']) if e.get('sintesi') else plain[0]
     for altro in plain[1:]:
         if len(desc) >= 140:
             break
@@ -94,7 +94,7 @@ def _pagina_en(title, desc, path, body, graph, alt, switch, og_type='website', i
                 jsonld={"@context": "https://schema.org", "@graph": graph}, extra=extra)
     page = page.replace(f'title="Leone, il filo del giorno" href="{SITE}/filo/feed.xml"', f'title="Leo, the Thread of the Day" href="{SITE}/en/filo/feed.xml"')
     if img:
-        page = page.replace(f'{SITE}/img/og.jpg', f'{SITE}/img/{img}').replace(
+        page = page.replace(f'{SITE}/img/og-2.jpg', f'{SITE}/img/{img}').replace(
             '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n', '')
     write(path, page + nav('en', False, switch) + body + footer('en') + '</body>\n</html>\n')
 
@@ -124,7 +124,7 @@ def filo_en(puntate_it, EN):
     n_it = len(puntate_it)
     indice_mesi = ''.join(f'<li><a href="/en/filo/{k[:4]}/{k[5:7]}/">{MONTHS[int(k[5:7]) - 1]} {k[:4]}</a> <span class="n">{len(mesi[k])}</span></li>' for k in sorted(mesi, reverse=True))
     body = f'''<div class="wrap">
-  <main class="pagina larga">
+  <main id="contenuto" class="pagina larga">
     {bric}
     <span class="label gold">Daily column · {len(punt)} instalments in English</span>
     <h1>Leo, <em>the Thread of the Day</em></h1>
@@ -175,7 +175,7 @@ def filo_en(puntate_it, EN):
         path, path_it = mu(k), f'/filo/{k[:4]}/{k[5:7]}/'
         bric, bld = _briciole([('Home', '/en/'), (SERIE_EN, '/en/filo/'), (nome, None)], 'Breadcrumb')
         body = f'''<div class="wrap">
-  <main class="pagina larga">
+  <main id="contenuto" class="pagina larga">
     {bric}
     <span class="label gold">{SERIE_EN} · {len(lista)} instalments</span>
     <h1>The Thread of the Day, <em>{nome}</em></h1>
@@ -219,7 +219,7 @@ def filo_en(puntate_it, EN):
         bric, bld = _briciole([('Home', '/en/'), (SERIE_EN, '/en/filo/'), (taglia(p['titolo_txt'], 60), None)], 'Breadcrumb')
         nota = NOTA_BASE.format(it=p['url_it']) + (' ' + p['nota'] if p.get('nota') else '')
         body = f'''<div class="wrap">
-  <main class="pagina">
+  <main id="contenuto" class="pagina">
     {bric}
     <article{attr_paese(p)}>
       <header>
