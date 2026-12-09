@@ -213,9 +213,10 @@ PAIRS = [
     ('<p>La voce è l’atto responsabile di una persona e l’IA può solo mediarla. L’articolo indica cinque criteri per la comunicazione cristiana.</p>', '<p>Voice is the answerable act of a person, and AI can only mediate human speech. The article sets out five criteria for Christian communication.</p>'),
     ('<p>Pubblicato online in anticipo di stampa, novembre 2026. DOI 10.1163/23528230-bja10144</p>', '<p>Published online ahead of print, November 2026. DOI 10.1163/23528230-bja10144</p>'),
     ('<p>L’adozione dell’IA nel giornalismo è anzitutto una questione formativa. L’articolo propone il discernimento algoritmico e lo mette alla prova con 19 interviste, anche ai vertici di Avvenire, Tv2000, SIR e Vatican News.</p>', '<p><i>Educating for Algorithmic Discernment: Responsibility, Relationship, and Professional Judgment in Catholic Journalism.</i> Adopting AI in journalism is first and foremost a question of professional formation. The article proposes algorithmic discernment and tests it against 19 interviews, including with the leaders of Avvenire, Tv2000, SIR and Vatican News.</p>'),
+    ('<p>La variabile decisiva nell’adozione dell’IA nelle redazioni è la governance editoriale, non la tecnologia. L’articolo propone cinque variabili e tre modelli di integrazione: strumentale, governato, fondato sull’etica.</p>', '<p><i>Artificial Intelligence and Journalism. Beyond Automation: Ethical Criteria and Alternative Integration Models.</i> The decisive variable in newsroom AI adoption is editorial governance, not technology. The article proposes five variables and three integration models: instrumental, governed and ethics-based.</p>'),
+    ('<p>Problemi dell’informazione, n. 3, dicembre 2026, pp. 351–365. DOI 10.1445/122524</p>', '<p>Problemi dell’informazione, issue 3, December 2026, pp. 351–365. DOI 10.1445/122524</p>'),
     ('<p>IUSVEducation, n. 30, novembre 2026, pp. 36–49. ISSN 2283-642X</p>', '<p>IUSVEducation, issue 30, November 2026, pp. 36–49. ISSN 2283-642X</p>'),
     ('Accettati e in corso di stampa', 'Accepted and in press'),
-    ('<p>In produzione, n. 3/2026.</p>', '<p>In production, issue 3/2026.</p>'),
     ('<p>Accettato, in attesa di pubblicazione.</p>', '<p>Accepted, awaiting publication.</p>'),
     # contatti
     ('<h2 class="label">Contatti</h2>', '<h2 class="label">Contact</h2>'),

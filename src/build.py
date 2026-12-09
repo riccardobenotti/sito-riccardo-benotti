@@ -351,6 +351,15 @@ def ld_home():
               "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1163/23528230-bja10144"},
               "url": "https://doi.org/10.1163/23528230-bja10144",
               "sameAs": ["https://doi.org/10.1163/23528230-bja10144", "https://www.wikidata.org/wiki/Q141985776"]})
+    g.append({"@type": "ScholarlyArticle", "name": "Intelligenza artificiale e giornalismo. Oltre l'automazione: criteri etici e modelli alternativi di integrazione",
+              "alternateName": "Artificial Intelligence and Journalism. Beyond Automation: Ethical Criteria and Alternative Integration Models",
+              "author": {"@id": SITE + "/#riccardo-benotti"}, "datePublished": "2026-12", "inLanguage": "it",
+              "keywords": "Artificial intelligence, Journalism, Editorial governance, Professional ethics, Catholic media",
+              "isPartOf": {"@type": "PublicationIssue", "issueNumber": "3", "datePublished": "2026-12",
+                           "isPartOf": {"@type": "Periodical", "name": "Problemi dell'informazione", "issn": "0390-5195"}},
+              "pageStart": "351", "pageEnd": "365",
+              "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1445/122524"},
+              "url": "https://doi.org/10.1445/122524", "sameAs": "https://doi.org/10.1445/122524"})
     g.append({"@type": "ScholarlyArticle", "name": "Educare al discernimento algoritmico. Responsabilità, relazione e giudizio professionale nel giornalismo cattolico",
               "alternateName": "Educating for Algorithmic Discernment: Responsibility, Relationship, and Professional Judgment in Catholic Journalism",
               "author": {"@id": SITE + "/#riccardo-benotti"}, "datePublished": "2026-11", "inLanguage": "it",
