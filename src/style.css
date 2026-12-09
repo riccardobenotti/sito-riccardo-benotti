@@ -821,3 +821,9 @@ p.big { font-family: var(--display); font-weight: 600; font-size: clamp(1.4rem, 
   h2.sez { font-size: clamp(1.6rem, 7vw, 2rem); margin-bottom: 1.3rem; }
   .facts dd { font-size: 0.95rem; }
 }
+/* Telefono: copertina del libro in apertura grande, su fondo a tutta larghezza */
+@media (max-width: 760px) {
+  .libro-primo .vl-cover { max-width: none; }
+  .libro-primo .vl-cover a { aspect-ratio: auto; padding: 1.75rem 1rem 2rem; }
+  .libro-primo .vl-cover img { width: min(62%, 15rem); box-shadow: 8px 9px 0 var(--cover-ombra); }
+}
