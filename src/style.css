@@ -837,3 +837,20 @@ p.big { font-family: var(--display); font-weight: 600; font-size: clamp(1.4rem, 
   .libro-primo .vl-cover a { aspect-ratio: auto; padding: 2rem 2.4rem 2.4rem; }
   .libro-primo .vl-cover img { width: 100%; max-width: 15rem; box-shadow: 9px 10px 0 var(--cover-ombra); }
 }
+/* Computer: il riquadro della copertina scende fino alla riga dei dati (pagine, ISBN, link); il pulsante d'acquisto sta sotto, nella colonna del testo */
+@media (min-width: 761px) {
+  .libro-primo { grid-template-rows: auto auto; row-gap: 0; }
+  .libro-primo > .vl-cover { grid-column: 1; grid-row: 1; align-self: stretch; display: flex; }
+  .libro-primo > .vl-cover a { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 2rem 2.3rem; }
+  .libro-primo > .vl-cover img { width: auto; max-width: 100%; height: auto; max-height: 100%; }
+  .libro-primo > .vl-testo { grid-column: 2; grid-row: 1; }
+  .libro-primo > .vl-testo .dati { margin-bottom: 0; }
+  .libro-primo > .compra { grid-column: 2; grid-row: 2; margin: 1.2rem 0 0; }
+}
+@media (max-width: 760px) { .libro-primo > .compra { margin: 1rem 0 0; } }
+@media (min-width: 761px) {
+  .libro-primo > .vl-cover { min-width: 0; }
+  .libro-primo > .vl-cover a { min-width: 0; }
+  .libro-primo > .vl-cover img { width: 100%; max-width: 15.5rem; max-height: none; }
+}
+.libro-primo > .vl-cover { aspect-ratio: auto; padding: 0; display: flex; }
