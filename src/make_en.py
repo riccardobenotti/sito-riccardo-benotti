@@ -212,6 +212,8 @@ PAIRS = [
     ('<h3 class="label gold sub-h ric-h">Pubblicati</h3>', '<h3 class="label gold sub-h ric-h">Published</h3>'),
     ('<p>La voce è l’atto responsabile di una persona e l’IA può solo mediarla. L’articolo indica cinque criteri per la comunicazione cristiana.</p>', '<p>Voice is the answerable act of a person, and AI can only mediate human speech. The article sets out five criteria for Christian communication.</p>'),
     ('<p>Pubblicato online in anticipo di stampa, novembre 2026. DOI 10.1163/23528230-bja10144</p>', '<p>Published online ahead of print, November 2026. DOI 10.1163/23528230-bja10144</p>'),
+    ('<p>L’adozione dell’IA nel giornalismo è anzitutto una questione formativa. L’articolo propone il discernimento algoritmico e lo mette alla prova con 19 interviste, anche ai vertici di Avvenire, Tv2000, SIR e Vatican News.</p>', '<p><i>Educating for Algorithmic Discernment: Responsibility, Relationship, and Professional Judgment in Catholic Journalism.</i> Adopting AI in journalism is first and foremost a question of professional formation. The article proposes algorithmic discernment and tests it against 19 interviews, including with the leaders of Avvenire, Tv2000, SIR and Vatican News.</p>'),
+    ('<p>IUSVEducation, n. 30, novembre 2026, pp. 36–49. ISSN 2283-642X</p>', '<p>IUSVEducation, issue 30, November 2026, pp. 36–49. ISSN 2283-642X</p>'),
     ('Accettati e in corso di stampa', 'Accepted and in press'),
     ('<p>In produzione, n. 3/2026.</p>', '<p>In production, issue 3/2026.</p>'),
     ('<p>Accettato, in attesa di pubblicazione.</p>', '<p>Accepted, awaiting publication.</p>'),

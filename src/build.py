@@ -351,6 +351,14 @@ def ld_home():
               "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1163/23528230-bja10144"},
               "url": "https://doi.org/10.1163/23528230-bja10144",
               "sameAs": ["https://doi.org/10.1163/23528230-bja10144", "https://www.wikidata.org/wiki/Q141985776"]})
+    g.append({"@type": "ScholarlyArticle", "name": "Educare al discernimento algoritmico. Responsabilità, relazione e giudizio professionale nel giornalismo cattolico",
+              "alternateName": "Educating for Algorithmic Discernment: Responsibility, Relationship, and Professional Judgment in Catholic Journalism",
+              "author": {"@id": SITE + "/#riccardo-benotti"}, "datePublished": "2026-11", "inLanguage": "it",
+              "keywords": "intelligenza artificiale, giornalismo, discernimento algoritmico, giudizio professionale, giornalismo cattolico",
+              "isPartOf": {"@type": "PublicationIssue", "issueNumber": "30", "datePublished": "2026-11",
+                           "isPartOf": {"@type": "Periodical", "name": "IUSVEducation", "issn": "2283-642X"}},
+              "pageStart": "36", "pageEnd": "49",
+              "url": "https://iusveducation.it/educare-al-discernimento-algoritmico-responsabilita-relazione-e-giudizio-professionale-nel-giornalismo-cattolico/"})
     return {"@context": "https://schema.org", "@graph": g}
 
 
