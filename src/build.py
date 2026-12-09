@@ -418,7 +418,6 @@ document.querySelectorAll('[data-copia]').forEach(function (b) {
     if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, ko); } else { ko(); }
   });
 });
-if (menu) { var f = function () { menu.closest('.nav').classList.toggle('fine', menu.scrollLeft + menu.clientWidth >= menu.scrollWidth - 4); }; menu.addEventListener('scroll', f, {passive: true}); f(); }
 </script>
 '''
 
