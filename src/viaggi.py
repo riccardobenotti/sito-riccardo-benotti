@@ -31,7 +31,7 @@ def viaggi(puntate, forza=False, percorso='/filo/viaggi/'):
             sezioni += f'\n    <h2 class="viaggi-gruppo">{nome_g}</h2>{blocchi}'
     bric, bld = _briciole([('Home', '/'), (SERIE, '/filo/'), ('Viaggi', None)])
     body = f'''<div class="wrap">
-  <main class="pagina larga">
+  <main id="contenuto" class="pagina larga">
     {bric}
     <span class="label gold">{SERIE} · {n_tot} viaggi e visite</span>
     <h1>I viaggi di <em>papa Leone XIV</em></h1>

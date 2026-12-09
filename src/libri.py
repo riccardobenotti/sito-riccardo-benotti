@@ -79,7 +79,7 @@ def libri():
         al = ''.join(f'<li><a href="{url_libro(x)}">{e(x["titolo"])}</a> <span class="label">{e(x["editore"])}, {x["anno"]}</span></li>' for x in altri)
         al += '<li><a href="https://www.governareilpatrimonio.it/">Governare il patrimonio ecclesiale nell’era dell’IA</a> <span class="label">Marcianum Press, 2026</span></li>'
         sez += f'\n    <section class="lp-sez"><h2 class="label">Altri libri di Riccardo Benotti</h2><ul class="lp-link">{al}</ul>\n      <p class="ultima-p"><a href="/#libri">Tutti i libri</a> · <a href="/">Profilo</a></p></section>'
-        body = f'''<main class="lp lp-{l["tema"]}">
+        body = f'''<main id="contenuto" class="lp lp-{l["tema"]}">
   <div class="lp-fascia">
     <div class="wrap">
       {bric}

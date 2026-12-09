@@ -16,7 +16,8 @@
 <meta property="og:url" content="https://riccardobenotti.it/libri/viaggio-nel-new-journalism-americano/">
 <meta property="og:image" content="https://riccardobenotti.it/img/cover-new-journalism.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FCFAF5">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FCFAF5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121A24">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-96.png?v=2" type="image/png" sizes="96x96">
@@ -24,7 +25,7 @@
 <link rel="manifest" href="/site.webmanifest?v=2">
 <link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=99a5801d">
+<link rel="stylesheet" href="/style.css?v=c0256b67">
 <link rel="alternate" type="application/rss+xml" title="Leone, il filo del giorno" href="https://riccardobenotti.it/filo/feed.xml">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -259,13 +260,18 @@
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5dbe16ea38a5458b937287b9e55afe86"}'></script>
 </head>
 <body class="lp-body-new-journalism">
-<header class="testata">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata" id="inizio">
   <div class="wrap">
     <div class="testata-top">
-      <a class="testata-nome" href="/"><img class="testata-foto" src="/img/ritratto-2026b-360.webp" width="360" height="360" alt="" loading="lazy"><span>Riccardo Benotti</span></a>
+      <a class="testata-nome" href="/"><img class="testata-foto" src="/img/ritratto-2026b-180.webp" srcset="/img/ritratto-2026b-180.webp 180w, /img/ritratto-2026b-360.webp 360w" sizes="(max-width: 760px) 3rem, 5.5rem" width="360" height="360" alt="" decoding="async"><span>Riccardo Benotti</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu<span aria-hidden="true"></span></button>
     </div>
-    <nav class="menu" id="menu" aria-label="Sezioni">
+  </div>
+</header>
+<nav class="menu menu-interna" id="menu" aria-label="Sezioni">
+  <div class="wrap">
+    <div class="menu-in">
       <ul>
         <li><a class="link filo-link" href="/filo/">Il filo del giorno</a></li>
         <li><a class="link" href="/#libri">Libri</a></li>
@@ -275,11 +281,11 @@
         <li><a class="link" href="/#contatti">Contatti</a></li>
       </ul>
       <a class="lang" href="/en/" hreflang="en" lang="en" title="English version">EN</a>
-    </nav>
+    </div>
   </div>
-</header>
-<script>(function(){var t=document.querySelector('.testata');if(t)t.classList.add('js');var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');if(b&&m)b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.classList.toggle('aperto',!o);});})();</script>
-<main class="lp lp-new-journalism">
+</nav>
+<script>(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');if(!b||!m)return;m.classList.add('js');function imposta(o){b.setAttribute('aria-expanded',String(o));m.classList.toggle('aperto',o);}b.addEventListener('click',function(){imposta(b.getAttribute('aria-expanded')!=='true');});m.addEventListener('click',function(e){if(e.target.closest('a'))imposta(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){imposta(false);b.focus();}});})();</script>
+<main id="contenuto" class="lp lp-new-journalism">
   <div class="lp-fascia">
     <div class="wrap">
       <nav class="briciole" aria-label="Percorso"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/#libri">Libri</a> <span aria-hidden="true">›</span> <span aria-current="page">Viaggio nel New Journalism americano</span></nav>
@@ -315,7 +321,7 @@
       <p class="firma">Riccardo Benotti</p>
       <p>Giornalista professionista e autore. Caposervizio del SIR – Servizio Informazione Religiosa. Roma.</p>
       <p class="contatto">Per presentazioni, incontri e collaborazioni: <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>. Anche su <a href="https://www.linkedin.com/in/riccardo-benotti-0a0534362">LinkedIn</a>.</p>
-      <p class="crediti"><a href="/crediti/">Crediti delle immagini</a></p>
+      <p class="crediti"><a href="/crediti/">Crediti delle immagini</a><a class="su" href="#inizio">Torna all’inizio</a></p>
     </div>
     <div>
       <span class="label">Altrove</span>

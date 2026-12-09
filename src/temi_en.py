@@ -94,7 +94,7 @@ def temi_en(punt, TEMI):
         wd = f' <a href="https://www.wikidata.org/wiki/{t["qid"]}" rel="noopener">Wikidata entry</a>.' if t.get('qid') else ''
         quale = f'in which {nome} appears' if t['tipo'] == 'persona' else f'gathered under “{nome}”'
         body = f'''<div class="wrap">
-  <main class="pagina larga">
+  <main id="contenuto" class="pagina larga">
     {bric}
     <span class="label gold">{ETICHETTA_EN[t["tipo"]]} · {n} instalments</span>
     <h1>{nome}</h1>
@@ -129,7 +129,7 @@ def temi_en(punt, TEMI):
             gruppi += f'\n    <section class="temi-gruppo"><h2>{nome_g}</h2><ul>{li}</ul></section>'
     bric, bld = _briciole([('Home', '/en/'), (SERIE_EN, '/en/filo/'), ('Topics', None)], 'Breadcrumb')
     body = f'''<div class="wrap">
-  <main class="pagina larga">
+  <main id="contenuto" class="pagina larga">
     {bric}
     <span class="label gold">{SERIE_EN} · {len(TEMI_EN)} topics</span>
     <h1>Topics, <em>people and places</em></h1>
@@ -143,8 +143,7 @@ def temi_en(punt, TEMI):
               "inLanguage": "en", "isPartOf": {"@id": SITE + "/en/filo/"}, "author": {"@id": SITE + "/#riccardo-benotti"},
               "hasPart": [{"@type": "CollectionPage", "name": t['nome_en'], "url": SITE + url_tema_en(t)} for t in TEMI_EN]}, bld]
     _pagina_en('Topics, people and places of the pontificate of Leo XIV | Leo, the Thread of the Day',
-               f'The instalments of “{SERIE_EN}” by Riccardo Benotti gathered by topic: Pope Francis, John Paul II, Augustine, the Middle East, '
-               'Ukraine, artificial intelligence, Christmas, Easter and more.', '/en/filo/topics/', body, graph,
+               f'The instalments of “{SERIE_EN}” gathered by topic: popes, saints, countries and journeys, the liturgical year, peace, artificial intelligence.', '/en/filo/topics/', body, graph,
                alt=[('it', '/filo/temi/'), ('en', '/en/filo/topics/'), ('x-default', '/filo/temi/')], switch='/filo/temi/')
     urls.append(('/en/filo/topics/', punt[0]['data']))
     return urls
@@ -179,7 +178,7 @@ def viaggi_en(punt):
             sezioni += f'\n    <h2 class="viaggi-gruppo">{GRUPPI_VIAGGI_EN[tipo]}</h2>{blocchi}'
     bric, bld = _briciole([('Home', '/en/'), (SERIE_EN, '/en/filo/'), ('Journeys', None)], 'Breadcrumb')
     body = f'''<div class="wrap">
-  <main class="pagina larga">
+  <main id="contenuto" class="pagina larga">
     {bric}
     <span class="label gold">{SERIE_EN} · {n_tot} journeys and visits</span>
     <h1>The journeys of <em>Pope Leo XIV</em></h1>

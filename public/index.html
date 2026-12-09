@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="msvalidate.01" content="30EC3B24ACA589BA91D97B8485001137">
 <title>Riccardo Benotti – Giornalista e autore</title>
-<meta name="description" content="Riccardo Benotti, giornalista professionista e autore, caposervizio del SIR – Servizio Informazione Religiosa. Chiesa, Santa Sede, comunicazione e intelligenza artificiale.">
+<meta name="description" content="Riccardo Benotti, giornalista professionista e autore, caposervizio del SIR. Segue il Papa e la Santa Sede e studia l’intelligenza artificiale nel giornalismo.">
 <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://riccardobenotti.it/">
 <link rel="alternate" hreflang="it" href="https://riccardobenotti.it/">
@@ -15,13 +15,14 @@
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Riccardo Benotti">
 <meta property="og:title" content="Riccardo Benotti – Giornalista e autore">
-<meta property="og:description" content="Riccardo Benotti, giornalista professionista e autore, caposervizio del SIR – Servizio Informazione Religiosa. Chiesa, Santa Sede, comunicazione e intelligenza artificiale.">
+<meta property="og:description" content="Riccardo Benotti, giornalista professionista e autore, caposervizio del SIR. Segue il Papa e la Santa Sede e studia l’intelligenza artificiale nel giornalismo.">
 <meta property="og:url" content="https://riccardobenotti.it/">
-<meta property="og:image" content="https://riccardobenotti.it/img/og.jpg">
+<meta property="og:image" content="https://riccardobenotti.it/img/og-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FCFAF5">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FCFAF5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121A24">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-96.png?v=2" type="image/png" sizes="96x96">
@@ -29,7 +30,7 @@
 <link rel="manifest" href="/site.webmanifest?v=2">
 <link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=99a5801d">
+<link rel="stylesheet" href="/style.css?v=c0256b67">
 <link rel="alternate" type="application/rss+xml" title="Leone, il filo del giorno" href="https://riccardobenotti.it/filo/feed.xml">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -46,7 +47,7 @@
     "@id": "https://riccardobenotti.it/#sito"
    },
    "dateCreated": "2026-10-17T19:00:00+02:00",
-   "dateModified": "2026-12-09T23:53:08+01:00",
+   "dateModified": "2026-12-10T00:34:08+01:00",
    "inLanguage": "it"
   },
   {
@@ -222,6 +223,7 @@
    "isbn": "9791256272440",
    "numberOfPages": 320,
    "inLanguage": "it",
+   "sameAs": "https://www.wikidata.org/wiki/Q142019603",
    "contributor": {
     "@type": "Person",
     "name": "Giuseppe Baturi",
@@ -387,14 +389,19 @@
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5dbe16ea38a5458b937287b9e55afe86"}'></script>
 </head>
 <body>
-<header class="testata testata-home">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata testata-home" id="inizio">
   <div class="wrap">
     <div class="testata-top">
-      <h1 class="testata-nome"><img class="testata-foto" src="/img/ritratto-2026b-360.webp" width="360" height="360" alt="Ritratto di Riccardo Benotti" fetchpriority="high"><span>Riccardo Benotti</span></h1>
+      <div class="testata-nome"><img class="testata-foto" src="/img/ritratto-2026b-180.webp" srcset="/img/ritratto-2026b-180.webp 180w, /img/ritratto-2026b-360.webp 360w" sizes="(max-width: 760px) 3rem, 5.5rem" width="360" height="360" alt="Ritratto di Riccardo Benotti" decoding="async"><h1>Riccardo Benotti</h1></div>
       <p class="motto">Seguo il Papa e la Chiesa per il SIR.<br>Studio come l’intelligenza artificiale cambia il giornalismo.</p>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu<span aria-hidden="true"></span></button>
     </div>
-    <nav class="menu" id="menu" aria-label="Sezioni">
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Sezioni">
+  <div class="wrap">
+    <div class="menu-in">
       <ul>
         <li><a class="link filo-link" href="#filo">Il filo del giorno</a></li>
         <li><a class="link" href="#libri">Libri</a></li>
@@ -404,22 +411,22 @@
         <li><a class="link" href="#contatti">Contatti</a></li>
       </ul>
       <a class="lang" href="/en/" hreflang="en" lang="en" title="English version">EN</a>
-    </nav>
+    </div>
   </div>
-</header>
-<script>(function(){var t=document.querySelector('.testata');if(t)t.classList.add('js');var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');if(b&&m)b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.classList.toggle('aperto',!o);});})();</script>
+</nav>
+<script>(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');if(!b||!m)return;m.classList.add('js');function imposta(o){b.setAttribute('aria-expanded',String(o));m.classList.toggle('aperto',o);}b.addEventListener('click',function(){imposta(b.getAttribute('aria-expanded')!=='true');});m.addEventListener('click',function(e){if(e.target.closest('a'))imposta(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){imposta(false);b.focus();}});})();</script>
 <main id="contenuto"><div class="wrap" id="top">
   <section id="filo" class="filo-sec">
     <h2 class="filo-title"><svg class="filo-nodo" viewBox="0 0 56 16" aria-hidden="true"><path d="M1 9.5 H19 C 23 9.5 25.5 7.6 26.6 5.2 C 27.8 2.6 31.4 2.8 31.6 5.6 C 31.8 8.4 28.2 9.9 25.2 9.2 C 23 8.7 22.5 10.4 24.6 10.7 C 29 11.3 34 9.5 37 9.5 H55"/></svg><a class="filo-tit-link" href="/filo/">Leone, <em>il filo del giorno</em></a></h2>
     <article class="apertura">
       <div class="ap-testo"><p class="data"><time datetime="2026-12-09">9 dicembre 2026</time></p><h3><a href="/filo/2026-12-09/">Un solo vescovo per Nuoro e Lanusei, arriva mons. Caliandro. Papa: “La diocesi da amare come uno sposo”</a></h3><p class="sintesi">All’udienza generale il Papa ricorda che la diocesi è una porzione del popolo di Dio che il vescovo è chiamato ad amare come uno sposo e rilancia la corresponsabilità con la commissione pastorale di sacerdoti, religiosi e laici. In mattinata, ricevendo Unidroit, avverte che un ordine internazionale giusto e stabile non nasce da una logica puramente tecnocratica. Nel bollettino Nuoro e Lanusei tornano unite in persona Episcopi con mons. Giovanni Caliandro.</p><a class="leggi" href="/filo/2026-12-09/">Leggi la puntata <span aria-hidden="true">→</span></a></div>
-      <figure class="foto"><img src="/img/filo/2026-12-09.webp" srcset="/img/filo/2026-12-09.webp 640w, /img/filo/2026-12-09-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 40rem" width="640" height="426" alt="Foto della puntata del 9 dicembre 2026: Un solo vescovo per Nuoro e Lanusei, arriva mons. Caliandro. Papa: “La diocesi da amare come uno sposo”"></figure>
+      <figure class="foto"><img src="/img/filo/2026-12-09.webp" srcset="/img/filo/2026-12-09.webp 640w, /img/filo/2026-12-09-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 40rem" width="640" height="426" alt="Foto della puntata del 9 dicembre 2026: Un solo vescovo per Nuoro e Lanusei, arriva mons. Caliandro. Papa: “La diocesi da amare come uno sposo”" fetchpriority="high"></figure>
     </article>
     <div class="precedenti">
       <div class="prec-testa"><h3 class="label">Le puntate precedenti</h3><a class="leggi" href="/filo/">Tutte le 277 puntate <span aria-hidden="true">→</span></a></div>
       <ul>
-        <li><p class="data"><time datetime="2026-12-08">8 dicembre</time></p><h3><a href="/filo/2026-12-08/">Leone XIV a piazza di Spagna per l’Immacolata. All’Angelus: “La corruzione e la prepotenza nascono dal cuore”</a></h3></li>
-        <li><p class="data"><time datetime="2026-12-07">7 dicembre</time></p><h3><a href="/filo/2026-12-07/">Viaggio in Croazia e Slovenia a maggio. Da Amman: “Le decisioni su vita e morte non si delegano a un algoritmo”</a></h3></li>
+        <li><p class="data"><time datetime="2026-12-08">8 dicembre</time></p><h4><a href="/filo/2026-12-08/">Leone XIV a piazza di Spagna per l’Immacolata. All’Angelus: “La corruzione e la prepotenza nascono dal cuore”</a></h4></li>
+        <li><p class="data"><time datetime="2026-12-07">7 dicembre</time></p><h4><a href="/filo/2026-12-07/">Viaggio in Croazia e Slovenia a maggio. Da Amman: “Le decisioni su vita e morte non si delegano a un algoritmo”</a></h4></li>
       </ul>
     </div>
   </section>
@@ -429,7 +436,7 @@
       <h2 class="sez">Libri</h2>
       <div>
         <article class="libro-primo">
-          <figure class="vl-cover"><a href="https://www.governareilpatrimonio.it/" tabindex="-1" aria-hidden="true"><img src="/img/cover-governare-patrimonio.webp" loading="lazy" width="300" height="420" alt="Copertina di Governare il patrimonio ecclesiale nell’era dell’IA"></a></figure>
+          <figure class="vl-cover"><a href="https://www.governareilpatrimonio.it/" tabindex="-1" aria-hidden="true"><img src="/img/cover-governare-patrimonio.webp" srcset="/img/cover-governare-patrimonio.webp 300w, /img/cover-governare-patrimonio-600.webp 600w" sizes="(max-width: 760px) 62vw, 16rem" loading="lazy" decoding="async" width="300" height="420" alt="Copertina di Governare il patrimonio ecclesiale nell’era dell’IA"></a></figure>
           <div class="vl-testo">
             <span class="label gold uscita">In libreria</span>
             <h3><a class="titolo-libro" href="https://www.governareilpatrimonio.it/">Governare il patrimonio ecclesiale nell’era dell’IA</a><span class="sub">Discernimento, governance e asset management per enti religiosi</span></h3>
@@ -454,40 +461,40 @@
         <h3 class="titoletto">Gli altri libri</h3>
         <ol class="libri scaffale">
           <li class="libro">
-            <figure class="cover"><a href="/libri/covid-19-preti-in-prima-linea/" hreflang="it" tabindex="-1" aria-hidden="true"><img src="/img/cover-covid19.webp" loading="lazy" width="300" height="431" alt="Copertina di Covid-19: preti in prima linea"></a></figure>
+            <figure class="cover"><a href="/libri/covid-19-preti-in-prima-linea/" hreflang="it" tabindex="-1" aria-hidden="true"><img src="/img/cover-covid19-220.webp" srcset="/img/cover-covid19-220.webp 220w, /img/cover-covid19.webp 300w" sizes="6.5rem" loading="lazy" decoding="async" width="300" height="431" alt="Copertina di Covid-19: preti in prima linea"></a></figure>
             <div>
               <p class="compra"><a class="btn-compra" href="https://www.amazon.it/dp/889222381X" rel="noopener">Acquista su Amazon</a></p>
-              <h3><a class="titolo-libro" href="/libri/covid-19-preti-in-prima-linea/" hreflang="it">Covid-19: preti in&nbsp;prima linea</a><span class="sub">Storie stra-ordinarie di chi ha dato la vita e di chi non si è arreso</span></h3>
+              <h4><a class="titolo-libro" href="/libri/covid-19-preti-in-prima-linea/" hreflang="it">Covid-19: preti in&nbsp;prima linea</a><span class="sub">Storie stra-ordinarie di chi ha dato la vita e di chi non si è arreso</span></h4>
               <div class="ed label">2021 · San Paolo</div>
               <p>Testimonianze di sacerdoti negli anni della pandemia e il ricordo dei preti diocesani italiani morti in quel periodo. Presentazione del cardinale Gualtiero Bassetti, prefazione del cardinale Angelo De Donatis.</p>
               <div class="dati"><span>464 pagine</span><span>ISBN 978-88-922-2381-3</span><a href="/libri/covid-19-preti-in-prima-linea/" hreflang="it">Scheda del libro</a><a href="https://www.edizionisanpaolo.it/varie_1/narrativa/le-vele_1/libro/covid-19-preti-in-prima-linea.aspx">Scheda dell’editore</a></div>
             </div>
           </li>
           <li class="libro">
-            <figure class="cover"><a href="/libri/viaggio-nella-vita-religiosa/" hreflang="it" tabindex="-1" aria-hidden="true"><img src="/img/cover-vita-religiosa.webp" loading="lazy" width="480" height="714" alt="Copertina di Viaggio nella vita religiosa"></a></figure>
+            <figure class="cover"><a href="/libri/viaggio-nella-vita-religiosa/" hreflang="it" tabindex="-1" aria-hidden="true"><img src="/img/cover-vita-religiosa-220.webp" srcset="/img/cover-vita-religiosa-220.webp 220w, /img/cover-vita-religiosa.webp 480w" sizes="6.5rem" loading="lazy" decoding="async" width="480" height="714" alt="Copertina di Viaggio nella vita religiosa"></a></figure>
             <div>
               <p class="compra"><a class="btn-compra" href="https://www.amazon.it/dp/8820997304" rel="noopener">Acquista su Amazon</a></p>
-              <h3><a class="titolo-libro" href="/libri/viaggio-nella-vita-religiosa/" hreflang="it">Viaggio nella vita religiosa</a><span class="sub">Interviste e incontri</span></h3>
+              <h4><a class="titolo-libro" href="/libri/viaggio-nella-vita-religiosa/" hreflang="it">Viaggio nella vita religiosa</a><span class="sub">Interviste e incontri</span></h4>
               <div class="ed label">2016 · Libreria Editrice Vaticana</div>
               <p>Incontri con quattordici superiori generali, usciti per la chiusura dell’Anno della vita consacrata: i carismi della Chiesa raccontati da chi li guida.</p>
               <div class="dati"><span>232 pagine</span><span>Prefazione di Timothy Radcliffe</span><span>ISBN 978-88-209-9730-4</span><a href="/libri/viaggio-nella-vita-religiosa/" hreflang="it">Scheda del libro</a><a href="https://opac.sbn.it/bid/UM10163501">Catalogo SBN</a><a href="https://viaggionellavitareligiosa.wordpress.com/">Il blog del libro</a></div>
             </div>
           </li>
           <li class="libro">
-            <figure class="cover"><a href="/libri/viaggio-nel-new-journalism-americano/" hreflang="it" tabindex="-1" aria-hidden="true"><img src="/img/cover-new-journalism.webp" loading="lazy" width="480" height="723" alt="Copertina di Viaggio nel New Journalism americano"></a></figure>
+            <figure class="cover"><a href="/libri/viaggio-nel-new-journalism-americano/" hreflang="it" tabindex="-1" aria-hidden="true"><img src="/img/cover-new-journalism-220.webp" srcset="/img/cover-new-journalism-220.webp 220w, /img/cover-new-journalism.webp 480w" sizes="6.5rem" loading="lazy" decoding="async" width="480" height="723" alt="Copertina di Viaggio nel New Journalism americano"></a></figure>
             <div>
               <p class="compra"><a class="btn-compra" href="https://www.amazon.it/dp/8854822930" rel="noopener">Acquista su Amazon</a></p>
-              <h3><a class="titolo-libro" href="/libri/viaggio-nel-new-journalism-americano/" hreflang="it">Viaggio nel&nbsp;New Journalism americano</a></h3>
+              <h4><a class="titolo-libro" href="/libri/viaggio-nel-new-journalism-americano/" hreflang="it">Viaggio nel&nbsp;New Journalism americano</a></h4>
               <div class="ed label">2009 · Aracne</div>
               <p>Un percorso nella stagione del giornalismo narrativo statunitense, i&nbsp;suoi autori e le sue tecniche. Citato in tesi di dottorato e articoli scientifici.</p>
               <div class="dati"><span>143 pagine</span><span>ISBN 978-88-548-2293-1</span><a href="/libri/viaggio-nel-new-journalism-americano/" hreflang="it">Scheda del libro</a><a href="https://opac.sbn.it/bid/MIL0768869">Catalogo SBN</a></div>
             </div>
           </li>
           <li class="libro">
-            <figure class="cover"><a href="https://www.cremit.it/libro-commenti-al-messaggio-del-papa-per-la-60-giornata-delle-comunicazioni-sociali-un-testo-a-cura-di-corrado-e-carenzio/" tabindex="-1" aria-hidden="true"><img src="/img/cover-custodire-voci.webp" loading="lazy" width="491" height="855" alt="Copertina di Custodire voci e volti umani"></a></figure>
+            <figure class="cover"><a href="https://www.cremit.it/libro-commenti-al-messaggio-del-papa-per-la-60-giornata-delle-comunicazioni-sociali-un-testo-a-cura-di-corrado-e-carenzio/" tabindex="-1" aria-hidden="true"><img src="/img/cover-custodire-voci-220.webp" srcset="/img/cover-custodire-voci-220.webp 220w, /img/cover-custodire-voci.webp 491w" sizes="6.5rem" loading="lazy" decoding="async" width="491" height="855" alt="Copertina di Custodire voci e volti umani"></a></figure>
             <div>
               <p class="compra"><a class="btn-compra" href="https://www.amazon.it/dp/8828408014" rel="noopener">Acquista su Amazon</a></p>
-              <h3><a class="titolo-libro" href="https://www.cremit.it/libro-commenti-al-messaggio-del-papa-per-la-60-giornata-delle-comunicazioni-sociali-un-testo-a-cura-di-corrado-e-carenzio/">Il pensiero non è&nbsp;delegabile</a><span class="sub">IA e giornalismo nell’epoca della simulazione</span></h3>
+              <h4><a class="titolo-libro" href="https://www.cremit.it/libro-commenti-al-messaggio-del-papa-per-la-60-giornata-delle-comunicazioni-sociali-un-testo-a-cura-di-corrado-e-carenzio/">Il pensiero non è&nbsp;delegabile</a><span class="sub">IA e giornalismo nell’epoca della simulazione</span></h4>
               <div class="ed label">2026 · Scholé · saggio in volume</div>
               <p>In Vincenzo Corrado e Alessandra Carenzio (a cura di), <i>Custodire voci e volti umani. Commenti al Messaggio di papa Leone XIV per la 60ª Giornata mondiale delle comunicazioni sociali</i>, Scholé, Brescia 2026, pp. 169 ss.</p>
               <div class="dati"><span>ISBN 978-88-284-0801-7</span><a href="https://www.cremit.it/libro-commenti-al-messaggio-del-papa-per-la-60-giornata-delle-comunicazioni-sociali-un-testo-a-cura-di-corrado-e-carenzio/">Scheda del volume</a></div>
@@ -617,7 +624,7 @@
             <span class="y">2026</span>
             <div>
               <span class="label tipo">Relazione</span>
-              <h4><a href="https://www.ethicsinmedia.eu/programme-dr-2026">Following the Source: Religious Authority in Vatican News and AI Summaries</a></h4>
+              <h4><a href="https://www.ethicsinmedia.eu/programme-dr-2026" lang="en">Following the Source: Religious Authority in Vatican News and AI Summaries</a></h4>
               <p>Convegno internazionale “Digital Religion V: Interfaces of Discourse, Society, and Politics”, Università di Łódź (Polonia), 20 novembre 2026, sessione “Religious Authority in Digital Environments”. Intervento online.</p>
             </div>
           </li>
@@ -625,7 +632,7 @@
             <span class="y">2026</span>
             <div>
               <span class="label tipo">Relazione</span>
-              <h4>Informed Peace: Catholic Journalism as a Heuristic Case for Human-Centred AI Governance Against Algorithmic Disinformation</h4>
+              <h4 lang="en">Informed Peace: Catholic Journalism as a Heuristic Case for Human-Centred AI Governance Against Algorithmic Disinformation</h4>
               <p>AI4Peace 2026, Roma, sessione “AI and Democratic Institutions”.</p>
             </div>
           </li>
@@ -823,7 +830,7 @@
             <span class="y">2026</span>
             <div>
               <span class="label tipo">IUSVEducation</span>
-              <h4><a href="https://iusveducation.it/educare-al-discernimento-algoritmico-responsabilita-relazione-e-giudizio-professionale-nel-giornalismo-cattolico/">Educare al discernimento algoritmico. Responsabilità, relazione e giudizio professionale nel giornalismo cattolico</a></h4>
+              <h3><a href="https://iusveducation.it/educare-al-discernimento-algoritmico-responsabilita-relazione-e-giudizio-professionale-nel-giornalismo-cattolico/">Educare al discernimento algoritmico. Responsabilità, relazione e giudizio professionale nel giornalismo cattolico</a></h3>
               <p>L’adozione dell’IA nel giornalismo è anzitutto una questione formativa. L’articolo propone il discernimento algoritmico e lo mette alla prova con 19 interviste, anche ai vertici di Avvenire, Tv2000, SIR e Vatican News.</p>
               <p>IUSVEducation, n. 30, novembre 2026, pp. 36–49. ISSN 2283-642X</p>
             </div>
@@ -856,7 +863,7 @@
             <span class="y">2026</span>
             <div>
               <span class="label tipo">Philosophia Reformata</span>
-              <h4><a href="https://doi.org/10.1163/23528230-bja10144">A Tool, Not a Voice: Artificial Intelligence, Human Speech, and Christian Communicative Agency</a></h4>
+              <h4><a href="https://doi.org/10.1163/23528230-bja10144" lang="en">A Tool, Not a Voice: Artificial Intelligence, Human Speech, and Christian Communicative Agency</a></h4>
               <p>La voce è l’atto responsabile di una persona e l’IA può solo mediarla. L’articolo indica cinque criteri per la comunicazione cristiana.</p>
               <p>Pubblicato online in anticipo di stampa, novembre 2026. DOI 10.1163/23528230-bja10144</p>
             </div>
@@ -945,7 +952,7 @@
       <p class="firma">Riccardo Benotti</p>
       <p>Giornalista professionista e autore. Caposervizio del SIR – Servizio Informazione Religiosa. Roma.</p>
       <p class="contatto">Per presentazioni, incontri e collaborazioni: <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>. Anche su <a href="https://www.linkedin.com/in/riccardo-benotti-0a0534362">LinkedIn</a>.</p>
-      <p class="crediti"><a href="/crediti/">Crediti delle immagini</a></p>
+      <p class="crediti"><a href="/crediti/">Crediti delle immagini</a><a class="su" href="#inizio">Torna all’inizio</a></p>
     </div>
     <div>
       <span class="label">Altrove</span>
@@ -976,7 +983,6 @@ document.querySelectorAll('[data-copia]').forEach(function (b) {
     if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, ko); } else { ko(); }
   });
 });
-if (menu) { var f = function () { menu.closest('.nav').classList.toggle('fine', menu.scrollLeft + menu.clientWidth >= menu.scrollWidth - 4); }; menu.addEventListener('scroll', f, {passive: true}); f(); }
 </script>
 </body>
 </html>

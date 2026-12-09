@@ -202,6 +202,7 @@ PAIRS = [
     ('Scarica la foto (JPG, 1254 × 1254)', 'Download the photo (JPG, 1254 × 1254)'),
 ]
 FOOT = [
+    ('>Torna all’inizio</a>', '>Back to top</a>'),
     ('<p>Giornalista professionista e autore. Caposervizio del SIR – Servizio Informazione Religiosa. Roma.</p>', '<p>Journalist and author. Senior editor at SIR – Servizio Informazione Religiosa. Rome.</p>'),
     ('<span class="label">Altrove</span>', '<span class="label">Elsewhere</span>'),
     ('<span>Gli articoli firmati</span>', '<span>Signed articles</span>'),

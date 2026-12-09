@@ -115,7 +115,7 @@ def puntata(p):
     paras_html = [f'<p>{tohtml(x)}</p>' for x in paras]
     plain = html.unescape(re.sub(r'<[^>]+>', '', paras_html[0])) if paras_html else ''
     # descrizione per i motori di ricerca: l'attacco della puntata, completato con il primo tema se è troppo breve
-    desc = plain
+    desc = typo(p['sintesi']) if p.get('sintesi') else plain
     for altro in paras_html[1:]:
         if len(desc) >= 140:
             break
@@ -167,7 +167,7 @@ def figura(p, cls='foto', lazy=True, grande=False):
             gw = Image.open(PUB / 'img' / 'filo' / g).size[0]
             srcset = f' srcset="/img/filo/{p["foto"]} {w}w, /img/filo/{g} {gw}w" sizes="(max-width: 760px) 100vw, 40rem"'
     return (f'<figure class="{cls}"><img src="/img/filo/{p["foto"]}"{srcset} width="{w}" height="{h}" alt="{alt}"'
-            + fuoco(p) + (' loading="lazy"' if lazy else '') + '></figure>')
+            + fuoco(p) + (' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"') + '></figure>')
 
 
 def apertura_html(p, data_fmt, leggi, sint_vuota, figura_html):
@@ -182,7 +182,7 @@ def apertura_html(p, data_fmt, leggi, sint_vuota, figura_html):
 
 def precedenti_html(punt, data_breve, etichetta, tutte, href_tutte):
     li = ''.join(f'\n        <li{attr_paese(p)}><p class="data"><time datetime="{p["data"]}">{data_breve(p["data"])}</time></p>'
-                 f'<h3><a href="{p["url"]}">{p["titolo_html"]}</a></h3></li>' for p in punt)
+                 f'<h4><a href="{p["url"]}">{p["titolo_html"]}</a></h4></li>' for p in punt)
     return (f'\n    <div class="precedenti">\n      <div class="prec-testa"><h3 class="label">{etichetta}</h3>'
             f'<a class="leggi" href="{href_tutte}">{tutte} <span aria-hidden="true">→</span></a></div>\n      <ul>{li}\n      </ul>\n    </div>\n  ')
 
@@ -224,11 +224,12 @@ def head(lang, title, desc, path, alt=None, og_type='website', jsonld=None, extr
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/img/og.jpg">
+<meta property="og:image" content="{SITE}/img/og-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FCFAF5">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FCFAF5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121A24">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-96.png?v=2" type="image/png" sizes="96x96">
@@ -252,36 +253,42 @@ def nav(lang, home, switch):
                 ('ricerca', 'Ricerca'), ('profilo', 'Profilo'), ('contatti', 'Contatti')]
         base, aria, sw_lab, sw_title = '/', 'Sezioni', 'EN', 'English version'
         motto = 'Seguo il Papa e la Chiesa per il SIR.<br>Studio come l’intelligenza artificiale cambia il giornalismo.'
-        alt_r, menu_lab = 'Ritratto di Riccardo Benotti', 'Menu'
+        alt_r, menu_lab, salta = 'Ritratto di Riccardo Benotti', 'Menu', 'Vai al contenuto'
     else:
         voci = [('filo', 'Thread of the Day'), ('books', 'Books'), ('writing', 'Writing and talks'),
                 ('research', 'Research'), ('profile', 'Profile'), ('contact', 'Contact')]
         base, aria, sw_lab, sw_title = '/en/', 'Sections', 'IT', 'Versione italiana'
         motto = 'I follow the Pope and the Church for SIR.<br>I study how artificial intelligence is changing journalism.'
-        alt_r, menu_lab = 'Portrait of Riccardo Benotti', 'Menu'
+        alt_r, menu_lab, salta = 'Portrait of Riccardo Benotti', 'Menu', 'Skip to content'
         pre = '' if home else '/en/'
     li = ''.join(f'\n        <li><a class="link{" filo-link" if a == "filo" else ""}" href="{"/filo/" if (a == "filo" and not home and lang == "it") else "/en/filo/" if (a == "filo" and not home and lang == "en" and EN_MAP) else pre + "#" + a}">{t}</a></li>' for a, t in voci)
     hl = 'en' if lang == 'it' else 'it'
     lang_a = f'<a class="lang" href="{switch}" hreflang="{hl}" lang="{hl}" title="{sw_title}">{sw_lab}</a>'
-    ritratto = (f'<img class="testata-foto" src="/img/ritratto-2026b-360.webp" width="360" height="360" alt="{alt_r if home else ""}"'
-                + (' fetchpriority="high"' if home else ' loading="lazy"') + '>')
-    nome = (f'<h1 class="testata-nome">{ritratto}<span>Riccardo Benotti</span></h1>' if home
+    ritratto = (f'<img class="testata-foto" src="/img/ritratto-2026b-180.webp" srcset="/img/ritratto-2026b-180.webp 180w, /img/ritratto-2026b-360.webp 360w" sizes="(max-width: 760px) 3rem, 5.5rem" width="360" height="360" '
+                f'alt="{alt_r if home else ""}" decoding="async">')
+    # in home il nome è l'H1 della pagina (solo il testo: il ritratto resta fuori dal titolo)
+    nome = (f'<div class="testata-nome">{ritratto}<h1>Riccardo Benotti</h1></div>' if home
             else f'<a class="testata-nome" href="{base}">{ritratto}<span>Riccardo Benotti</span></a>')
     mot = f'\n      <p class="motto">{motto}</p>' if home else ''
-    return f'''<header class="testata{" testata-home" if home else ""}">
+    return f'''<a class="salta" href="#contenuto">{salta}</a>
+<header class="testata{" testata-home" if home else ""}" id="inizio">
   <div class="wrap">
     <div class="testata-top">
       {nome}{mot}
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">{menu_lab}<span aria-hidden="true"></span></button>
     </div>
-    <nav class="menu" id="menu" aria-label="{aria}">
+  </div>
+</header>
+<nav class="menu{"" if home else " menu-interna"}" id="menu" aria-label="{aria}">
+  <div class="wrap">
+    <div class="menu-in">
       <ul>{li}
       </ul>
       {lang_a}
-    </nav>
+    </div>
   </div>
-</header>
-<script>(function(){{var t=document.querySelector('.testata');if(t)t.classList.add('js');var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');if(b&&m)b.addEventListener('click',function(){{var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.classList.toggle('aperto',!o);}});}})();</script>
+</nav>
+<script>(function(){{var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');if(!b||!m)return;m.classList.add('js');function imposta(o){{b.setAttribute('aria-expanded',String(o));m.classList.toggle('aperto',o);}}b.addEventListener('click',function(){{imposta(b.getAttribute('aria-expanded')!=='true');}});m.addEventListener('click',function(e){{if(e.target.closest('a'))imposta(false);}});document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){{imposta(false);b.focus();}}}});}})();</script>
 '''
 
 
@@ -324,7 +331,7 @@ def person_ld():
 
 
 BOOKS = [
-    ("Governare il patrimonio ecclesiale nell'era dell'IA. Discernimento, governance e asset management per enti religiosi", "Marcianum Press", "2026-12-04", "9791256272440", 320, None),
+    ("Governare il patrimonio ecclesiale nell'era dell'IA. Discernimento, governance e asset management per enti religiosi", "Marcianum Press", "2026-12-04", "9791256272440", 320, "Q142019603"),
     ("Covid-19: preti in prima linea. Storie stra-ordinarie di chi ha dato la vita e di chi non si è arreso", "San Paolo", "2021", "9788892223813", 464, "Q141757041"),
     ("Viaggio nella vita religiosa. Interviste e incontri", "Libreria Editrice Vaticana", "2016", "9788820997304", 232, "Q141757042"),
     ("Viaggio nel New Journalism americano", "Aracne", "2009", "9788854822931", 143, "Q141757043"),
@@ -418,7 +425,6 @@ document.querySelectorAll('[data-copia]').forEach(function (b) {
     if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, ko); } else { ko(); }
   });
 });
-if (menu) { var f = function () { menu.closest('.nav').classList.toggle('fine', menu.scrollLeft + menu.clientWidth >= menu.scrollWidth - 4); }; menu.addEventListener('scroll', f, {passive: true}); f(); }
 </script>
 '''
 
@@ -434,7 +440,11 @@ def write(path, content):
 def main():
     global CSS_VER
     css = (SRC / 'style.css').read_text()
-    (PUB / 'style.css').write_text(css)
+    # il foglio pubblicato è compattato (senza commenti e spazi superflui); quello in src resta leggibile
+    mini = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    mini = re.sub(r'\s+', ' ', mini)
+    mini = re.sub(r' ?([{};,]) ?', r'\1', mini).replace(';}', '}').strip()
+    (PUB / 'style.css').write_text(mini + '\n')
     import hashlib
     CSS_VER = hashlib.md5(css.encode()).hexdigest()[:8]
 
@@ -447,7 +457,7 @@ def main():
     # Home IT
     body = (SRC / 'body_it.html').read_text().replace('{{FILO}}', home_items(puntate)).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('it')).replace('{{N_PUNTATE}}', str(len(puntate)))
     page = head('it', 'Riccardo Benotti – Giornalista e autore',
-                'Riccardo Benotti, giornalista professionista e autore, caposervizio del SIR – Servizio Informazione Religiosa. Chiesa, Santa Sede, comunicazione e intelligenza artificiale.',
+                'Riccardo Benotti, giornalista professionista e autore, caposervizio del SIR. Segue il Papa e la Santa Sede e studia l’intelligenza artificiale nel giornalismo.',
                 '/', alt=[('it', '/'), ('en', '/en/'), ('x-default', '/')], og_type='profile', jsonld=ld_home())
     page += nav('it', True, '/en/') + '<main id="contenuto">' + body + '</main>' + footer('it') + COPY_JS + '</body>\n</html>\n'
     write('/', page); urls.append(('/', oggi))
@@ -460,7 +470,7 @@ def main():
     ld = {"@context": "https://schema.org", "@graph": [{**person_ld(), "jobTitle": "Senior editor",
           "description": "Italian journalist and author, senior editor at SIR – Servizio Informazione Religiosa, the news agency of the Italian Bishops' Conference, accredited to the Holy See Press Office."}]}
     page = head('en', 'Riccardo Benotti – Journalist and author',
-                'Riccardo Benotti is an Italian journalist and author, senior editor at SIR, the news agency of the Italian Bishops’ Conference. The Pope, the Holy See, the Church, and AI in journalism.',
+                'Riccardo Benotti, Italian journalist and author, senior editor at SIR. He covers the Pope and the Holy See and studies how AI is changing journalism.',
                 '/en/', alt=[('it', '/'), ('en', '/en/'), ('x-default', '/')], og_type='profile', jsonld=ld)
     page += nav('en', True, '/') + '<main id="contenuto">' + body + '</main>' + footer('en') + COPY_JS + '</body>\n</html>\n'
     write('/en/', page); urls.append(('/en/', oggi))
@@ -482,19 +492,19 @@ def main():
     urls += libri()
 
     # crediti delle immagini (licenza e acquisizione per i metadati immagine)
-    body = '''<div class="wrap"><main class="pagina"><span class="label gold">Note</span>
+    body = '''<div class="wrap"><main id="contenuto" class="pagina"><span class="label gold">Note</span>
     <h1>Crediti delle immagini</h1>
     <p>Il ritratto di Riccardo Benotti pubblicato su questo sito è di sua proprietà. Per utilizzarlo, ad esempio nei materiali di presentazione di un incontro, scrivere a <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>.</p>
     <p>Le fotografie delle puntate di «Leone, il filo del giorno» sono di Vatican Media, salvo diversa indicazione nella didascalia, e sono pubblicate a corredo dell’informazione con il credito dell’autore. I diritti restano ai titolari: per riutilizzarle occorre rivolgersi a Vatican Media.</p>
     <p>Le copertine dei libri sono riprodotte per illustrare i volumi e appartengono ai rispettivi editori.</p>
     <p lang="en">Image credits: the portrait belongs to Riccardo Benotti (contact info@riccardobenotti.it for use). Photos in “Leo, the Thread of the Day” (“Leone, il filo del giorno” in Italian) are by Vatican Media unless stated otherwise; rights remain with the copyright holders.</p></main></div>
 '''
-    page = head('it', 'Crediti delle immagini | Riccardo Benotti', 'Crediti e diritti delle immagini pubblicate su riccardobenotti.it.', '/crediti/')
+    page = head('it', 'Crediti delle immagini | Riccardo Benotti', 'Crediti e diritti delle immagini pubblicate su riccardobenotti.it: il ritratto, le fotografie del Filo del giorno e le copertine dei libri.', '/crediti/')
     write('/crediti/', page + nav('it', False, '/en/') + body + footer('it') + '</body>\n</html>\n')
     urls.append(('/crediti/', oggi))
 
     # 404
-    body = '''<div class="wrap"><main class="pagina"><span class="label gold">Errore 404</span>
+    body = '''<div class="wrap"><main id="contenuto" class="pagina"><span class="label gold">Errore 404</span>
     <h1>Pagina non trovata</h1><p>L’indirizzo potrebbe essere cambiato. Torna alla <a href="/">home</a> o all’<a href="/filo/">archivio del filo del giorno</a>.</p>
     <p lang="en">Page not found. Go to the <a href="/en/">English home page</a>.</p></main></div>
 '''
