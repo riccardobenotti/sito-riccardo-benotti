@@ -248,13 +248,13 @@ def nav(lang, home, switch):
     """Testata: ritratto, nome, motto (solo in home) e menu tra due filetti. In home il nome è l'H1."""
     pre = '' if home else '/'
     if lang == 'it':
-        voci = [('filo', 'Il filo del giorno'), ('scritti', 'Scritti e interventi'), ('libri', 'Libri'),
+        voci = [('filo', 'Il filo del giorno'), ('libri', 'Libri'), ('scritti', 'Scritti e interventi'),
                 ('ricerca', 'Ricerca'), ('profilo', 'Profilo'), ('contatti', 'Contatti')]
         base, aria, sw_lab, sw_title = '/', 'Sezioni', 'EN', 'English version'
         motto = 'Seguo il Papa e la Chiesa per il SIR.<br>Studio come l’intelligenza artificiale cambia il giornalismo.'
         alt_r, menu_lab = 'Ritratto di Riccardo Benotti', 'Menu'
     else:
-        voci = [('filo', 'Thread of the Day'), ('writing', 'Writing and talks'), ('books', 'Books'),
+        voci = [('filo', 'Thread of the Day'), ('books', 'Books'), ('writing', 'Writing and talks'),
                 ('research', 'Research'), ('profile', 'Profile'), ('contact', 'Contact')]
         base, aria, sw_lab, sw_title = '/en/', 'Sections', 'IT', 'Versione italiana'
         motto = 'I follow the Pope and the Church for SIR.<br>I study how artificial intelligence is changing journalism.'

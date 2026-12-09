@@ -12,25 +12,15 @@ a = it.index('  <section id="filo"'); b = it.index('</section>', a) + len('</sec
 en = it[:a] + it[b:]
 
 FILO_EN = '''  <section id="filo" class="filo-sec">
-    <h2 class="filo-title"><svg class="filo-nodo" viewBox="0 0 56 16" aria-hidden="true"><path d="M1 9.5 H19 C 23 9.5 25.5 7.6 26.6 5.2 C 27.8 2.6 31.4 2.8 31.6 5.6 C 31.8 8.4 28.2 9.9 25.2 9.2 C 23 8.7 22.5 10.4 24.6 10.7 C 29 11.3 34 9.5 37 9.5 H55"/></svg>Leo, <em>the Thread of the Day</em></h2>
+    <h2 class="filo-title"><svg class="filo-nodo" viewBox="0 0 56 16" aria-hidden="true"><path d="M1 9.5 H19 C 23 9.5 25.5 7.6 26.6 5.2 C 27.8 2.6 31.4 2.8 31.6 5.6 C 31.8 8.4 28.2 9.9 25.2 9.2 C 23 8.7 22.5 10.4 24.6 10.7 C 29 11.3 34 9.5 37 9.5 H55"/></svg><span>Leo, <em>the Thread of the Day</em></span></h2>
     <p class="filo-nota">The column first appears in Italian, as <i lang="it">Leone, il filo del giorno</i>, and is adapted here into English. <a href="/filo/" hreflang="it" lang="it">Archivio italiano: {{N_PUNTATE}} puntate</a></p>{{FILO_EN}}</section>
 '''
 en = it[:a] + FILO_EN + it[b:]
 
 PAIRS = [
-    ('aria-label="In evidenza"', 'aria-label="Highlights"'),
-    ('<h2 class="label rosso">In libreria</h2>', '<h2 class="label rosso">Out now</h2>'),
-    ('<p class="vl-autori">Riccardo Benotti e Dario Sgrulletti</p>', '<p class="vl-autori">Riccardo Benotti and Dario Sgrulletti</p>'),
+    ('<h3 class="titoletto">Gli altri libri</h3>', '<h3 class="titoletto">More books</h3>'),
+    ('<h3 class="titoletto">La tesi di dottorato</h3>', '<h3 class="titoletto">The doctoral thesis</h3>'),
     ('<p class="vl-domanda">Chi decide come investire i beni di una diocesi quando anche le analisi finanziarie passano per l’intelligenza artificiale?</p>', '<p class="vl-domanda">Who decides how a diocese invests its assets when even the financial analysis runs through artificial intelligence?</p>'),
-    ('>Il sito del libro <span', '>The book’s website <span'),
-    ('<h2 class="label rosso">Ricerca</h2>', '<h2 class="label rosso">Research</h2>'),
-    ('<p class="sc-fonte">IUSVEducation · n. 30 · novembre 2026</p>', '<p class="sc-fonte">IUSVEducation · no. 30 · November 2026</p>'),
-    ('<p class="sc-domanda">Chi risponde di una notizia quando in redazione si usa l’IA? Un’indagine in 19 interviste, con le esperienze di Avvenire, Tv2000, SIR e Vatican News.</p>', '<p class="sc-domanda">Who answers for a news story when the newsroom uses AI? A study built on 19 interviews, drawing on the experience of Avvenire, Tv2000, SIR and Vatican News.</p>'),
-    ('>Leggi il saggio <span', '>Read the article <span'),
-    ('<h2 class="label rosso">Scritti e interventi</h2>', '<h2 class="label rosso">Writing and talks</h2>'),
-    ('<p class="sc-tipo">Il racconto <span', '<p class="sc-tipo">Narrative <span'),
-    ('<p>Una scena a Tor Vergata, prima della veglia del Giubileo dei giovani.</p>', '<p>A scene at Tor Vergata, before the vigil of the Jubilee of Youth.</p>'),
-    ('<p class="sc-tipo">L’intervista <span', '<p class="sc-tipo">Interview <span'),
     ('>La rassegna stampa</a>', '>Press coverage</a>'),
     # ids
     ('<section id="profilo">', '<section id="profile">'),
@@ -46,7 +36,7 @@ PAIRS = [
     ('<dt class="label">Commissione Film Cei</dt><dd>Membro dal 2020, mandato attuale 2024–2029</dd>', '<dt class="label">CEI Film Commission</dt><dd>Member since 2020, current term 2024–2029</dd>'),
     ('<dt class="label">Dottorato</dt><dd>Università Pontificia Salesiana, 2025</dd>', '<dt class="label">PhD</dt><dd>Pontifical Salesian University, 2025</dd>'),
     # profilo
-    ('<p class="label">Profilo</p>', '<p class="label">Profile</p>'),
+    ('<h2 class="sez">Profilo</h2>', '<h2 class="sez">Profile</h2>'),
     ('Raccontare la Chiesa, capire come cambia il giornalismo', 'Reporting on the Church, understanding how journalism is changing'),
     ('<p>Riccardo Benotti è giornalista professionista e autore. Dal 2006 lavora al SIR, il Servizio Informazione Religiosa, dove oggi è caposervizio. Segue il Papa, la Santa Sede e la vita della Chiesa in Italia e nel mondo ed è accreditato presso la Sala Stampa della Santa Sede.</p>',
      '<p>Riccardo Benotti is an Italian professional journalist and author. He has worked since 2006 at SIR, the Servizio Informazione Religiosa, where he is now a senior editor. He covers the Pope, the Holy See and the life of the Church in Italy and around the world, and is accredited to the Holy See Press Office.</p>'),
@@ -63,7 +53,7 @@ PAIRS = [
     ('<h3>Intelligenza artificiale e giornalismo</h3>', '<h3>Artificial intelligence and journalism</h3>'),
     ('Che cosa le redazioni affidano agli strumenti automatici e dove resta la responsabilità di chi firma.', 'What newsrooms hand over to automated tools, and where responsibility stays with the person who signs the piece.'),
     # libri
-    ('<h2 class="label">Libri</h2>', '<h2 class="label">Books</h2>'),
+    ('<h2 class="sez">Libri</h2>', '<h2 class="sez">Books</h2>'),
     ('<span class="label gold">In pubblicazione</span>', '<span class="label gold">Forthcoming</span>'),
     ('Marcianum Press · collana Il Crogiolo', 'Marcianum Press · Il Crogiolo series'),
     ('alt="Copertina di Governare il patrimonio ecclesiale nell’era dell’IA"', 'alt="Cover of Governare il patrimonio ecclesiale nell’era dell’IA"'),
@@ -91,13 +81,13 @@ PAIRS = [
     ('<span>143 pagine</span>', '<span>143 pages</span>'),
     ('">Catalogo SBN</a></div>', '">Italian national library catalogue</a></div>'),
     # scritti
-    ('<h2 class="label">Scritti e interventi</h2>', '<h2 class="label">Writing and talks</h2>'),
-    ('<h3 class="label gold sub-h">Articoli scelti</h3>', '<h3 class="label gold sub-h">Selected articles</h3>'),
+    ('<h2 class="sez">Scritti e interventi</h2>', '<h2 class="sez">Writing and talks</h2>'),
+    ('<h3 class="titoletto">Articoli scelti</h3>', '<h3 class="titoletto">Selected articles</h3>'),
     ('Nove testi per conoscere la scrittura: racconto, commento, critica dei media, intervista. Tutti gli articoli firmati per il SIR sono nella <a href="https://www.agensir.it/author/r-benotti/">pagina autore di agensir.it</a>.',
      'Nine pieces that show the range of his writing: personal narrative, commentary, media criticism and interviews. All are in Italian except the interview with Bishop Cantú, which SIR also published in English. His signed SIR articles are collected on his <a href="https://www.agensir.it/author/r-benotti/">agensir.it author page</a>.'),
     ('<h4><a href="https://www.agensir.it/chiesa/2026/09/22/intelligenza-artificiale-e-big-tech-mons-cantu-vescovi-usa-non-diamo-il-nostro-avallo-alle-aziende/">Intelligenza artificiale e big tech. Mons. Cantú (vescovi Usa): “Non diamo il nostro avallo alle aziende”</a></h4>',
      '<h4><a href="https://www.agensir.it/chiesa/2026/09/22/artificial-intelligence-and-big-tech-bishop-cantu-u-s-bishops-we-do-not-endorse-companies/" hreflang="en">Artificial intelligence and big tech. Bishop Cantú (U.S. bishops): “We do not endorse companies”</a></h4>'),
-    ('<h3 class="label gold sub-h">In tv e in video</h3>', '<h3 class="label gold sub-h">On TV and video</h3>'),
+    ('<h3 class="titoletto">In tv e in video</h3>', '<h3 class="titoletto">On TV and video</h3>'),
     ('<p class="nota-sel">Partecipazioni televisive, presentazioni e incontri disponibili su YouTube.</p>', '<p class="nota-sel">Television appearances, book presentations and talks available on YouTube (in Italian).</p>'),
     ('<span class="label tipo">Telepace · «Fatti e prospettive»</span>', '<span class="label tipo">Telepace · “Fatti e prospettive”</span>'),
     ('<h4><a href="https://www.youtube.com/watch?v=D5MZ6gDz7L4">Ospite in studio sull’attualità</a></h4>', '<h4><a href="https://www.youtube.com/watch?v=D5MZ6gDz7L4">Studio guest on current affairs</a></h4>'),
@@ -139,9 +129,8 @@ PAIRS = [
     ('<p>Tor Vergata, 2000–2025: la Gmg vissuta da giovane e il ritorno venticinque anni dopo, da cronista.</p>', '<p>Tor Vergata, 2000–2025: World Youth Day as a young man, and the return twenty-five years later as a reporter.</p>'),
     ('<p>Una parrocchia raccontata dentro una celebrazione, con le voci di don Luigi D’Errico e di mons. Lojudice. <i>Vocazioni</i>, n. 3, maggio–giugno.</p>',
      '<p>A report from a parish Mass, with the voices of Fr Luigi D’Errico and Bishop Lojudice. <i>Vocazioni</i>, no. 3, May–June.</p>'),
-    ('<h3 class="label gold sub-h">Articoli in rivista</h3>', '<h3 class="label gold sub-h">Journal articles</h3>'),
+    ('<h3 class="titoletto">Articoli in rivista</h3>', '<h3 class="titoletto">Journal articles</h3>'),
     ('Alcuni articoli in rivista. I contributi in volume sono nella sezione <a href="#libri">Libri</a>, gli articoli scientifici nella sezione <a href="#research">Ricerca</a>.', 'A selection of journal pieces. Book chapters are listed under <a href="#books">Books</a>, peer-reviewed articles under <a href="#research">Research</a>.'),
-    ('<h3 class="label gold sub-h contrib-h">Contributi in volume</h3>', '<h3 class="label gold sub-h contrib-h">Book chapters</h3>'),
     ('alt="Copertina di Custodire voci e volti umani"', 'alt="Cover of Custodire voci e volti umani"'),
     ('<span class="sub">IA e giornalismo nell’epoca della simulazione</span>', '<span class="sub">IA e giornalismo nell’epoca della simulazione (AI and journalism in the age of simulation)</span>'),
     ('<div class="ed label">2026 · Scholé · saggio in volume</div>', '<div class="ed label">2026 · Scholé · book chapter</div>'),
@@ -152,7 +141,7 @@ PAIRS = [
     ('<span class="label tipo">Articolo in rivista</span>', '<span class="label tipo">Journal article</span>'),
     ('anno 7, n. 1, pp. 123–129.', 'vol. 7, no. 1, pp. 123–129.'),
     ('<p><i>Vocazioni</i>, n. 2, marzo–aprile 2017.</p>', '<p><i>Vocazioni</i>, no. 2, March–April 2017.</p>'),
-    ('<h3 class="label gold sub-h">Relazioni e corsi</h3>', '<h3 class="label gold sub-h">Talks and courses</h3>'),
+    ('<h3 class="titoletto">Relazioni e corsi</h3>', '<h3 class="titoletto">Talks and courses</h3>'),
     ('Alcuni tra gli interventi a convegni, corsi e incontri di formazione.', 'A selection of conference papers, courses and training sessions.'),
     ('AI4Peace 2026, Roma, sessione “AI and Democratic Institutions”.', 'AI4Peace 2026, Rome, “AI and Democratic Institutions” session.'),
     ('Convegno internazionale “Digital Religion V: Interfaces of Discourse, Society, and Politics”, Università di Łódź (Polonia), 20 novembre 2026, sessione “Religious Authority in Digital Environments”. Intervento online.', 'International conference “Digital Religion V: Interfaces of Discourse, Society, and Politics”, University of Łódź (Poland), 20 November 2026, “Religious Authority in Digital Environments” session. Online presentation.'),
@@ -180,12 +169,12 @@ PAIRS = [
     ('Incontro con il Movimento dei Cursillos di Cristianità: disinformazione, big data, comunicazione social e media della Cei.', 'Meeting with the Cursillos in Christianity movement: disinformation, big data, social media and the Italian bishops’ media.'),
     ('<span class="label tipo">Workshop</span>', '<span class="label tipo">Workshop</span>'),
     ('Workshop “La comunicazione” nella giornata inaugurale di “Aperti al MAB”, Cei, Roma.', '“La comunicazione” workshop on the opening day of “Aperti al MAB”, Italian Bishops’ Conference, Rome.'),
-    ('<h3 class="label gold sub-h">Interviste</h3>', '<h3 class="label gold sub-h">Interviews</h3>'),
+    ('<h3 class="titoletto">Interviste</h3>', '<h3 class="titoletto">Interviews</h3>'),
     ('Alcune tra le interviste rilasciate.', 'A selection of interviews given.'),
     ('Intervista a cura di Simone Esposito.', 'Interview by Simone Esposito.'),
     ('Intervista di Benedetta Capelli su “Covid-19: preti in prima linea”.', 'Interview by Benedetta Capelli about “Covid-19: preti in prima linea”.'),
     # ricerca
-    ('<h2 class="label">Ricerca</h2>', '<h2 class="label">Research</h2>'),
+    ('<h2 class="sez">Ricerca</h2>', '<h2 class="sez">Research</h2>'),
     ('<p>La tesi di dottorato, discussa nel 2025 all’Università Pontificia Salesiana, analizza l’arrivo dell’intelligenza artificiale nelle redazioni cattoliche italiane attraverso la tetrade di Marshall McLuhan. Il lavoro prosegue con articoli su riviste scientifiche dedicati al discernimento algoritmico e all’autorità giornalistica.</p>',
      '<p>His doctoral thesis, defended in 2025 at the Pontifical Salesian University, examines the arrival of artificial intelligence in Italian Catholic newsrooms through Marshall McLuhan’s tetrad. The work continues in peer-reviewed articles on algorithmic discernment and journalistic authority.</p>'),
     ('<dt class="label">Tesi</dt>', '<dt class="label">Thesis</dt>'),
@@ -194,7 +183,7 @@ PAIRS = [
     ('<dt class="label">In sintesi</dt>', '<dt class="label">Abstract</dt>'),
     ('<dd>Una ricerca qualitativa, condotta con interviste semi-strutturate a giornalisti, direttori ed esperti di Avvenire, Tv2000, SIR e Vatican News. La tetrade di McLuhan serve a leggere che cosa l’IA potenzia, rende obsoleto, recupera e rovescia nelle tre fasi del lavoro redazionale: raccolta, produzione e distribuzione delle notizie. Le conclusioni propongono un modello di integrazione che lascia al centro la responsabilità umana e la mediazione come atto di discernimento.</dd>',
      '<dd>A qualitative study based on semi-structured interviews with journalists, editors and experts at Avvenire, Tv2000, SIR and Vatican News. McLuhan’s tetrad is used to read what AI enhances, makes obsolete, retrieves and reverses across the three stages of newsroom work: gathering, producing and distributing the news. The conclusions propose a model of integration that keeps human responsibility, and mediation as an act of discernment, at the centre.</dd>'),
-    ('<h3 class="label gold sub-h ric-h">Pubblicati</h3>', '<h3 class="label gold sub-h ric-h">Published</h3>'),
+    ('<h3 class="titoletto">Pubblicati</h3>', '<h3 class="titoletto">Published</h3>'),
     ('<p>La voce è l’atto responsabile di una persona e l’IA può solo mediarla. L’articolo indica cinque criteri per la comunicazione cristiana.</p>', '<p>Voice is the answerable act of a person, and AI can only mediate human speech. The article sets out five criteria for Christian communication.</p>'),
     ('<p>Pubblicato online in anticipo di stampa, novembre 2026. DOI 10.1163/23528230-bja10144</p>', '<p>Published online ahead of print, November 2026. DOI 10.1163/23528230-bja10144</p>'),
     ('<p>L’adozione dell’IA nel giornalismo è anzitutto una questione formativa. L’articolo propone il discernimento algoritmico e lo mette alla prova con 19 interviste, anche ai vertici di Avvenire, Tv2000, SIR e Vatican News.</p>', '<p><i>Educating for Algorithmic Discernment: Responsibility, Relationship, and Professional Judgment in Catholic Journalism.</i> Adopting AI in journalism is first and foremost a question of professional formation. The article proposes algorithmic discernment and tests it against 19 interviews, including with the leaders of Avvenire, Tv2000, SIR and Vatican News.</p>'),
@@ -204,8 +193,8 @@ PAIRS = [
     ('Accettati e in corso di stampa', 'Accepted and in press'),
     ('<p>Accettato, in attesa di pubblicazione.</p>', '<p>Accepted, awaiting publication.</p>'),
     # contatti
-    ('<h2 class="label">Contatti</h2>', '<h2 class="label">Contact</h2>'),
-    ('<h3 class="label gold sub-h">Per chi organizza un incontro</h3>', '<h3 class="label gold sub-h">For event organisers</h3>'),
+    ('<h2 class="sez">Contatti</h2>', '<h2 class="sez">Contact</h2>'),
+    ('<h3 class="titoletto">Per chi organizza un incontro</h3>', '<h3 class="titoletto">For event organisers</h3>'),
     ('Una biografia breve da usare per presentazioni e locandine, e una fotografia in alta risoluzione.', 'A short biography for introductions and programmes, and a high-resolution photograph.'),
     ('id="bio-breve"><p>Riccardo Benotti è giornalista professionista e caposervizio del SIR – Servizio Informazione Religiosa, l’agenzia della Conferenza episcopale italiana, dove lavora dal 2006. È accreditato presso la Sala Stampa della Santa Sede. Dottore di ricerca in Scienze della comunicazione sociale all’Università Pontificia Salesiana, studia come l’intelligenza artificiale trasforma il giornalismo. Ha pubblicato <i>Governare il patrimonio ecclesiale nell’era dell’IA</i> (con Dario Sgrulletti, Marcianum Press, 2026), <i>Covid-19: preti in prima linea</i> (San Paolo, 2021) e <i>Viaggio nella vita religiosa</i> (Libreria Editrice Vaticana, 2016). È membro della Commissione Film Cei.</p>',
      'id="bio-breve"><p>Riccardo Benotti is an Italian journalist and senior editor at SIR – Servizio Informazione Religiosa, the news agency of the Italian Bishops’ Conference, where he has worked since 2006. He is accredited to the Holy See Press Office. He holds a PhD in Social Communication from the Pontifical Salesian University in Rome and studies how artificial intelligence is transforming journalism. His books include <i>Governare il patrimonio ecclesiale nell’era dell’IA</i> (with Dario Sgrulletti, Marcianum Press, 2026), <i>Covid-19: preti in prima linea</i> (San Paolo, 2021) and <i>Viaggio nella vita religiosa</i> (Libreria Editrice Vaticana, 2016). He is a member of the Film Commission of the Italian Bishops’ Conference.</p>'),
