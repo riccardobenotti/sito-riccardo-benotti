@@ -20,8 +20,11 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Verifica il sito generato (link interni, marcatura, dati strutturati, sitemap)
+        run: python3 tools/verifica.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

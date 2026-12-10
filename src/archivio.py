@@ -152,7 +152,7 @@ def archivio(puntate):
       </li>'''
         prec = chiavi[i + 1] if i + 1 < len(chiavi) else None
         succ = chiavi[i - 1] if i > 0 else None
-        vic = '<nav class="vicine">'
+        vic = '<nav class="vicine" aria-label="Mesi vicini">'
         vic += f'<a href="{_mese_url(prec)}"><span class="label">← Mese precedente</span>{_mese(prec + "-01")}</a>' if prec else '<span></span>'
         vic += f'<a href="{_mese_url(succ)}" style="text-align:right"><span class="label">Mese successivo →</span>{_mese(succ + "-01")}</a>' if succ else '<span></span>'
         vic += '</nav>'
@@ -184,7 +184,7 @@ def archivio(puntate):
     for i, p in enumerate(puntate):
         prec = puntate[i + 1] if i + 1 < len(puntate) else None
         succ = puntate[i - 1] if i > 0 else None
-        vic = '<nav class="vicine">'
+        vic = '<nav class="vicine" aria-label="Puntate vicine">'
         vic += f'<a href="{prec["url"]}" rel="prev"><span class="label">← Puntata precedente</span>{prec["titolo_html"]}</a>' if prec else '<span></span>'
         vic += f'<a href="{succ["url"]}" rel="next" style="text-align:right"><span class="label">Puntata successiva →</span>{succ["titolo_html"]}</a>' if succ else '<span></span>'
         vic += '</nav>'
@@ -246,6 +246,8 @@ def archivio(puntate):
                             **({"creditText": p['credito'], "copyrightNotice": "© " + p['credito'],
                                 "creator": {"@type": "Organization", "name": p['credito']},
                                 "license": SITE + "/crediti/", "acquireLicensePage": SITE + "/crediti/"} if p.get('credito') else {})}
+        else:  # puntata senza foto: l'immagine del sito, perché ai motori serva comunque un'immagine dell'articolo
+            art["image"] = SITE + '/img/og-2.jpg'
         extra = (f'<meta property="article:published_time" content="{p["pubblicato"]}">\n'
                  f'<meta property="article:modified_time" content="{p["pubblicato"]}">\n'
                  f'<meta property="article:author" content="{SITE}/">\n<meta property="article:section" content="{SERIE}">\n')

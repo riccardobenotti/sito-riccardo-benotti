@@ -429,10 +429,26 @@ document.querySelectorAll('[data-copia]').forEach(function (b) {
 '''
 
 
+def csp(content):
+    """Content-Security-Policy come <meta>: GitHub Pages non permette intestazioni HTTP proprie.
+    Ammette solo ciò che il sito usa davvero: file propri, gli script in pagina (per impronta, calcolata qui),
+    le statistiche di Cloudflare e le anteprime dei video da YouTube. Una risorsa esterna nuova va aggiunta qui."""
+    import base64, hashlib
+    inline = re.findall(r'<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>(.*?)</script>', content, flags=re.S)
+    impronte = ' '.join(sorted({"'sha256-" + base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in inline}))
+    regola = ("default-src 'self'; script-src 'self' https://static.cloudflareinsights.com " + impronte + "; "
+              "style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; "
+              "connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; "
+              "base-uri 'self'; form-action 'none'; object-src 'none'")
+    return content.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="' + regola + '">', 1)
+
+
 def write(path, content):
     p = PUB / path.lstrip('/')
     if path.endswith('/'):
         p = p / 'index.html'
+    if p.suffix == '.html' and '<meta charset="utf-8">' in content:
+        content = csp(content)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(content)
 
@@ -493,15 +509,22 @@ def main():
 
     # crediti delle immagini (licenza e acquisizione per i metadati immagine)
     body = '''<div class="wrap"><main id="contenuto" class="pagina"><span class="label gold">Note</span>
-    <h1>Crediti delle immagini</h1>
+    <h1>Crediti e privacy</h1>
+    <h2 id="immagini">Crediti delle immagini</h2>
     <p>Il ritratto di Riccardo Benotti pubblicato su questo sito è di sua proprietà. Per utilizzarlo, ad esempio nei materiali di presentazione di un incontro, scrivere a <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>.</p>
     <p>Le fotografie delle puntate di «Leone, il filo del giorno» sono di Vatican Media, salvo diversa indicazione nella didascalia, e sono pubblicate a corredo dell’informazione con il credito dell’autore. I diritti restano ai titolari: per riutilizzarle occorre rivolgersi a Vatican Media.</p>
     <p>Le copertine dei libri sono riprodotte per illustrare i volumi e appartengono ai rispettivi editori.</p>
-    <p lang="en">Image credits: the portrait belongs to Riccardo Benotti (contact info@riccardobenotti.it for use). Photos in “Leo, the Thread of the Day” (“Leone, il filo del giorno” in Italian) are by Vatican Media unless stated otherwise; rights remain with the copyright holders.</p></main></div>
+    <p lang="en">Image credits: the portrait belongs to Riccardo Benotti (contact info@riccardobenotti.it for use). Photos in “Leo, the Thread of the Day” (“Leone, il filo del giorno” in Italian) are by Vatican Media unless stated otherwise. Rights remain with the copyright holders.</p>
+    <h2 id="privacy">Dati e privacy</h2>
+    <p>Questo sito non usa cookie, non ha moduli da compilare e non chiede dati personali.</p>
+    <p>Le statistiche di visita sono aggregate e anonime. Le raccoglie Cloudflare Web Analytics, che non salva cookie né altri dati nel browser e non identifica i singoli visitatori attraverso l’indirizzo IP o le caratteristiche del dispositivo.</p>
+    <p>Il sito è ospitato su GitHub Pages: GitHub registra l’indirizzo IP di chi visita le pagine, per ragioni di sicurezza. Nella pagina iniziale le anteprime dei video sono caricate dai server di YouTube, che ricevono così l’indirizzo IP del visitatore. I video si aprono su YouTube solo con un clic.</p>
+    <p>Per qualsiasi domanda: <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>.</p>
+    <p lang="en">Privacy: this site uses no cookies, has no forms and asks for no personal data. Visit statistics are aggregate and anonymous (Cloudflare Web Analytics, which stores nothing in the browser). The site is hosted on GitHub Pages, which logs visitors’ IP addresses for security purposes. Video thumbnails on the home page are loaded from YouTube.</p></main></div>
 '''
-    page = head('it', 'Crediti delle immagini | Riccardo Benotti', 'Crediti e diritti delle immagini pubblicate su riccardobenotti.it: il ritratto, le fotografie del Filo del giorno e le copertine dei libri.', '/crediti/')
+    page = head('it', 'Crediti e privacy | Riccardo Benotti', 'Crediti delle immagini pubblicate su riccardobenotti.it (ritratto, fotografie del Filo del giorno, copertine) e informazioni su dati e privacy: nessun cookie.', '/crediti/')
     write('/crediti/', page + nav('it', False, '/en/') + body + footer('it') + '</body>\n</html>\n')
-    urls.append(('/crediti/', oggi))
+    urls.append(('/crediti/', '2026-12-10'))  # data dell'ultima modifica vera del testo: aggiornarla quando cambia
 
     # 404
     body = '''<div class="wrap"><main id="contenuto" class="pagina"><span class="label gold">Errore 404</span>

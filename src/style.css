@@ -702,6 +702,19 @@ a.testata-nome:hover { color: var(--ink); }
 .pagina > header .label.gold, .pagina > .label.gold, .pagina > header .label.gold a { color: var(--oro); }
 footer .crediti { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
 /* Stampa: solo il contenuto, nero su bianco */
+/* ===== Revisione tecnica, dicembre 2026 ===== */
+/* Bersagli al tocco: i link isolati (briciole, piede, dati dei libri, richiami) arrivano ad almeno 24 px di altezza (WCAG 2.2, criterio 2.5.8). Il margine interno verticale di un elemento in linea allarga l'area sensibile senza spostare il testo */
+.briciole a, footer .crediti a, footer li a, .libro .dati a, .libro-primo .dati a, .puntata-meta a, .lp-link a, a.leggi, .temi-puntata a, .temi-altri a, .fonti a { padding-block: 0.22em; }
+.pagina article > header .label a { padding-block: 0.4em; }
+.menu .lang { display: inline-block; min-width: 1.75rem; text-align: center; }
+/* Titoletti della pagina Crediti e privacy */
+.pagina > h2[id] { font-family: var(--display); font-weight: 600; font-size: 1.45rem; line-height: 1.2; margin: 2.4rem 0 0.9rem; }
+.pagina > h1 + h2[id] { margin-top: 0.4rem; }
+/* Testo mai sotto i 12 px */
+.libri.scaffale .ed { font-size: 0.75rem; }
+@media (max-width: 760px) { .voci.video .tipo, .voci.video .y { font-size: 0.75rem; } }
+/* Pagina della puntata da computer: corpo un po' più grande, per righe sui 72-75 caratteri invece di 79 */
+@media (min-width: 761px) { .pagina .testo { font-size: 1.12rem; } }
 @media print {
   :root { --paper: #fff; --paper-alt: #fff; --ink: #000; --ink-soft: #333; --rule: #bbb; --link: #000; --oro: #000; --cover-box: #fff; }
   body { background: #fff; font-size: 11pt; }

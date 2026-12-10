@@ -22,6 +22,7 @@ def carica_en():
 
 def _md(s):
     s = html.escape(typo(s), quote=False)
+    s = re.sub(r'\*\*\*(.+?)\*\*\*', r'<b><i>\1</i></b>', s)  # grassetto e corsivo insieme: tag annidati, non incrociati
     s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
     s = re.sub(r'(?<!\*)\*(?!\s)([^*\n]+?)(?<!\s)\*(?!\*)', r'<i>\1</i>', s)
     return re.sub(r'~~(.+?)~~', r'<i>\1</i>', s)
@@ -168,7 +169,7 @@ def filo_en(puntate_it, EN):
         succ = chiavi[i - 1] if i > 0 else None
         mu = lambda x: f'/en/filo/{x[:4]}/{x[5:7]}/'
         mn = lambda x: f'{MONTHS[int(x[5:7]) - 1]} {x[:4]}'
-        vic = '<nav class="vicine">'
+        vic = '<nav class="vicine" aria-label="Adjacent months">'
         vic += f'<a href="{mu(prec)}"><span class="label">← Previous month</span>{mn(prec)}</a>' if prec else '<span></span>'
         vic += f'<a href="{mu(succ)}" style="text-align:right"><span class="label">Next month →</span>{mn(succ)}</a>' if succ else '<span></span>'
         vic += '</nav>'
@@ -201,7 +202,7 @@ def filo_en(puntate_it, EN):
     for i, p in enumerate(punt):
         prec = punt[i + 1] if i + 1 < len(punt) else None
         succ = punt[i - 1] if i > 0 else None
-        vic = '<nav class="vicine">'
+        vic = '<nav class="vicine" aria-label="Adjacent instalments">'
         vic += f'<a href="{prec["url"]}" rel="prev"><span class="label">← Previous instalment</span>{prec["titolo_html"]}</a>' if prec else '<span></span>'
         vic += f'<a href="{succ["url"]}" rel="next" style="text-align:right"><span class="label">Next instalment →</span>{succ["titolo_html"]}</a>' if succ else '<span></span>'
         vic += '</nav>'
@@ -258,6 +259,8 @@ def filo_en(puntate_it, EN):
                             **({"creditText": p['credito'], "copyrightNotice": "© " + p['credito'],
                                 "creator": {"@type": "Organization", "name": p['credito']},
                                 "license": SITE + "/crediti/", "acquireLicensePage": SITE + "/crediti/"} if p.get('credito') else {})}
+        else:  # puntata senza foto: l'immagine del sito, perché ai motori serva comunque un'immagine dell'articolo
+            art["image"] = SITE + '/img/og-2.jpg'
         extra = (f'<meta property="article:published_time" content="{p["pubblicato"]}">\n'
                  f'<meta property="article:modified_time" content="{p["pubblicato"]}">\n'
                  f'<meta property="article:author" content="{SITE}/en/">\n<meta property="article:section" content="{SERIE_EN}">\n')
