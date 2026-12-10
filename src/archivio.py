@@ -68,6 +68,9 @@ def titolo_seo(p):
             t = t.rstrip(' ,;:.–—-') + '…”'
         elif t.count('"') % 2:
             t = t.rstrip(' ,;:.–—-') + '…"'
+        # se il taglio lascia un titolo troppo povero e la prima frase è breve, meglio la frase intera
+        if len(t) < 28 and len(prima) <= 66 and prima.count('"') % 2 == 0 and prima.count('“') == prima.count('”'):
+            t = prima
     return pre + t
 
 

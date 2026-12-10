@@ -261,10 +261,19 @@
   "nome_en": "Magnifica humanitas"
  },
  {
+  "slug": "amoris-laetitia",
+  "nome": "Amoris laetitia",
+  "tipo": "tema",
+  "rx": "Amoris [Ll]aetitia",
+  "qid": "Q23703861",
+  "slug_en": "amoris-laetitia",
+  "nome_en": "Amoris laetitia"
+ },
+ {
   "slug": "intelligenza-artificiale",
   "nome": "Intelligenza artificiale",
   "tipo": "tema",
-  "rx": "(?i:intelligenza artificiale)|\\bIA\\b|(?i:nuove tecnologie)|programmi informatici",
+  "rx": "(?i:intelligenza artificiale)|\\bIA\\b|(?i:nuove tecnologie)|programmi informatici|algoritm",
   "qid": "Q11660",
   "slug_en": "artificial-intelligence",
   "nome_en": "Artificial intelligence"
@@ -336,7 +345,7 @@
   "slug": "sport",
   "nome": "Sport",
   "tipo": "tema",
-  "rx": "\\bsport\\b|atlet|Olimpiad|basket|Milano-Cortina",
+  "rx": "\\bsport\\b|atlet|Olimpiad|basket|Milano-Cortina|calciator|\\bderby\\b|\\bcalcio\\b",
   "qid": "Q349",
   "slug_en": "sport",
   "nome_en": "Sport"
@@ -399,7 +408,7 @@
   "slug": "famiglia",
   "nome": "Famiglia",
   "tipo": "tema",
-  "rx": "\\bfamigli[ae]\\b(?! umana)",
+  "rx": "\\bfamigli[ae]\\b(?! umana)|situazioni familiari",
   "qid": "Q8436",
   "slug_en": "family",
   "nome_en": "Family"
