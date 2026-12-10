@@ -445,6 +445,19 @@ body.lp-body-new-journalism {
 .apertura h3 a, .precedenti h4 a { color: inherit; text-decoration: none; }
 .apertura h3 a:hover, .precedenti h4 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
 .sintesi { margin: 0 0 1.3rem; font-size: 1.1rem; line-height: 1.6; text-wrap: pretty; }
+/* Da computer la foto arriva in fondo alla colonna del testo (ritaglio massimo 4:3) e «Leggi la puntata» si allinea al suo piede */
+@media (min-width: 761px) {
+  .apertura { align-items: stretch; }
+  .apertura .ap-testo { display: flex; flex-direction: column; align-items: flex-start; }
+  .apertura .ap-testo .sintesi { margin-bottom: 1.1rem; }
+  .apertura .ap-testo .leggi { margin-top: auto; }
+  .apertura .foto { container-type: inline-size; }
+  .apertura .foto img { height: 100%; max-height: 78cqw; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .apertura .ap-testo .sintesi { font-size: 1rem; line-height: 1.5; }
+  .apertura .foto img { max-height: 82cqw; }
+}
 a.leggi { display: inline-flex; gap: 0.5rem; font-weight: 700; color: var(--link); text-decoration: none; }
 a.leggi:hover { color: var(--oro); }
 .apertura[data-paese] .ap-testo::before { content: ""; display: block; height: 8px; border-radius: 2px; background: var(--bn); margin-bottom: 0.9rem; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 20%, transparent); }
