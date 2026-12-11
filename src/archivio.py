@@ -148,7 +148,7 @@ def archivio(puntate):
       <li class="voce-mese">
         {th}<div><time class="mono" datetime="{p["data"]}">{data_it(p["data"])}{bandiera(p)}</time>
         <h2><a href="{p["url"]}">{p["titolo_html"]}</a></h2>
-        <p>{html.escape(taglia(p["sommario"], 260))}</p></div>
+        <p>{html.escape(typo(p["sintesi"]) if p.get("sintesi") else taglia(p["sommario"], 260))}</p></div>
       </li>'''
         prec = chiavi[i + 1] if i + 1 < len(chiavi) else None
         succ = chiavi[i - 1] if i > 0 else None
@@ -178,7 +178,7 @@ def archivio(puntate):
         _pagina(f'Papa Leone XIV, {nome}: le puntate de «{SERIE}» | Riccardo Benotti',
                 taglia(f'Le {len(lista)} puntate di {nome} di «{SERIE}», la rubrica quotidiana di Riccardo Benotti sul pontificato di Leone XIV: '
                        + '; '.join(p['titolo_txt'] for p in lista[:3]), 158), path, body, graph)
-        urls.append((path, lista[0]['data']))
+        urls.append((path, max([lista[0]['data']] + [q['aggiornato'] for q in lista if q.get('aggiornato')])))
 
     # --- pagine delle puntate
     for i, p in enumerate(puntate):
@@ -206,6 +206,11 @@ def archivio(puntate):
             fig = f'<figure class="foto-grande"><img src="/img/filo/{p["foto"]}"{srcset} width="{w}" height="{h}" alt="{alt}" fetchpriority="high">{cap}</figure>'
         nome_mese = _mese(p['data'])
         bric, bld = _briciole([('Home', '/'), (SERIE, '/filo/'), (nome_mese.capitalize(), _mese_url(p['data'])), (taglia(p['titolo_txt'], 60), None)])
+        # data di modifica: l'aggiunta della sintesi conta come aggiornamento della pagina
+        modificato = (p['aggiornato'] + 'T12:00:00+01:00') if p.get('aggiornato') else p['pubblicato']
+        # sommario scritto apposta per il sito (non c'è nel post LinkedIn): stile in linea per non cambiare il foglio di stile di tutte le pagine
+        dek = (f'<p class="in-breve" style="font-family:var(--display);font-size:1.2rem;line-height:1.45;color:var(--ink-soft);margin:-0.5rem 0 1.3rem;max-width:40em">'
+               f'{html.escape(typo(p["sintesi"]), quote=False)}</p>\n        ') if p.get('sintesi') else ''
         body = f'''<div class="wrap">
   <main id="contenuto" class="pagina">
     {bric}
@@ -213,7 +218,7 @@ def archivio(puntate):
       <header>
         <span class="label gold"><a href="/filo/">{SERIE}</a> · <time datetime="{p["pubblicato"]}">{data_it(p["data"])}</time>{nome_paese(p)}</span>
         <h1>{p["titolo_html"]}</h1>
-        <p class="firma-art">di <a href="/" rel="author">Riccardo Benotti</a></p>
+        {dek}<p class="firma-art">di <a href="/" rel="author">Riccardo Benotti</a></p>
       </header>
       {fig}
       <div class="testo">{linka(p)}</div>
@@ -227,7 +232,8 @@ def archivio(puntate):
 </div>
 '''
         art = {"@type": "NewsArticle", "@id": SITE + p['url'] + '#articolo', "headline": p['titolo_txt'][:110],
-               "description": p['descrizione'], "datePublished": p['pubblicato'], "dateModified": p['pubblicato'],
+               "description": p['descrizione'], "datePublished": p['pubblicato'], "dateModified": modificato,
+               **({"abstract": typo(p['sintesi'])} if p.get('sintesi') else {}),
                "inLanguage": "it", "url": SITE + p['url'], "mainEntityOfPage": SITE + p['url'],
                "wordCount": p['parole'], "articleSection": SERIE,
                "author": {"@type": "Person", "@id": SITE + "/#riccardo-benotti", "name": "Riccardo Benotti", "url": SITE + "/"},
@@ -249,7 +255,7 @@ def archivio(puntate):
         else:  # puntata senza foto: l'immagine del sito, perché ai motori serva comunque un'immagine dell'articolo
             art["image"] = SITE + '/img/og-2.jpg'
         extra = (f'<meta property="article:published_time" content="{p["pubblicato"]}">\n'
-                 f'<meta property="article:modified_time" content="{p["pubblicato"]}">\n'
+                 f'<meta property="article:modified_time" content="{modificato}">\n'
                  f'<meta property="article:author" content="{SITE}/">\n<meta property="article:section" content="{SERIE}">\n')
         if p.get('foto'):
             extra += (f'<meta property="og:image:width" content="{gw or w}">\n<meta property="og:image:height" content="{gh or h}">\n'
@@ -263,7 +269,7 @@ def archivio(puntate):
                 alt=[('it', p['url']), ('en', f'/en/filo/{p["slug"]}/'), ('x-default', p['url'])] if en_p else None,
                 switch=f'/en/filo/{p["slug"]}/' if en_p else '/en/',
                 og_type='article', img=('filo/' + (grande or p['foto'])) if p.get('foto') else None, extra=extra)
-        urls.append((p['url'], p['data'], ('filo/' + (grande or p['foto'])) if p.get('foto') else None))
+        urls.append((p['url'], p.get('aggiornato') or p['data'], ('filo/' + (grande or p['foto'])) if p.get('foto') else None))
 
     # --- feed RSS (ultime 40 puntate)
     items = ''
