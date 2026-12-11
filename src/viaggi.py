@@ -29,6 +29,9 @@ def viaggi(puntate, forza=False, percorso='/filo/viaggi/'):
                               "url": SITE + percorso + '#' + v['slug']})
         if blocchi:
             sezioni += f'\n    <h2 class="viaggi-gruppo">{nome_g}</h2>{blocchi}'
+    prossimo_html = ''.join(f'''
+    <p class="prossimo" style="margin:1.4rem 0 .4rem;padding:.8rem 1rem;border-left:3px solid var(--oro);background:color-mix(in srgb,var(--oro) 7%,transparent)"><b>Prossimo viaggio:</b> <a href="#{v["slug"]}">{html.escape(v["tappe"])}</a>.</p>'''
+                            for v in cfg['viaggi'] if v['tipo'] == 'annunciato' and v.get('tappe'))
     bric, bld = _briciole([('Home', '/'), (SERIE, '/filo/'), ('Viaggi', None)])
     body = f'''<div class="wrap">
   <main id="contenuto" class="pagina larga">
@@ -36,7 +39,7 @@ def viaggi(puntate, forza=False, percorso='/filo/viaggi/'):
     <span class="label gold">{SERIE} · {n_tot} viaggi e visite</span>
     <h1>I viaggi di <em>papa Leone XIV</em></h1>
     {SEGNO}
-    <p class="intro">{html.escape(cfg["intro"])}</p>{sezioni}
+    <p class="intro">{html.escape(cfg["intro"])}</p>{prossimo_html}{sezioni}
     <p class="ultima-p"><a href="/filo/temi/">Temi, persone e luoghi</a> · <a href="/filo/">Tutte le puntate</a></p>
   </main>
 </div>
@@ -44,7 +47,10 @@ def viaggi(puntate, forza=False, percorso='/filo/viaggi/'):
     graph = [{"@type": "CollectionPage", "@id": SITE + percorso, "url": SITE + percorso, "name": "I viaggi di papa Leone XIV",
               "inLanguage": "it", "isPartOf": {"@id": SITE + "/filo/"}, "about": LEONE_LD, "author": {"@id": SITE + "/#riccardo-benotti"},
               "mainEntity": {"@type": "ItemList", "itemListElement": elenco_ld}}, bld]
-    _pagina('Viaggi di papa Leone XIV: tutte le tappe, giorno per giorno | Il filo del giorno',
-            taglia('I viaggi apostolici e le visite in Italia di papa Leone XIV raccontati da Riccardo Benotti in «' + SERIE + '»: '
-                   + ', '.join(v['titolo'] for v in cfg['viaggi'][:5]) + '.', 158), percorso, body, graph)
+    # Titolo e descrizione rispondono alle ricerche reali (Search Console): «programma viaggio papa», «tappe», «prossimo viaggio»
+    prossimo = next((v for v in cfg['viaggi'] if v['tipo'] == 'annunciato' and v.get('tappe')), None)
+    fatti = [v['titolo'] for v in cfg['viaggi'] if v['tipo'] == 'estero']
+    desc = (('Il prossimo viaggio di papa Leone XIV: ' + prossimo['tappe'] + '. ') if prossimo else '') + \
+        'Tutti i viaggi apostolici (' + ', '.join(fatti[:3]) + ') e le visite in Italia, tappa per tappa.'
+    _pagina('Viaggi di papa Leone XIV: prossimo viaggio, programma e tappe', taglia(desc, 158), percorso, body, graph)
     return [(percorso, puntate[0]['data'])]

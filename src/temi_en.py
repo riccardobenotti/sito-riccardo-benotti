@@ -176,6 +176,9 @@ def viaggi_en(punt):
             elenco_ld.append({"@type": "ListItem", "position": len(elenco_ld) + 1, "name": titolo, "url": SITE + percorso + '#' + v['slug']})
         if blocchi:
             sezioni += f'\n    <h2 class="viaggi-gruppo">{GRUPPI_VIAGGI_EN[tipo]}</h2>{blocchi}'
+    prossimo_html = ''.join(f'''
+    <p class="prossimo" style="margin:1.4rem 0 .4rem;padding:.8rem 1rem;border-left:3px solid var(--oro);background:color-mix(in srgb,var(--oro) 7%,transparent)"><b>Next journey:</b> <a href="#{v["slug"]}">{html.escape(v["tappe_en"])}</a>.</p>'''
+                            for v in cfg['viaggi'] if v['tipo'] == 'annunciato' and v.get('tappe_en'))
     bric, bld = _briciole([('Home', '/en/'), (SERIE_EN, '/en/filo/'), ('Journeys', None)], 'Breadcrumb')
     body = f'''<div class="wrap">
   <main id="contenuto" class="pagina larga">
@@ -183,7 +186,7 @@ def viaggi_en(punt):
     <span class="label gold">{SERIE_EN} · {n_tot} journeys and visits</span>
     <h1>The journeys of <em>Pope Leo XIV</em></h1>
     {SEGNO}
-    <p class="intro">{html.escape(cfg.get("intro_en", ""))}</p>{sezioni}
+    <p class="intro">{html.escape(cfg.get("intro_en", ""))}</p>{prossimo_html}{sezioni}
     <p class="ultima-p"><a href="/en/filo/topics/">Topics, people and places</a> · <a href="/en/filo/">All instalments</a> · <a href="/filo/viaggi/" hreflang="it" lang="it">In Italian</a></p>
   </main>
 </div>
@@ -191,8 +194,10 @@ def viaggi_en(punt):
     graph = [{"@type": "CollectionPage", "@id": SITE + percorso, "url": SITE + percorso, "name": "The journeys of Pope Leo XIV",
               "inLanguage": "en", "isPartOf": {"@id": SITE + "/en/filo/"}, "about": LEONE_LD_EN, "author": {"@id": SITE + "/#riccardo-benotti"},
               "mainEntity": {"@type": "ItemList", "itemListElement": elenco_ld}}, bld]
-    _pagina_en('Pope Leo XIV’s journeys, stage by stage, day by day | Leo, the Thread of the Day',
-               taglia('The apostolic journeys and visits in Italy of Pope Leo XIV told by Riccardo Benotti in “' + SERIE_EN + '”: '
-                      + ', '.join(v.get('titolo_en', v['titolo']) for v in cfg['viaggi'][:5]) + '.', 158), percorso, body, graph,
+    prossimo = next((v for v in cfg['viaggi'] if v['tipo'] == 'annunciato' and v.get('tappe_en')), None)
+    fatti = [v.get('titolo_en', v['titolo']) for v in cfg['viaggi'] if v['tipo'] == 'estero']
+    desc = (('Pope Leo XIV’s next journey: ' + prossimo['tappe_en'] + '. ') if prossimo else '') + \
+        'All his apostolic journeys (' + ', '.join(fatti[:3]) + ') and visits in Italy, stage by stage.'
+    _pagina_en('Pope Leo XIV’s journeys: next trip, programme and stages', taglia(desc, 158), percorso, body, graph,
                alt=[('it', '/filo/viaggi/'), ('en', percorso), ('x-default', '/filo/viaggi/')], switch='/filo/viaggi/')
     return [(percorso, punt[0]['data'])]

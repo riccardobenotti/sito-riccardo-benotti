@@ -5,13 +5,15 @@
   {
    "slug": "croazia-slovenia",
    "titolo": "Croazia e Slovenia",
-   "tipo": "estero",
-   "periodo": "maggio 2027",
+   "tipo": "annunciato",
+   "periodo": "15-17 maggio 2027",
    "puntate": [
     "2026-12-07"
    ],
    "titolo_en": "Croatia and Slovenia",
-   "periodo_en": "May 2027"
+   "periodo_en": "15-17 May 2027",
+   "tappe": "Croazia dal 15 al 16 maggio, Slovenia dal 16 al 17 maggio 2027",
+   "tappe_en": "Croatia from 15 to 16 May, Slovenia from 16 to 17 May 2027"
   },
   {
    "slug": "uruguay-argentina-peru",
