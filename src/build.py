@@ -501,6 +501,7 @@ def main():
         en_coppie['/filo/'] = '/en/filo/'
     urls += temi(puntate, TEMI)
     urls += viaggi(puntate)
+    urls += cardinali(puntate)
     u_te = temi_en(punt_en, TEMI) + viaggi_en(punt_en)
     urls += u_te
     fatte_en = {u for u, *_ in u_en + u_te}
@@ -584,6 +585,7 @@ exec((SRC / 'archivio.py').read_text())
 exec((SRC / 'filo_en.py').read_text())
 exec((SRC / 'temi.py').read_text())
 exec((SRC / 'viaggi.py').read_text())
+exec((SRC / 'cardinali.py').read_text())
 exec((SRC / 'temi_en.py').read_text())
 exec((SRC / 'libri.py').read_text())
 

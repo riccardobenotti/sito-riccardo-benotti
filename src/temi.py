@@ -108,6 +108,10 @@ def _chip(temi, escludi=None):
                    for t in temi if t['slug'] != escludi)
 
 
+# Rimandi a pagine di approfondimento per alcuni temi
+EXTRA_TEMI = {'concistoro': '\n    <p class="ultima-p"><span class="label">Approfondimento</span> <a href="/filo/concistori/">I concistori di papa Leone XIV: date, temi e nuovi cardinali</a> · <a href="/filo/cardinali-morti-2026/">Cardinali morti nel 2026</a></p>'}
+
+
 def temi(puntate, TEMI):
     urls = []
     # --- pagine dei singoli temi
@@ -135,7 +139,7 @@ def temi(puntate, TEMI):
     <h1>{html.escape(t["nome"])}</h1>
     {SEGNO}
     <p class="intro">Le puntate di «{SERIE}», la rubrica quotidiana di Riccardo Benotti su papa Leone XIV, {"in cui compare " + html.escape(t["nome"]) if t["tipo"] == "persona" else "raccolte sotto la voce «" + html.escape(t["nome"]) + "»"}, dalla più recente. Per ciascuna, il passaggio in cui compare.{wd}</p>
-    <p class="intro">{_sintesi(t, TEMI)}</p>
+    <p class="intro">{_sintesi(t, TEMI)}</p>{EXTRA_TEMI.get(t["slug"], "")}
     <ol class="lista-mese filo-linea">{voci}
     </ol>
     <nav class="temi-altri" aria-label="Altri temi"><span class="label">Altri temi</span><ul>{_chip(TEMI, t["slug"])}</ul></nav>
