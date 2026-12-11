@@ -40,7 +40,7 @@ def puntata_en(p, e):
             break
         desc += ' ' + altro
     return {**p, 'titolo_html': html.escape(titolo_txt, quote=False), 'titolo_txt': titolo_txt, 'paras': paras_html,
-            'sommario': plain[0], 'descrizione': taglia(desc, 158), 'fonti': e['fonti'], 'sintesi': e.get('sintesi'),
+            'sommario': plain[0], 'descrizione': taglia(desc, 158), 'fonti': e['fonti'], 'sintesi': e.get('sintesi'), 'aggiornato': e.get('aggiornato'),
             'nota': e.get('nota', ''), 'seo': e.get('seo'), 'url_it': p['url'], 'url': f'/en/filo/{p["slug"]}/',
             'parole': len(re.sub(r'<[^>]+>', ' ', ' '.join(paras_html)).split())}
 
@@ -163,7 +163,7 @@ def filo_en(puntate_it, EN):
       <li class="voce-mese">
         {th}<div><time class="mono" datetime="{p["data"]}">{data_en(p["data"])}{bandiera(p, "en")}</time>
         <h2><a href="{p["url"]}">{p["titolo_html"]}</a></h2>
-        <p>{html.escape(taglia(p["sommario"], 260))}</p></div>
+        <p>{html.escape(typo(p["sintesi"]) if p.get("sintesi") else taglia(p["sommario"], 260))}</p></div>
       </li>'''
         prec = chiavi[i + 1] if i + 1 < len(chiavi) else None
         succ = chiavi[i - 1] if i > 0 else None
@@ -196,7 +196,7 @@ def filo_en(puntate_it, EN):
                    taglia(f'The {len(lista)} instalments of {nome} of “{SERIE_EN}”, Riccardo Benotti’s daily column on the pontificate of Leo XIV: '
                           + '; '.join(p['titolo_txt'] for p in lista[:3]), 158), path, body, graph,
                    alt=[('it', path_it), ('en', path), ('x-default', path_it)], switch=path_it)
-        urls.append((path, lista[0]['data']))
+        urls.append((path, max([lista[0]['data']] + [q['aggiornato'] for q in lista if q.get('aggiornato')])))
 
     # --- una pagina per puntata
     for i, p in enumerate(punt):
@@ -219,6 +219,10 @@ def filo_en(puntate_it, EN):
             fig = f'<figure class="foto-grande"><img src="/img/filo/{p["foto"]}"{srcset} width="{w}" height="{h}" alt="{alt_img}" fetchpriority="high">{cap}</figure>'
         bric, bld = _briciole([('Home', '/en/'), (SERIE_EN, '/en/filo/'), (taglia(p['titolo_txt'], 60), None)], 'Breadcrumb')
         nota = NOTA_BASE.format(it=p['url_it']) + (' ' + p['nota'] if p.get('nota') else '')
+        # summary written for the site, shown under the headline (inline style, so the shared stylesheet stays the same)
+        modificato = (p['aggiornato'] + 'T12:00:00+01:00') if p.get('aggiornato') else p['pubblicato']
+        dek = (f'<p class="in-breve" style="font-family:var(--display);font-size:1.2rem;line-height:1.45;color:var(--ink-soft);margin:-0.5rem 0 1.3rem;max-width:40em">'
+               f'{html.escape(typo(p["sintesi"]), quote=False)}</p>\n        ') if p.get('sintesi') else ''
         body = f'''<div class="wrap">
   <main id="contenuto" class="pagina">
     {bric}
@@ -226,7 +230,7 @@ def filo_en(puntate_it, EN):
       <header>
         <span class="label gold"><a href="/en/filo/">{SERIE_EN}</a> · <time datetime="{p["pubblicato"]}">{data_en(p["data"])}</time>{_nome_paese_en(p)}</span>
         <h1>{p["titolo_html"]}</h1>
-        <p class="firma-art">by <a href="/en/" rel="author">Riccardo Benotti</a></p>
+        {dek}<p class="firma-art">by <a href="/en/" rel="author">Riccardo Benotti</a></p>
       </header>
       {fig}
       <div class="testo">{"".join(p["paras"])}</div>
@@ -241,7 +245,8 @@ def filo_en(puntate_it, EN):
 </div>
 '''
         art = {"@type": "NewsArticle", "@id": SITE + p['url'] + '#articolo', "headline": p['titolo_txt'][:110],
-               "description": p['descrizione'], "datePublished": p['pubblicato'], "dateModified": p['pubblicato'],
+               "description": p['descrizione'], "datePublished": p['pubblicato'], "dateModified": modificato,
+               **({"abstract": typo(p['sintesi'])} if p.get('sintesi') else {}),
                "inLanguage": "en", "url": SITE + p['url'], "mainEntityOfPage": SITE + p['url'],
                "wordCount": p['parole'], "articleSection": SERIE_EN,
                "translationOfWork": {"@id": SITE + p['url_it'] + '#articolo'},
@@ -262,7 +267,7 @@ def filo_en(puntate_it, EN):
         else:  # puntata senza foto: l'immagine del sito, perché ai motori serva comunque un'immagine dell'articolo
             art["image"] = SITE + '/img/og-2.jpg'
         extra = (f'<meta property="article:published_time" content="{p["pubblicato"]}">\n'
-                 f'<meta property="article:modified_time" content="{p["pubblicato"]}">\n'
+                 f'<meta property="article:modified_time" content="{modificato}">\n'
                  f'<meta property="article:author" content="{SITE}/en/">\n<meta property="article:section" content="{SERIE_EN}">\n')
         if p.get('foto'):
             extra += (f'<meta property="og:image:width" content="{gw or w}">\n<meta property="og:image:height" content="{gh or h}">\n'
@@ -274,7 +279,7 @@ def filo_en(puntate_it, EN):
         _pagina_en(titolo_seo_en(p), p['descrizione'], p['url'], body, [art, _serie_ld_en(), bld],
                    alt=[('it', p['url_it']), ('en', p['url']), ('x-default', p['url_it'])], switch=p['url_it'],
                    og_type='article', img=('filo/' + (grande or p['foto'])) if p.get('foto') else None, extra=extra)
-        urls.append((p['url'], p['data'], ('filo/' + (grande or p['foto'])) if p.get('foto') else None))
+        urls.append((p['url'], p.get('aggiornato') or p['data'], ('filo/' + (grande or p['foto'])) if p.get('foto') else None))
 
     # --- feed RSS (ultime 40 puntate in inglese)
     items = ''
