@@ -288,6 +288,15 @@
   "nome_en": "Migrants and refugees"
  },
  {
+  "slug": "abusi-nella-chiesa",
+  "nome": "Abusi nella Chiesa",
+  "tipo": "tema",
+  "rx": "[Vv]ittime di abus|vittime degli abus|[Tt]utela dei [Mm]inori|Vos estis|abusi nella (?:vita consacrata|Chiesa)|prevenzione degli abusi|abusi (?:commessi )?da (?:parte di )?membri del clero|subito abusi da|abusi sessuali|[Ss]ugli abusi riconosce|chi segnala un abuso",
+  "qid": "Q573565",
+  "slug_en": "abuse-in-the-church",
+  "nome_en": "Abuse in the Church"
+ },
+ {
   "slug": "maria-madre-di-gesu",
   "nome": "La Madonna",
   "tipo": "persona",
