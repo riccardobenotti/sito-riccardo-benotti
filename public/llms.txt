@@ -45,6 +45,7 @@ Rubrica quotidiana di Riccardo Benotti sulle notizie e gli appuntamenti di Papa 
 
 - Archivio completo: https://riccardobenotti.it/filo/
 - Feed RSS: https://riccardobenotti.it/filo/feed.xml
+- Leone, il filo del mese (editoriale mensile che rilegge il mese del Papa, da dicembre 2026): https://riccardobenotti.it/filo/mese/
 - English edition (adaptation in British English, from the Italian original): https://riccardobenotti.it/en/filo/
 - English RSS feed: https://riccardobenotti.it/en/filo/feed.xml
 - English topics, people and places: https://riccardobenotti.it/en/filo/topics/
