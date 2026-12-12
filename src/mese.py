@@ -269,8 +269,19 @@ def filo_mese(puntate):
             grande = _grande(v['foto'])
             gw, gh = _img_dim(grande)
             cap = html.escape(typo(v.get('didascalia', '')), quote=False) + (f'. Foto {html.escape(v["credito"])}' if v.get('credito') else '')
-            hero = (f'<figure class="fm-hero"><img src="/img/filo/{grande}" srcset="/img/filo/{v["foto"]} {w}w, /img/filo/{grande} {gw}w" sizes="100vw" '
-                    f'width="{gw}" height="{gh}" alt="{html.escape(v.get("didascalia") or v["titolo"])}" fetchpriority="high"><figcaption>{cap}</figcaption></figure>')
+            if v.get('hero'):
+                # foto di apertura ad alta risoluzione, in più larghezze (file <hero>-<larghezza>.webp)
+                larg = [x for x in (800, 1200, 1600, 2400) if (PUB / 'img' / 'filo' / f'{v["hero"]}-{x}.webp').exists()]
+                srcset = ', '.join(f'/img/filo/{v["hero"]}-{x}.webp {x}w' for x in larg)
+                grande = f'{v["hero"]}-1200.webp'
+                gw, gh = _img_dim(grande)
+                hw, hh = _img_dim(f'{v["hero"]}-{larg[-1]}.webp')
+                src_h = f'{v["hero"]}-1600.webp'
+            else:
+                srcset = f'/img/filo/{v["foto"]} {w}w, /img/filo/{grande} {gw}w'
+                hw, hh, src_h = gw, gh, grande
+            hero = (f'<figure class="fm-hero"><img src="/img/filo/{src_h}" srcset="{srcset}" sizes="100vw" '
+                    f'width="{hw}" height="{hh}" alt="{html.escape(v.get("didascalia") or v["titolo"])}" fetchpriority="high"><figcaption>{cap}</figcaption></figure>')
         prec = voci[i + 1] if i + 1 < len(voci) else None
         succ = voci[i - 1] if i > 0 else None
         vic = ''
@@ -321,7 +332,7 @@ def filo_mese(puntate):
         extra = (f'<meta property="article:published_time" content="{v["pubblicato"]}">\n'
                  f'<meta property="article:author" content="{SITE}/">\n<meta property="article:section" content="{SERIE_MESE}">\n'
                  + (f'<meta property="og:image:width" content="{gw}">\n<meta property="og:image:height" content="{gh}">\n' if grande else '')
-                 + f'<link rel="preload" as="image" href="/img/filo/{grande}">\n' + CSS_MESE)
+                 + (f'<link rel="preload" as="image" imagesrcset="{srcset}" imagesizes="100vw">\n' if grande else '') + CSS_MESE)
         _pagina(v.get('seo') or f'Papa Leone XIV, {nome}: {v["titolo"]} | Il filo del mese', taglia(typo(v['sommario']), 158), path, body,
                 [art, serie, bld], og_type='article', img=('filo/' + grande) if grande else None, extra=extra,
                 alt=[('it', path), ('x-default', path)])
