@@ -17,6 +17,7 @@ Questo file riassume le informazioni verificate del sito ufficiale riccardobenot
 - Città: Roma
 - Sito ufficiale: https://riccardobenotti.it/
 - Versione inglese: https://riccardobenotti.it/en/
+- Versione spagnola: https://riccardobenotti.it/es/
 - Contatti: info@riccardobenotti.it
 
 ## Libri
@@ -48,6 +49,8 @@ Rubrica quotidiana di Riccardo Benotti sulle notizie e gli appuntamenti di Papa 
 - English RSS feed: https://riccardobenotti.it/en/filo/feed.xml
 - English topics, people and places: https://riccardobenotti.it/en/filo/topics/
 - English journeys of the Pope: https://riccardobenotti.it/en/filo/journeys/
+- Edición en español (adaptación del original italiano, desde diciembre de 2026): https://riccardobenotti.it/es/filo/
+- Canal RSS en español: https://riccardobenotti.it/es/filo/feed.xml
 
 ## Pagine principali
 
@@ -77,3 +80,7 @@ Rubrica quotidiana di Riccardo Benotti sulle notizie e gli appuntamenti di Papa 
 ## In English
 
 Riccardo Benotti (born Rome, 1982) is an Italian professional journalist, senior editor (caposervizio) at SIR – Servizio Informazione Religiosa, the news agency of the Italian Bishops' Conference, where he has worked since 2006. He covers the Pope and the Holy See and is accredited to the Holy See Press Office. He holds a PhD in Social Communication Sciences from the Pontifical Salesian University in Rome (2025); his research examines how artificial intelligence is changing journalism, particularly in Catholic newsrooms. He writes the daily column "Leone, il filo del giorno" on Pope Leo XIV. English page: https://riccardobenotti.it/en/
+
+## En español
+
+Riccardo Benotti (Roma, 1982) es periodista profesional italiano y jefe de sección del SIR – Servizio Informazione Religiosa, la agencia de noticias de la Conferencia Episcopal Italiana, donde trabaja desde 2006. Sigue al Papa y a la Santa Sede y está acreditado ante la Oficina de Prensa de la Santa Sede. Es doctor en Ciencias de la Comunicación Social por la Universidad Pontificia Salesiana de Roma (2025) y estudia cómo la inteligencia artificial cambia el periodismo, en particular en las redacciones católicas. Escribe la columna diaria «Leone, il filo del giorno» sobre el papa León XIV, publicada también en español como «León, el hilo del día». Página en español: https://riccardobenotti.it/es/
