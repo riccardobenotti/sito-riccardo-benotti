@@ -34,6 +34,7 @@ body{overflow-x:clip}
 .fm-fig button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .fm-fig img{display:block;width:100%;height:auto;border-radius:3px}
 .fm-fig figcaption,.fm-video figcaption,.fm-graf figcaption{font-size:0.9rem;line-height:1.45;color:var(--ink-soft);margin-top:0.55rem}
+.fm-graf figcaption{margin-top:0.8rem;padding-top:0.7rem;border-top:1px solid var(--rule);font-size:0.85rem}
 .fm-fig figcaption a{color:inherit}
 .fm-cr{white-space:nowrap}
 .fm-video{margin:2.4rem 0}
@@ -55,13 +56,14 @@ body{overflow-x:clip}
 .fm-viaggio .quando{font-size:0.85rem;color:var(--oro);font-weight:600;margin:0.1rem 0 0.2rem}
 .fm-viaggio .dove{font-size:0.88rem;line-height:1.4;color:var(--ink-soft)}
 .fm-viaggio .nota{font-size:0.88rem;color:var(--ink-soft);margin:0.8rem 0 0}
-.fm-graf{margin:2.6rem 0}
+.fm-graf{margin:2.8rem 0;padding:1.4rem 1.5rem 1.2rem;background:var(--paper-alt);border-top:3px solid var(--oro);border-radius:0 0 4px 4px;font-size:1rem;line-height:1.5}
+.fm-graf .occhiello{display:block;font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--oro);margin:0 0 0.4rem}
 .fm-graf h3,.fm-gal h2{font-family:var(--display);font-weight:600;font-size:1.3rem;margin:0 0 0.3rem}
 .fm-graf .sotto{font-size:0.95rem;color:var(--ink-soft);margin:0 0 1rem}
-.fm-graf svg{width:100%;height:auto;display:block}
+.fm-graf svg{width:100%;max-width:32rem;height:auto;display:block}
 .fm-graf text{font-family:var(--body);fill:var(--ink)}
 .fm-graf .tenue{fill:var(--ink-soft)}
-.fm-graf .b80{fill:var(--rule)}
+.fm-graf .b80{fill:var(--ink-soft);fill-opacity:0.35}
 .fm-graf .b24{fill:var(--oro)}
 .fm-gal{width:min(100vw - 2rem,64rem);margin:4rem 0 0 50%;transform:translateX(-50%);padding-top:2rem;border-top:2px solid var(--ink)}
 .fm-gal .sotto{color:var(--ink-soft);margin:0 0 1.4rem}
@@ -80,6 +82,7 @@ dialog.fm-lb img{max-width:100%;max-height:100%;object-fit:contain}
 dialog.fm-lb figcaption{max-width:50rem;font-size:0.95rem;padding:0.8rem 0 0;text-align:center}
 dialog.fm-lb button{position:absolute;top:0.8rem;right:1rem;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid #888;background:none;color:#fff;font-size:1.4rem;cursor:pointer}
 @media (max-width:760px){
+ .fm-graf{padding:1.1rem 1rem 1rem;margin-left:-0.25rem;margin-right:-0.25rem}
  .fm-hero img{height:52vh}
  .fm-corpo{font-size:1.07rem}
  .fm-share{margin-left:0}
@@ -153,7 +156,7 @@ def _viaggio(v):
 
 def _grafico():
     righe = [('Battesimi', 625, 330), ('Matrimoni religiosi', 153, 20)]
-    W, sx, y, out = 640, 400 / 625, 8, ''
+    W, sx, y, out = 440, 280 / 625, 8, ''
     for nome, a, b in righe:
         out += f'<text x="0" y="{y + 14}" font-size="15" font-weight="700">{nome}</text>'
         y += 24
@@ -165,7 +168,7 @@ def _grafico():
             y += 28
         y += 14
     calo = lambda a, b: round((a - b) / a * 100)
-    return (f'<figure class="fm-graf"><h3>Argentina, i sacramenti in calo</h3>'
+    return (f'<figure class="fm-graf" role="group" aria-label="Box: Argentina, i sacramenti in calo"><span class="occhiello">I numeri</span><h3>Argentina, i sacramenti in calo</h3>'
             f'<p class="sotto">Battesimi e matrimoni religiosi celebrati in un anno, 1980 e 2024: {calo(625, 330)} per cento in meno i primi, {calo(153, 20)} per cento in meno i secondi.</p>'
             f'<svg viewBox="0 0 {W} {y}" role="img" aria-label="Battesimi in Argentina: 625mila nel 1980, 330mila nel 2024. Matrimoni religiosi: 153mila nel 1980, 20mila nel 2024.">{out}</svg>'
             f'<figcaption>Fonte: dati diffusi dalla Sala Stampa della Santa Sede alla vigilia del viaggio (<a href="/filo/2026-11-03/">puntata del 3 novembre</a>).</figcaption></figure>')
