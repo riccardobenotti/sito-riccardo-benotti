@@ -539,6 +539,7 @@ def main():
     EN_COPPIE.clear(); EN_COPPIE.update(coppie_en(EN_MAP))
     TEMI = calcola_temi(puntate)
     urls += archivio(puntate)
+    urls += filo_mese(puntate)
     u_en, punt_en = filo_en(puntate, EN_MAP)
     urls += u_en
     en_coppie = {p['url_it']: p['url'] for p in punt_en}
@@ -632,6 +633,7 @@ def main():
 EN_MAP = {}
 EN_COPPIE = {}
 exec((SRC / 'archivio.py').read_text())
+exec((SRC / 'mese.py').read_text())
 exec((SRC / 'filo_en.py').read_text())
 exec((SRC / 'filo_es.py').read_text())
 exec((SRC / 'temi.py').read_text())

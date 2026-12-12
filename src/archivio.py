@@ -93,6 +93,16 @@ def _pagina(title, desc, path, body, graph, og_type='website', img=None, extra='
     write(path, page + nav('it', False, switch) + body + footer('it') + '</body>\n</html>\n')
 
 
+def _riga_mese(k=None):
+    """Rimando all'editoriale mensile: nell'indice l'ultimo uscito, nelle pagine dei mesi quello del mese (se c'è)."""
+    voci = json.loads((ROOT / 'data' / 'mese.json').read_text()) if (ROOT / 'data' / 'mese.json').exists() else []
+    v = next((x for x in voci if k is None or x['mese'] == k), None)
+    if not v:
+        return ''
+    return (('' if k is None else '\n    ') + f'<p class="ultima-p"><span class="label">Il filo del mese</span> <a href="/filo/mese/{v["slug"]}/">{html.escape(v["titolo"])}</a>'
+            f' <span class="n">(editoriale di {_mese(v["mese"] + "-01")})</span></p>' + ('\n    ' if k is None else ''))
+
+
 def archivio(puntate):
     urls = []
     mesi = {}
@@ -120,7 +130,7 @@ def archivio(puntate):
     {SEGNO}
     <p class="intro">{html.escape(INTRO)} <a href="{LINKEDIN}">Seguila su LinkedIn</a> o con il <a href="/filo/feed.xml">feed RSS</a>.</p>
     <nav class="mesi" aria-label="Archivio per mese"><span class="label">Archivio per mese</span><ul>{indice_mesi}</ul></nav>
-    <p class="ultima-p"><span class="label">Per argomento</span> <a href="/filo/temi/">Persone, luoghi e temi delle puntate</a> · <a href="/filo/viaggi/">I viaggi del Papa</a> · <a href="/filo/concistori/">I concistori</a> · <a href="/filo/cardinali-morti-2026/">Cardinali morti nel 2026</a></p>
+    {_riga_mese()}<p class="ultima-p"><span class="label">Per argomento</span> <a href="/filo/temi/">Persone, luoghi e temi delle puntate</a> · <a href="/filo/viaggi/">I viaggi del Papa</a> · <a href="/filo/concistori/">I concistori</a> · <a href="/filo/cardinali-morti-2026/">Cardinali morti nel 2026</a></p>
     <p class="ultima-p"><span class="label">Ultima puntata</span> <a href="{puntate[0]["url"]}">{puntate[0]["titolo_html"]}</a> <time datetime="{puntate[0]["data"]}">({data_it(puntate[0]["data"])})</time></p>
     {blocchi}
   </main>
@@ -163,7 +173,7 @@ def archivio(puntate):
     <span class="label gold">{SERIE} · {len(lista)} puntate</span>
     <h1>Il filo del giorno, <em>{nome}</em></h1>
     {SEGNO}
-    <p class="intro">Le puntate di {nome} della rubrica quotidiana di Riccardo Benotti su papa Leone XIV.</p>
+    <p class="intro">Le puntate di {nome} della rubrica quotidiana di Riccardo Benotti su papa Leone XIV.</p>{_riga_mese(k)}
     <ol class="lista-mese filo-linea">{voci}
     </ol>
     {vic}
