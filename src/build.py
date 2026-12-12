@@ -191,7 +191,8 @@ def home_items(puntate):
     p = puntate[0]
     return (apertura_html(p, data_it, 'Leggi la puntata', nome_paese, figura(p, lazy=False, grande=True))
             + precedenti_html(puntate[1:3], lambda d: data_it(d).rsplit(' ', 1)[0], 'Le puntate precedenti',
-                              f'Tutte le {len(puntate)} puntate', '/filo/'))
+                              f'Tutte le {len(puntate)} puntate', '/filo/')
+            + _riga_mese(home=True).strip())
 
 
 CSS_VER = None
