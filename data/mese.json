@@ -8,7 +8,7 @@
   "pubblicato": "2026-12-12T19:00:00+01:00",
   "foto": "2026-11-17.webp",
   "credito": "Vatican Media",
-  "didascalia": "Leone XIV risponde ai giornalisti sul volo di ritorno da Lima, il 17 novembre 2026",
+  "didascalia": "Leone XIV risponde ai giornalisti sul volo di ritorno da Lima, il 16 novembre 2026",
   "paragrafi": [
    "Dodici giorni tra Uruguay, Argentina e Perù, tre milioni di persone per l'arrivo a Lima secondo le autorità, un milione e mezzo alla Messa conclusiva. Molti hanno letto il viaggio con la lente di Washington, come la sfida del primo Papa americano ai governi vicini a Trump, da Milei a Keiko Fujimori. È una lettura che coglie qualcosa e ne perde molto. Le notizie vere di novembre stanno sotto, e partono da una parola che Leone XIV pronuncia prima su di sé: limite.",
    "Il Papa parte poco più di tre settimane dopo l'intervento al Gemelli e fa della propria malattia un argomento pubblico. Sull'aereo del ritorno ammette: \"Non sono al 100%, ma sto abbastanza bene\". E a chi gli chiede di una lettera di dimissioni da tenere pronta, come quella firmata da Francesco, risponde che per ora non ne vede la necessità. Per secoli la salute dei Papi è stata materia di bollettini e di silenzi. Leone XIV la trasforma in una chiave di lettura. A Chiclayo contesta il progresso ridotto a \"un privilegio per milionari che pretendono l'immortalità\", perché \"il limite non è un difetto di fabbrica, ma la condizione della grandezza umana\". Il 27 il limite diventa il tema della Quaresima 2027, \"Abbracciamo la fragilità\". **Mentre i padroni della tecnologia investono per superare la condizione umana, un Papa convalescente ne difende la misura.**",
@@ -92,6 +92,120 @@
    [
     "Ai vescovi del Perù",
     "2026-11-12"
+   ]
+  ],
+  "viaggio": [
+   [
+    "uy",
+    "Uruguay",
+    "6-8 novembre",
+    2.5,
+    "Montevideo, Paysandú, Florida"
+   ],
+   [
+    "ar",
+    "Argentina",
+    "8-11 novembre",
+    3,
+    "Buenos Aires, Claypole, Córdoba, Luján"
+   ],
+   [
+    "pe",
+    "Perù",
+    "11-16 novembre",
+    5.5,
+    "Lima, Chiclayo, Zaña, Santa Cruz de Succhabamba, Cusco, Pucallpa, Callao"
+   ]
+  ],
+  "inserti": [
+   [
+    0,
+    {
+     "tipo": "viaggio"
+    }
+   ],
+   [
+    1,
+    {
+     "tipo": "citazione",
+     "testo": "Il limite non è un difetto di fabbrica, ma la condizione della grandezza umana",
+     "fonte": "Leone XIV agli universitari di Chiclayo, 13 novembre"
+    }
+   ],
+   [
+    1,
+    {
+     "tipo": "foto",
+     "file": "2026-11-09.webp",
+     "didascalia": "Al Pequeño Cottolengo Don Orione di Claypole, il 9 novembre: \"Le vostre vite non sono un peso per la società, sono una benedizione\"",
+     "credito": "Vatican Media",
+     "puntata": "2026-11-09"
+    }
+   ],
+   [
+    2,
+    {
+     "tipo": "video",
+     "id": "dN-Y1E4FdsE",
+     "titolo": "Lima, l'incontro con i vescovi del Perù",
+     "data": "2026-11-12",
+     "descrizione": "L'incontro di Leone XIV con i vescovi del Perù a Lima, il 12 novembre 2026"
+    }
+   ],
+   [
+    3,
+    {
+     "tipo": "foto",
+     "file": "2026-11-12.webp",
+     "didascalia": "Lima, 12 novembre: il saluto ai fedeli nella piazza davanti alla cattedrale",
+     "credito": "Vatican Media",
+     "puntata": "2026-11-12",
+     "largo": true
+    }
+   ],
+   [
+    4,
+    {
+     "tipo": "citazione",
+     "testo": "Ci siamo lasciati trascinare dagli algoritmi e da una polarizzazione che non è casuale, ma che in molte situazioni è stata provocata intenzionalmente",
+     "fonte": "Leone XIV sul volo di ritorno da Lima, 16 novembre"
+    }
+   ],
+   [
+    4,
+    {
+     "tipo": "video",
+     "id": "bwBK4X4J69I",
+     "titolo": "La conferenza stampa sul volo di ritorno da Lima",
+     "data": "2026-11-16",
+     "descrizione": "La conferenza stampa di Leone XIV sul volo di ritorno dal viaggio in Uruguay, Argentina e Perù, il 16 novembre 2026"
+    }
+   ],
+   [
+    5,
+    {
+     "tipo": "foto",
+     "file": "2026-11-15.webp",
+     "didascalia": "Cusco, 15 novembre: l'abbraccio a un bambino in abito tradizionale andino",
+     "credito": "Vatican Media",
+     "puntata": "2026-11-15"
+    }
+   ],
+   [
+    5,
+    {
+     "tipo": "video",
+     "id": "UzcpFzoHfOI",
+     "titolo": "Pucallpa, la Messa nell'Amazzonia peruviana",
+     "data": "2026-11-15",
+     "descrizione": "Sintesi della Messa celebrata da Leone XIV a Pucallpa, in Amazzonia, il 15 novembre 2026"
+    }
+   ],
+   [
+    7,
+    {
+     "tipo": "grafico"
+    }
    ]
   ]
  }

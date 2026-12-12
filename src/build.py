@@ -569,13 +569,13 @@ def main():
     <h2 id="privacy">Dati e privacy</h2>
     <p>Questo sito non usa cookie, non ha moduli da compilare e non chiede dati personali.</p>
     <p>Le statistiche di visita sono aggregate e anonime. Le raccoglie Cloudflare Web Analytics, che non salva cookie né altri dati nel browser e non identifica i singoli visitatori attraverso l’indirizzo IP o le caratteristiche del dispositivo.</p>
-    <p>Il sito è ospitato su GitHub Pages: GitHub registra l’indirizzo IP di chi visita le pagine, per ragioni di sicurezza. Nella pagina iniziale le anteprime dei video sono caricate dai server di YouTube, che ricevono così l’indirizzo IP del visitatore. I video si aprono su YouTube solo con un clic.</p>
+    <p>Il sito è ospitato su GitHub Pages: GitHub registra l’indirizzo IP di chi visita le pagine, per ragioni di sicurezza. Nella pagina iniziale e negli editoriali del filo del mese le anteprime dei video sono caricate dai server di YouTube, che ricevono così l’indirizzo IP del visitatore. I video partono solo con un clic.</p>
     <p>Per qualsiasi domanda: <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>.</p>
-    <p lang="en">Privacy: this site uses no cookies, has no forms and asks for no personal data. Visit statistics are aggregate and anonymous (Cloudflare Web Analytics, which stores nothing in the browser). The site is hosted on GitHub Pages, which logs visitors’ IP addresses for security purposes. Video thumbnails on the home page are loaded from YouTube.</p></main></div>
+    <p lang="en">Privacy: this site uses no cookies, has no forms and asks for no personal data. Visit statistics are aggregate and anonymous (Cloudflare Web Analytics, which stores nothing in the browser). The site is hosted on GitHub Pages, which logs visitors’ IP addresses for security purposes. Video thumbnails on the home page and in the monthly editorials are loaded from YouTube.</p></main></div>
 '''
     page = head('it', 'Crediti e privacy | Riccardo Benotti', 'Crediti delle immagini pubblicate su riccardobenotti.it (ritratto, fotografie del Filo del giorno, copertine) e informazioni su dati e privacy: nessun cookie.', '/crediti/')
     write('/crediti/', page + nav('it', False, '/en/') + body + footer('it') + '</body>\n</html>\n')
-    urls.append(('/crediti/', '2026-12-10'))  # data dell'ultima modifica vera del testo: aggiornarla quando cambia
+    urls.append(('/crediti/', '2026-12-12'))  # data dell'ultima modifica vera del testo: aggiornarla quando cambia
 
     # 404
     body = '''<div class="wrap"><main id="contenuto" class="pagina"><span class="label gold">Errore 404</span>
