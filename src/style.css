@@ -728,3 +728,7 @@ footer .crediti { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
   section, .voce, .libro, .apertura { break-inside: avoid; }
 }
 .pagina article > header .label.gold, .pagina article > header .label.gold a { color: var(--oro); }
+/* Telefono: copertina del libro in apertura centrata nel riquadro */
+@media (max-width: 760px) {
+  .libro-primo > .vl-cover a { flex: 1; display: flex; align-items: center; justify-content: center; }
+}
