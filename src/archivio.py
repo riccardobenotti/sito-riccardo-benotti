@@ -103,11 +103,10 @@ def _riga_mese(k=None, home=False):
     img = f'{v["hero"]}-800.webp' if v.get('hero') else v.get('foto')
     th = (f'<a href="/filo/mese/{v["slug"]}/" tabindex="-1" aria-hidden="true" style="flex:1 1 13rem;max-width:20rem;display:block">'
           f'<img src="/img/filo/{img}" alt="" loading="lazy" width="800" height="533" style="display:block;width:100%;height:100%;min-height:9rem;object-fit:cover;object-position:50% 30%;border-radius:3px"></a>') if img else ''
-    sez = nome.capitalize()
     return (('' if k is None else '\n    ') +
             f'<aside aria-label="Il filo del mese" style="display:flex;flex-wrap:wrap;gap:1.1rem 1.4rem;margin:{"2.2rem 0 0.4rem" if home else "1.6rem 0 2rem"};padding:1.2rem;background:{"color-mix(in srgb, var(--oro) 9%, var(--paper))" if home else "var(--paper-alt)"};border-top:3px solid var(--oro);border-radius:0 0 4px 4px">'
             f'{th}<div style="flex:2 1 16rem;min-width:0">'
-            f'<span class="label gold" style="display:block;margin-bottom:0.35rem">Il filo del mese · {sez}</span>'
+            f'<span class="label gold" style="display:block;margin-bottom:0.35rem">L’editoriale</span>'
             f'<a href="/filo/mese/{v["slug"]}/" style="display:block;font-family:var(--display);font-size:clamp(1.45rem,3vw,1.9rem);line-height:1.15;font-weight:600;color:var(--ink);text-decoration:none;margin-bottom:0.5rem">{html.escape(v["titolo"])}</a>'
             f'<p style="margin:0 0 0.7rem;color:var(--ink-soft);line-height:1.5">{html.escape(typo(v["sommario"]), quote=False)}</p>'
             f'<a href="/filo/mese/{v["slug"]}/" style="font-weight:600">Leggi l’editoriale</a>' + (' · <a href="/filo/mese/">Tutti i riepiloghi mensili</a>' if home else '') + '</div></aside>' + ('\n    ' if k is None else ''))
