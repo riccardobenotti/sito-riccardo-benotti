@@ -715,6 +715,9 @@ footer .crediti { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
 @media (max-width: 760px) { .voci.video .tipo, .voci.video .y { font-size: 0.75rem; } }
 /* Pagina della puntata da computer: corpo un po' più grande, per righe sui 72-75 caratteri invece di 79 */
 @media (min-width: 761px) { .pagina .testo { font-size: 1.12rem; } }
+/* più lingue nel menu: IT · EN · ES */
+.menu .lingue { display: inline-flex; gap: 0.9rem; align-items: center; }
+
 @media print {
   :root { --paper: #fff; --paper-alt: #fff; --ink: #000; --ink-soft: #333; --rule: #bbb; --link: #000; --oro: #000; --cover-box: #fff; }
   body { background: #fff; font-size: 11pt; }

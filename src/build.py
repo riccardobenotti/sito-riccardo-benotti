@@ -204,10 +204,17 @@ def head(lang, title, desc, path, alt=None, og_type='website', jsonld=None, extr
     url = SITE + path
     alts = ''
     if alt:
+        alt = list(alt)
+        # versione spagnola della stessa pagina (se esiste): si aggiunge a tutte le pagine che indicano l'originale italiano
+        it_p = next((hp for hl, hp in alt if hl == 'it'), None)
+        if it_p in ES_ALT and not any(hl == 'es' for hl, _ in alt):
+            alt.insert(next((i for i, (hl, _) in enumerate(alt) if hl == 'x-default'), len(alt)), ('es', ES_ALT[it_p]))
+    LAST_ALT[:] = alt or []
+    if alt:
         for hl, hp in alt:
             alts += f'<link rel="alternate" hreflang="{hl}" href="{SITE + hp}">\n'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False, indent=1)}</script>\n' if jsonld else ''
-    loc = 'it_IT' if lang == 'it' else 'en_GB'
+    loc = {'it': 'it_IT', 'en': 'en_GB', 'es': 'es_ES'}[lang]
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -254,6 +261,13 @@ def nav(lang, home, switch):
         base, aria, sw_lab, sw_title = '/', 'Sezioni', 'EN', 'English version'
         motto = 'Seguo il Papa e la Chiesa per il SIR.<br>Studio come l’intelligenza artificiale cambia il giornalismo.'
         alt_r, menu_lab, salta = 'Ritratto di Riccardo Benotti', 'Menu', 'Vai al contenuto'
+    elif lang == 'es':
+        voci = [('filo', 'El hilo del día'), ('libros', 'Libros'), ('escritos', 'Escritos y conferencias'),
+                ('investigacion', 'Investigación'), ('perfil', 'Perfil'), ('contacto', 'Contacto')]
+        base, aria, sw_lab, sw_title = '/es/', 'Secciones', 'IT', 'Versione italiana'
+        motto = 'Sigo al Papa y a la Iglesia para el SIR.<br>Estudio cómo la inteligencia artificial cambia el periodismo.'
+        alt_r, menu_lab, salta = 'Retrato de Riccardo Benotti', 'Menú', 'Ir al contenido'
+        pre = '' if home else '/es/'
     else:
         voci = [('filo', 'Thread of the Day'), ('books', 'Books'), ('writing', 'Writing and talks'),
                 ('research', 'Research'), ('profile', 'Profile'), ('contact', 'Contact')]
@@ -261,9 +275,15 @@ def nav(lang, home, switch):
         motto = 'I follow the Pope and the Church for SIR.<br>I study how artificial intelligence is changing journalism.'
         alt_r, menu_lab, salta = 'Portrait of Riccardo Benotti', 'Menu', 'Skip to content'
         pre = '' if home else '/en/'
-    li = ''.join(f'\n        <li><a class="link{" filo-link" if a == "filo" else ""}" href="{"/filo/" if (a == "filo" and not home and lang == "it") else "/en/filo/" if (a == "filo" and not home and lang == "en" and EN_MAP) else pre + "#" + a}">{t}</a></li>' for a, t in voci)
-    hl = 'en' if lang == 'it' else 'it'
-    lang_a = f'<a class="lang" href="{switch}" hreflang="{hl}" lang="{hl}" title="{sw_title}">{sw_lab}</a>'
+    li = ''.join(f'\n        <li><a class="link{" filo-link" if a == "filo" else ""}" href="{"/filo/" if (a == "filo" and not home and lang == "it") else "/en/filo/" if (a == "filo" and not home and lang == "en" and EN_MAP) else "/es/filo/" if (a == "filo" and not home and lang == "es") else pre + "#" + a}">{t}</a></li>' for a, t in voci)
+    # lingue: le altre versioni della stessa pagina (dagli hreflang di head), altrimenti il solo rimando indicato
+    altre = [(hl, hp) for hl, hp in LAST_ALT if hl in LINGUE and hl != lang]
+    if not altre:
+        altre = [('en' if lang == 'it' else 'it', switch)]
+    lang_a = ''.join(f'<a class="lang" href="{hp}" hreflang="{hl}" lang="{hl}" title="{LINGUE[hl][1]}">{LINGUE[hl][0]}</a>'
+                     for hl, hp in sorted(altre, key=lambda x: list(LINGUE).index(x[0])))
+    if len(altre) > 1:
+        lang_a = f'<span class="lingue">{lang_a}</span>'
     ritratto = (f'<img class="testata-foto" src="/img/ritratto-2026b-180.webp" srcset="/img/ritratto-2026b-180.webp 180w, /img/ritratto-2026b-360.webp 360w" sizes="(max-width: 760px) 3rem, 5.5rem" width="360" height="360" '
                 f'alt="{alt_r if home else ""}" decoding="async">')
     # in home il nome è l'H1 della pagina (solo il testo: il ritratto resta fuori dal titolo)
@@ -396,8 +416,17 @@ def ld_home():
     return {"@context": "https://schema.org", "@graph": g}
 
 
+LINGUE = {'it': ('IT', 'Versione italiana'), 'en': ('EN', 'English version'), 'es': ('ES', 'Versión en español')}
+LAST_ALT = []
+ES_ALT = {}
+ES_MAP = {}
+
+
 def contatto(lang):
     email = CFG.get('email')
+    if lang == 'es':
+        return (f'Para presentaciones, encuentros y colaboraciones: <a href="mailto:{email}">{email}</a>. También en <a href="{LINKEDIN}">LinkedIn</a>.' if email
+                else f'Para presentaciones, encuentros y colaboraciones se le puede escribir en <a href="{LINKEDIN}">LinkedIn</a>.')
     if lang == 'it':
         if email:
             return f'Per presentazioni, incontri e collaborazioni: <a href="mailto:{email}">{email}</a>. Anche su <a href="{LINKEDIN}">LinkedIn</a>.'
@@ -469,6 +498,8 @@ def main():
     oggi = datetime.date.today().isoformat()
     urls = []
     EN_MAP.clear(); EN_MAP.update(carica_en())
+    ES_MAP.clear(); ES_MAP.update(carica_es())
+    ES_ALT.clear(); ES_ALT.update(calcola_es_alt(puntate, ES_MAP))
 
     # Home IT
     body = (SRC / 'body_it.html').read_text().replace('{{FILO}}', home_items(puntate)).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('it')).replace('{{N_PUNTATE}}', str(len(puntate)))
@@ -491,6 +522,20 @@ def main():
     page += nav('en', True, '/') + '<main id="contenuto">' + body + '</main>' + footer('en') + COPY_JS + '</body>\n</html>\n'
     write('/en/', page); urls.append(('/en/', oggi))
 
+    # Home ES
+    punt_es0 = [puntata_es(x, ES_MAP[x['slug']]) for x in puntate if x['slug'] in ES_MAP]
+    if punt_es0:
+        body = (SRC / 'body_es.html').read_text()
+        body = (body.replace('{{FILO_ES}}', home_items_es(punt_es0)).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('es'))
+                .replace('{{N_PUNTATE}}', str(len(puntate))))
+        ld = {"@context": "https://schema.org", "@graph": [{**person_ld(), "jobTitle": "Jefe de sección",
+              "description": "Periodista y autor italiano, jefe de sección del SIR – Servizio Informazione Religiosa, la agencia de noticias de la Conferencia Episcopal Italiana, acreditado ante la Oficina de Prensa de la Santa Sede."}]}
+        page = head('es', 'Riccardo Benotti – Periodista y autor',
+                    'Riccardo Benotti, periodista y autor italiano, jefe de sección del SIR. Sigue al Papa y a la Santa Sede y estudia cómo la IA cambia el periodismo.',
+                    '/es/', alt=[('it', '/'), ('en', '/en/'), ('es', '/es/'), ('x-default', '/')], og_type='profile', jsonld=ld)
+        page += nav('es', True, '/') + '<main id="contenuto">' + body + '</main>' + footer('es') + COPY_JS + '</body>\n</html>\n'
+        write('/es/', page); urls.append(('/es/', oggi))
+
     EN_COPPIE.clear(); EN_COPPIE.update(coppie_en(EN_MAP))
     TEMI = calcola_temi(puntate)
     urls += archivio(puntate)
@@ -506,6 +551,10 @@ def main():
     urls += u_te
     fatte_en = {u for u, *_ in u_en + u_te}
     en_coppie.update({k: v for k, v in EN_COPPIE.items() if v in fatte_en})
+    u_es, punt_es = filo_es(puntate, ES_MAP, EN_MAP)
+    urls += u_es
+    fatte_es = {u for u, *_ in u_es} | ({'/es/'} if punt_es else set())
+    es_coppie = {k: v for k, v in ES_ALT.items() if v in fatte_es}
     urls += libri()
 
     # crediti delle immagini (licenza e acquisizione per i metadati immagine)
@@ -538,15 +587,16 @@ def main():
 
     # sitemap e robots
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+    it_di = {v: k for k, v in en_coppie.items()}
+    it_di.update({v: k for k, v in es_coppie.items()})
     for u, d, *img in urls:
         sm += f'  <url><loc>{SITE + u}</loc><lastmod>{d}</lastmod>'
         if img and img[0]:
             sm += f'<image:image><image:loc>{SITE}/img/{img[0]}</image:loc></image:image>'
-        if u in ('/', '/en/'):
-            sm += f'<xhtml:link rel="alternate" hreflang="it" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}/en/"/>'
-        elif u in en_coppie or u in en_coppie.values():
-            it_u = u if u in en_coppie else next(k for k, v in en_coppie.items() if v == u)
-            sm += f'<xhtml:link rel="alternate" hreflang="it" href="{SITE}{it_u}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}{en_coppie[it_u]}"/>'
+        it_u = '/' if u in ('/', '/en/', '/es/') else (u if (u in en_coppie or u in es_coppie) else it_di.get(u))
+        if it_u:
+            grp = [('it', it_u), ('en', '/en/' if it_u == '/' else en_coppie.get(it_u)), ('es', es_coppie.get(it_u))]
+            sm += ''.join(f'<xhtml:link rel="alternate" hreflang="{hl}" href="{SITE}{hp}"/>' for hl, hp in grp if hp)
         sm += '</url>\n'
     sm += '</urlset>\n'
     write('/sitemap.xml', sm)
@@ -583,6 +633,7 @@ EN_MAP = {}
 EN_COPPIE = {}
 exec((SRC / 'archivio.py').read_text())
 exec((SRC / 'filo_en.py').read_text())
+exec((SRC / 'filo_es.py').read_text())
 exec((SRC / 'temi.py').read_text())
 exec((SRC / 'viaggi.py').read_text())
 exec((SRC / 'cardinali.py').read_text())
