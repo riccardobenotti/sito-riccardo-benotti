@@ -35,3 +35,8 @@ jobs:
         env:
           INDEXNOW_TUTTE: ${{ inputs.tutte }}
         run: sleep 20 && python3 tools/indexnow.py
+      - name: Avvisa Google dei feed aggiornati (WebSub)
+        run: |
+          for f in filo/feed.xml en/filo/feed.xml es/filo/feed.xml; do
+            curl -s -o /dev/null -w "WebSub $f: %{http_code}\n" -d hub.mode=publish -d "hub.url=https://riccardobenotti.it/$f" https://pubsubhubbub.appspot.com/ || true
+          done

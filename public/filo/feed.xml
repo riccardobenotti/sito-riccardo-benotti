@@ -4,6 +4,7 @@
 <title>Leone, il filo del giorno</title>
 <link>https://riccardobenotti.it/filo/</link>
 <atom:link href="https://riccardobenotti.it/filo/feed.xml" rel="self" type="application/rss+xml"/>
+<atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
 <description>Ogni giorno, da dicembre 2025, una lettura delle notizie e degli appuntamenti di papa Leone XIV, tenuti insieme da un solo filo: udienze, viaggi, documenti, nomine, parole del Papa e della Santa Sede. La rubrica di Riccardo Benotti esce anche su LinkedIn.</description>
 <language>it</language>
 <copyright>Riccardo Benotti</copyright>

@@ -328,6 +328,7 @@ def archivio(puntate):
 <title>{SERIE}</title>
 <link>{SITE}/filo/</link>
 <atom:link href="{SITE}/filo/feed.xml" rel="self" type="application/rss+xml"/>
+<atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
 <description>{html.escape(INTRO)}</description>
 <language>it</language>
 <copyright>Riccardo Benotti</copyright>

@@ -313,6 +313,7 @@ def filo_es(puntate_it, ES, EN):
 <title>{SERIE_ES} (español)</title>
 <link>{SITE}/es/filo/</link>
 <atom:link href="{SITE}/es/filo/feed.xml" rel="self" type="application/rss+xml"/>
+<atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
 <description>{html.escape(INTRO_ES)}</description>
 <language>es</language>
 <copyright>Riccardo Benotti</copyright>

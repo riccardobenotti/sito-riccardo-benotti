@@ -4,6 +4,7 @@
 <title>León, el hilo del día (español)</title>
 <link>https://riccardobenotti.it/es/filo/</link>
 <atom:link href="https://riccardobenotti.it/es/filo/feed.xml" rel="self" type="application/rss+xml"/>
+<atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
 <description>Cada día, desde diciembre de 2025, una lectura de las noticias y de la agenda del papa León XIV, unidas por un solo hilo: audiencias, viajes, documentos, nombramientos, las palabras del Papa y de la Santa Sede. La columna la escribe Riccardo Benotti en italiano, donde se publica primero, y aparece aquí en una adaptación al español.</description>
 <language>es</language>
 <copyright>Riccardo Benotti</copyright>
