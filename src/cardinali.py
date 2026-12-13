@@ -118,8 +118,15 @@ def cardinali(puntate):
     graph = [{"@type": "CollectionPage", "@id": SITE + '/filo/concistori/', "url": SITE + '/filo/concistori/', "name": "I concistori di papa Leone XIV",
               "inLanguage": "it", "dateModified": agg, "isPartOf": {"@id": SITE + "/filo/"}, "about": LEONE_LD, "author": {"@id": SITE + "/#riccardo-benotti"},
               "mainEntity": {"@type": "ItemList", "numberOfItems": len(conc), "itemListElement": ev}}, bld]
-    _pagina('Concistori di papa Leone XIV: date, temi e nuovi cardinali',
-            taglia('I concistori di papa Leone XIV con date, temi e fonti ufficiali: ' + ', '.join(c['titolo'].lower().replace('concistoro ', '') for c in conc)
+    if annunciati and not creati:
+        a = annunciati[0]
+        tit_c = f'Concistori di Leone XIV: i {a["numero"]} nuovi cardinali del {data_it(a["inizio"])}'
+        desc_c = (f'Il {data_it(a["inizio"])} Leone XIV creerà {a["numero"]} nuovi cardinali: {", ".join(a["nomi"][:-1])} e {a["nomi"][-1]}. '
+                  'Date e fonti di ogni concistoro.')
+    else:
+        tit_c, desc_c = 'Concistori di papa Leone XIV: date, temi e nuovi cardinali', None
+    _pagina(tit_c,
+            taglia(desc_c, 158) if desc_c else taglia('I concistori di papa Leone XIV con date, temi e fonti ufficiali: ' + ', '.join(c['titolo'].lower().replace('concistoro ', '') for c in conc)
                    + ('. Finora nessuna creazione di nuovi cardinali.' if not creati and not annunciati else '.'), 158),
             '/filo/concistori/', body, graph, switch='/en/')
     urls.append(('/filo/concistori/', agg))
