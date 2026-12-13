@@ -98,6 +98,7 @@ dialog.fm-lb button{position:absolute;top:0.8rem;right:1rem;width:2.6rem;height:
 .fm-num .leg{display:flex;flex-wrap:wrap;gap:0.3rem 1.3rem;margin:0.6rem 0 0;padding:0;list-style:none;font-size:0.92rem;color:var(--band-soft)}
 .fm-num .leg i{display:inline-block;width:0.75rem;height:0.75rem;border-radius:2px;margin-right:0.4rem;vertical-align:-0.05rem}
 .fm-num .leg b{color:var(--band-ink)}
+.fm-num figcaption .fonte{display:block;margin-top:0.35rem;font-style:italic}
 .fm-num figcaption{margin-top:1.5rem;padding-top:0.8rem;border-top:1px solid rgba(243,241,236,.22);font-size:0.84rem;line-height:1.5;color:var(--band-soft)}
 @media (max-width:760px){
  .fm-num{width:100vw;border-radius:0;padding:1.8rem 1.25rem 1.3rem}
@@ -204,7 +205,7 @@ def _numeri(it):
             f'<p class="sotto">{html.escape(it["sotto"])}</p></div><dl>{celle}</dl></div>'
             f'<div class="testi"><h4>{html.escape(it["testi_titolo"])}<small>{html.escape(it["testi_sotto"])}</small></h4><div>'
             f'<div class="barra" role="img" aria-label="{html.escape(", ".join(f"{n} {v}" for n, v, _ in it["testi"]))}">{barra}</div><ul class="leg">{leg}</ul></div></div>'
-            f'<figcaption>{html.escape(it["nota"])}</figcaption></figure>')
+            f'<figcaption>{html.escape(it["nota"])}<span class="fonte">{html.escape(it["fonte"])}</span></figcaption></figure>')
 
 def _inserto(it, video_ld):
     t = it['tipo']

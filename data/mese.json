@@ -236,9 +236,10 @@
        "#7D8C99"
       ]
      ],
-     "nota": "Altri testi: catechesi, testi dell’Angelus, messaggi, videomessaggi, telegrammi, atti normativi e conferenze stampa. Le udienze sono le voci dell’elenco \"Le Udienze\" del Bollettino. Fonte: archivio del pontificato di Leone XIV curato dall’autore, con dati certificati sul Bollettino della Sala Stampa della Santa Sede e su vatican.va.",
+     "nota": "Altri testi: catechesi, testi dell’Angelus, messaggi, videomessaggi, telegrammi, atti normativi e conferenze stampa. Le udienze sono le voci dell’elenco \"Le Udienze\" del Bollettino.",
      "sotto": "Che cosa ha fatto il Papa a novembre, contato giorno per giorno sugli atti ufficiali.",
-     "testi_sotto": "pubblicati sul Bollettino e su vatican.va"
+     "testi_sotto": "pubblicati sul Bollettino e su vatican.va",
+     "fonte": "Fonte: archivio del pontificato di Leone XIV curato dall’autore, con dati certificati sul Bollettino della Sala Stampa della Santa Sede e su vatican.va."
     }
    ]
   ],
