@@ -186,6 +186,60 @@
     {
      "tipo": "grafico"
     }
+   ],
+   [
+    8,
+    {
+     "tipo": "numeri",
+     "titolo": "Trenta giorni in cifre",
+     "celle": [
+      [
+       12,
+       "giornate in viaggio, in tre Paesi"
+      ],
+      [
+       27,
+       "vescovi nominati, 12 per trasferimento"
+      ],
+      [
+       11,
+       "rinunce di vescovi accolte"
+      ],
+      [
+       47,
+       "udienze a persone e gruppi"
+      ],
+      [
+       3,
+       "udienze generali"
+      ],
+      [
+       5,
+       "Angelus"
+      ]
+     ],
+     "testi_titolo": "Cento testi",
+     "testi": [
+      [
+       "Discorsi",
+       45,
+       "#D2AE5C"
+      ],
+      [
+       "Omelie",
+       19,
+       "#A98E53"
+      ],
+      [
+       "Altri testi",
+       36,
+       "#7D8C99"
+      ]
+     ],
+     "nota": "Altri testi: catechesi, testi dell’Angelus, messaggi, videomessaggi, telegrammi, atti normativi e conferenze stampa. Le udienze sono le voci dell’elenco \"Le Udienze\" del Bollettino. Fonte: archivio del pontificato di Leone XIV curato dall’autore, con dati certificati sul Bollettino della Sala Stampa della Santa Sede e su vatican.va.",
+     "sotto": "Che cosa ha fatto il Papa a novembre, contato giorno per giorno sugli atti ufficiali.",
+     "testi_sotto": "pubblicati sul Bollettino e su vatican.va"
+    }
    ]
   ],
   "modificato": "2026-12-12T19:00:00+01:00",
