@@ -143,10 +143,12 @@ def meta_html(p):
 
 
 def fuoco(p):
-    """Punto di ritaglio per le anteprime 3:2. Campo "fuoco" in filo.json (es. "50% 20%");
+    """Punto di ritaglio per le anteprime 3:2. Campo "fuoco" in filo.json (es. "50% 20%"), "intera": true per non ritagliare;
     per le foto verticali, se manca, si tiene la parte alta, dove di solito c'è il volto."""
     if not p.get('foto'):
         return ''
+    if p.get('intera'):  # grafiche con testo (es. collage): nessun ritaglio, proporzioni originali
+        return ' style="aspect-ratio:auto;height:auto;object-fit:contain"'
     if p.get('fuoco'):
         return f' style="object-position:{p["fuoco"]}"'
     from PIL import Image

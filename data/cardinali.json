@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-11",
+ "aggiornato": "2026-12-13",
  "morti_2026": [
   {
    "nome": "Polycarp Pengo",
@@ -112,6 +112,33 @@
   ]
  ],
  "concistori": [
+  {
+   "slug": "febbraio-2027",
+   "titolo": "Concistoro del 22 febbraio 2027 per la creazione di nuovi cardinali",
+   "tipo": "per la creazione di nuovi cardinali",
+   "inizio": "2027-02-22",
+   "fine": "2027-02-22",
+   "annunciato": true,
+   "annuncio": "2026-12-13",
+   "numero": "sette",
+   "testo": [
+    "All’Angelus del 13 dicembre 2026 Leone XIV ha annunciato che il 22 febbraio 2027, nel primo giorno del concistoro già convocato, procederà alla creazione di sette nuovi membri del Collegio cardinalizio.",
+    "Sono mons. Filippo Iannone, carmelitano, prefetto del Dicastero per i Vescovi, e gli arcivescovi Laurent Ulrich (Parigi), José Manuel Imbamba (Saurimo, Angola), Charles Phillip Richard Moth (Westminster), Dražen Kutleša (Zagabria), Ronald Aldon Hicks (New York) e Tesfaye Tadesse Gebresilasie, comboniano (Addis Abeba)."
+   ],
+   "puntate": [
+    "2026-12-13"
+   ],
+   "fonti": [
+    [
+     "Sala Stampa della Santa Sede, Bollettino n. 1017: Annuncio di Concistoro il 22 febbraio per la creazione di nuovi Cardinali",
+     "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/13/1017/01877.html"
+    ],
+    [
+     "Santa Sede, Angelus, 13 dicembre 2026",
+     "https://www.vatican.va/content/leo-xiv/it/angelus/2026/documents/20261213-angelus.html"
+    ]
+   ]
+  },
   {
    "slug": "giugno-2026",
    "titolo": "Concistoro straordinario del 26 e 27 giugno 2026",
