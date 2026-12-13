@@ -81,7 +81,22 @@ dialog.fm-lb figure{margin:0;height:100%;display:grid;grid-template-rows:1fr aut
 dialog.fm-lb img{max-width:100%;max-height:100%;object-fit:contain}
 dialog.fm-lb figcaption{max-width:50rem;font-size:0.95rem;padding:0.8rem 0 0;text-align:center}
 dialog.fm-lb button{position:absolute;top:0.8rem;right:1rem;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid #888;background:none;color:#fff;font-size:1.4rem;cursor:pointer}
+.fm-num{margin:2.8rem 0;padding:1.4rem 1.5rem 1.2rem;background:var(--paper-alt);border-top:3px solid var(--oro);border-radius:0 0 4px 4px;font-size:1rem;line-height:1.45}
+.fm-num .occhiello{display:block;font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--oro);margin:0 0 0.4rem}
+.fm-num h3{font-family:var(--display);font-weight:600;font-size:1.3rem;margin:0 0 1rem}
+.fm-num dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem 1.4rem;margin:0}
+.fm-num dl div{border-top:1px solid var(--rule);padding-top:0.55rem}
+.fm-num dt{font-family:var(--display);font-size:2.1rem;line-height:1;font-weight:600;color:var(--ink);font-variant-numeric:lining-nums}
+.fm-num dd{margin:0.3rem 0 0;font-size:0.92rem;color:var(--ink-soft)}
+.fm-num h4{font-family:var(--body);font-size:0.95rem;font-weight:700;margin:1.6rem 0 0.6rem}
+.fm-num .barra{display:flex;height:1.6rem;border-radius:2px;overflow:hidden;gap:2px}
+.fm-num .barra span{display:block}
+.fm-num .leg{display:flex;flex-wrap:wrap;gap:0.3rem 1.2rem;margin:0.55rem 0 0;padding:0;list-style:none;font-size:0.92rem}
+.fm-num .leg i{display:inline-block;width:0.75rem;height:0.75rem;border-radius:2px;margin-right:0.4rem;vertical-align:-0.05rem}
+.fm-num figcaption{margin-top:1rem;padding-top:0.7rem;border-top:1px solid var(--rule);font-size:0.85rem;line-height:1.45;color:var(--ink-soft)}
 @media (max-width:760px){
+ .fm-num{padding:1.1rem 1rem 1rem;margin-left:-0.25rem;margin-right:-0.25rem}
+ .fm-num dl{grid-template-columns:repeat(2,minmax(0,1fr))}
  .fm-graf{padding:1.1rem 1rem 1rem;margin-left:-0.25rem;margin-right:-0.25rem}
  .fm-hero img{height:52vh}
  .fm-corpo{font-size:1.07rem}
@@ -174,6 +189,17 @@ def _grafico():
             f'<figcaption>Fonte: dati diffusi dalla Sala Stampa della Santa Sede alla vigilia del viaggio (<a href="/filo/2026-11-03/">puntata del 3 novembre</a>).</figcaption></figure>')
 
 
+def _numeri(it):
+    celle = ''.join(f'<div><dt>{n}</dt><dd>{html.escape(t)}</dd></div>' for n, t in it['celle'])
+    tot = sum(v for _, v, _ in it['testi'])
+    barra = ''.join(f'<span style="flex:{v} 1 0;background:{c}"></span>' for _, v, c in it['testi'])
+    leg = ''.join(f'<li><i style="background:{c}"></i>{html.escape(n)} <b>{v}</b></li>' for n, v, c in it['testi'])
+    return (f'<figure class="fm-num" role="group" aria-label="Box: {html.escape(it["titolo"])}"><span class="occhiello">I numeri</span><h3>{html.escape(it["titolo"])}</h3>'
+            f'<dl>{celle}</dl><h4>{html.escape(it["testi_titolo"])}</h4>'
+            f'<div class="barra" role="img" aria-label="{html.escape(", ".join(f"{n} {v}" for n, v, _ in it["testi"]))}">{barra}</div><ul class="leg">{leg}</ul>'
+            f'<figcaption>{html.escape(it["nota"])}</figcaption></figure>')
+
+
 def _inserto(it, video_ld):
     t = it['tipo']
     if t == 'citazione':
@@ -202,6 +228,8 @@ def _inserto(it, video_ld):
                 f'<figcaption>Video Vatican News, {data_it(it["data"])}. Si carica da YouTube solo al clic. <a href="https://www.youtube.com/watch?v={vid}">Apri su YouTube</a></figcaption></figure>')
     if t == 'grafico':
         return _grafico()
+    if t == 'numeri':
+        return _numeri(it)
     return ''
 
 
