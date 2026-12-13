@@ -18,7 +18,111 @@
    ]
   ],
   "nota": "Las citas siguen el texto oficial en español publicado por la Santa Sede. El llamamiento por Latinoamérica y el Caribe fue pronunciado en español.",
-  "sintesi": "En el Ángelus del domingo Gaudete, León XIV anuncia siete nuevos cardenales, que creará el 22 de febrero: el prefecto del Dicasterio para los Obispos, Mons. Iannone, y los arzobispos de París, Westminster, Nueva York, Zagreb, Saurimo y Adís Abeba. Antes, la alegría cristiana como una rendija de luz que vence a la noche."
+  "sintesi": "En el Ángelus del domingo Gaudete, León XIV anuncia siete nuevos cardenales, que creará el 22 de febrero: el prefecto del Dicasterio para los Obispos, Mons. Iannone, y los arzobispos de París, Westminster, Nueva York, Zagreb, Saurimo y Adís Abeba. Antes, la alegría cristiana como una rendija de luz que vence a la noche.",
+  "profili": {
+   "titolo": "Los siete nuevos cardenales",
+   "intro": "Cuatro europeos, entre ellos un italiano de la Curia, dos africanos y un estadounidense. Todos tienen menos de ochenta años: desde el 22 de febrero serán cardenales electores.",
+   "voci": [
+    {
+     "id": "iannone",
+     "nome": "Filippo Iannone",
+     "ruolo": "Prefecto del Dicasterio para los Obispos",
+     "testo": "Napolitano y carmelita, cumple hoy sesenta y nueve años. Canonista, doctor in utroque iure y abogado rotal, fue obispo auxiliar de Nápoles desde 2001, obispo de Sora-Aquino-Pontecorvo desde 2009 y vicegerente de Roma desde 2012. Desde 2018 dirigió los Textos Legislativos. En septiembre de 2025 León XIV le confió el Dicasterio para los Obispos, que Robert Prevost había dirigido hasta su elección, y la Pontificia Comisión para América Latina.",
+     "qid": "Q1413910"
+    },
+    {
+     "id": "ulrich",
+     "nome": "Laurent Ulrich",
+     "ruolo": "Arzobispo de París",
+     "testo": "Nacido en Dijon en 1951, tiene setenta y cinco años y es sacerdote desde 1979. Arzobispo de Chambéry desde 2000 y de Lille desde 2008, en 2022 Francisco lo llamó a París. Es el arzobispo que en diciembre de 2024 reabrió Notre-Dame, cinco años después del incendio.",
+     "qid": "Q734875"
+    },
+    {
+     "id": "imbamba",
+     "nome": "José Manuel Imbamba",
+     "ruolo": "Arzobispo de Saurimo (Angola)",
+     "testo": "Nacido en 1965 en Boma, en la provincia de Moxico, tiene sesenta y un años y es sacerdote desde 1991. Obispo de Dundo desde 2008, en 2011 se convirtió en el primer arzobispo de Saurimo, cuando Benedicto XVI elevó la diócesis a sede metropolitana. Desde 2021 preside la Conferencia Episcopal de Angola y Santo Tomé: guía a los obispos del país que León XIV visitó en abril de 2026.",
+     "qid": "Q1709402"
+    },
+    {
+     "id": "moth",
+     "nome": "Charles Phillip Richard Moth",
+     "ruolo": "Arzobispo de Westminster",
+     "testo": "Nacido en 1958 en Chingola, Zambia, tiene sesenta y ocho años. Estudió en Kent y es sacerdote desde 1982 de la arquidiócesis de Southwark, de la que fue vicario general. Canonista formado en Ottawa, desde 2009 fue ordinario militar para Gran Bretaña y desde 2015 obispo de Arundel and Brighton. Arzobispo de Westminster desde diciembre de 2025, es el sucesor del cardenal Vincent Nichols.",
+     "qid": "Q1065780"
+    },
+    {
+     "id": "kutlesa",
+     "nome": "Dražen Kutleša",
+     "ruolo": "Arzobispo de Zagreb",
+     "testo": "Nacido en 1968 en Tomislavgrad, Bosnia y Herzegovina, tiene cincuenta y ocho años, es sacerdote desde 1993 y doctor en Derecho Canónico por la Urbaniana. Obispo en Poreč y Pula desde 2011 y después arzobispo de Split-Makarska, en 2023 sucedió al cardenal Josip Bozanić en Zagreb. En 2022 fue elegido presidente de la Conferencia Episcopal Croata. León XIV visitará Croacia en mayo de 2027.",
+     "qid": "Q1256070"
+    },
+    {
+     "id": "hicks",
+     "nome": "Ronald Aldon Hicks",
+     "ruolo": "Arzobispo de Nueva York",
+     "testo": "Nacido en 1967, tiene cincuenta y nueve años y es sacerdote de Chicago desde 1994. De 2005 a 2009 dirigió en México y El Salvador Nuestros Pequeños Hermanos, la obra que acoge a niños huérfanos y abandonados, y después fue vicario general de la arquidiócesis. Obispo auxiliar de Chicago desde 2018 y obispo de Joliet desde 2020, es arzobispo de Nueva York desde diciembre de 2025, sucesor del cardenal Timothy Dolan.",
+     "qid": "Q55354120"
+    },
+    {
+     "id": "tesfaye",
+     "nome": "Tesfaye Tadesse Gebresilasie",
+     "ruolo": "Arzobispo de Adís Abeba (Etiopía)",
+     "testo": "Nacido en Harar en 1969, tiene cincuenta y siete años. Entró en los Combonianos en 1986 y es sacerdote desde 1995. Licenciado en estudios islámicos, fue párroco en Omdurmán, Sudán, después provincial en Etiopía y, de 2015 a 2024, superior general de los Combonianos. Obispo auxiliar de Adís Abeba desde 2024, en junio de 2026 sucedió al cardenal Berhaneyesus Demerew Souraphiel al frente de la archieparquía, sede metropolitana de la Iglesia católica etíope.",
+     "qid": "Q105710294"
+    }
+   ],
+   "fonti_titolo": "Fuentes de los perfiles",
+   "fonti": [
+    [
+     "Sala Stampa della Santa Sede, Bollettino n. 60 del 31 gennaio 2012: curriculum di mons. Filippo Iannone",
+     "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2012/01/31/0060/00130.html"
+    ],
+    [
+     "Sala Stampa della Santa Sede, Bollettino n. 674 del 26 settembre 2025: Iannone prefetto del Dicastero per i Vescovi",
+     "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2025/09/26/0674/01198.html"
+    ],
+    [
+     "Sala Stampa della Santa Sede, Bollettino n. 293 del 26 aprile 2022: Ulrich arcivescovo di Parigi",
+     "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/04/26/0293/00621.html"
+    ],
+    [
+     "Sala Stampa della Santa Sede, Bollettino n. 209 del 12 aprile 2011: Imbamba primo arcivescovo di Saurimo",
+     "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2011/04/12/0209/00525.html"
+    ],
+    [
+     "Sala Stampa della Santa Sede, Bollettino n. 1001 del 19 dicembre 2025: Moth arcivescovo di Westminster",
+     "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2025/12/19/1001/01817.html"
+    ],
+    [
+     "Sala Stampa della Santa Sede, Bollettino n. 277 del 15 aprile 2023: Kutleša arcivescovo di Zagabria",
+     "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2023/04/15/0277/00597.html"
+    ],
+    [
+     "Sala Stampa della Santa Sede, Bollettino n. 999 del 18 dicembre 2025: Hicks arcivescovo di New York",
+     "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2025/12/18/0999/01813.html"
+    ],
+    [
+     "Sala Stampa della Santa Sede, Bollettino n. 863 del 6 novembre 2024: curriculum di Tesfaye Tadesse Gebresilasie",
+     "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2024/11/06/0863/01727.html"
+    ],
+    [
+     "Sala Stampa della Santa Sede, Bollettino n. 510 del 12 giugno 2026: Tesfaye arcivescovo di Addis Abeba",
+     "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/06/12/0510/00971.html"
+    ],
+    [
+     "Dnevnik.hr, 15 aprile 2023: biografia di mons. Dražen Kutleša",
+     "https://dnevnik.hr/vijesti/hrvatska/tko-je-novi-zagrebacki-nadbiskup-zivotopis-mons-drazena-kutlese---776775.html"
+    ],
+    [
+     "Ver Angola, ottobre 2021: Imbamba eletto presidente della Conferenza episcopale",
+     "https://www.verangola.net/va/pt/102021/Sociedade/27643/Arcebispo-Jos%C3%A9-Manuel-Imbamba-eleito-presidente-da-confer%C3%AAncia-dos-bispos-cat%C3%B3licos-angolanos.htm"
+    ]
+   ]
+  },
+  "aggiornato": "2026-12-13",
+  "modificato": "2026-12-13T15:15:00+01:00"
  },
  {
   "slug": "2026-12-12",

@@ -55,7 +55,7 @@ def puntata_es(p, e):
     plain = [html.unescape(re.sub(r'<[^>]+>', '', h)) for h in paras_html]
     desc = typo(e['sintesi']) if e.get('sintesi') else plain[0]
     return {**p, 'titolo_html': html.escape(titolo_txt, quote=False), 'titolo_txt': titolo_txt, 'paras': paras_html,
-            'sommario': plain[0], 'descrizione': taglia(desc, 158), 'fonti': e['fonti'], 'sintesi': e.get('sintesi'), 'aggiornato': e.get('aggiornato'),
+            'sommario': plain[0], 'descrizione': taglia(desc, 158), 'fonti': e['fonti'], 'sintesi': e.get('sintesi'), 'aggiornato': e.get('aggiornato'), 'modificato': e.get('modificato'), 'profili': e.get('profili'),
             'nota': e.get('nota', ''), 'seo': e.get('seo'), 'url_it': p['url'], 'url': f'/es/filo/{p["slug"]}/',
             'parole': len(re.sub(r'<[^>]+>', ' ', ' '.join(paras_html)).split())}
 
@@ -235,7 +235,7 @@ def filo_es(puntate_it, ES, EN):
             fig = f'<figure class="foto-grande"><img src="/img/filo/{p["foto"]}"{srcset} width="{w}" height="{h}" alt="{alt_img}" fetchpriority="high">{cap}</figure>'
         bric, bld = _briciole([('Inicio', '/es/'), (SERIE_ES, '/es/filo/'), (taglia(p['titolo_txt'], 60), None)], 'Ruta de navegación')
         nota = NOTA_BASE_ES.format(it=p['url_it']) + (' ' + p['nota'] if p.get('nota') else '')
-        modificato = (p['aggiornato'] + 'T12:00:00+01:00') if p.get('aggiornato') else p['pubblicato']
+        modificato = p.get('modificato') or ((p['aggiornato'] + 'T12:00:00+01:00') if p.get('aggiornato') else p['pubblicato'])
         dek = (f'<p class="in-breve" style="font-family:var(--display);font-size:1.2rem;line-height:1.45;color:var(--ink-soft);margin:-0.5rem 0 1.3rem;max-width:40em">'
                f'{html.escape(typo(p["sintesi"]), quote=False)}</p>\n        ') if p.get('sintesi') else ''
         en_url = f'/en/filo/{p["slug"]}/' if p['slug'] in EN else None
@@ -251,7 +251,7 @@ def filo_es(puntate_it, ES, EN):
       </header>
       {fig}
       <div class="testo">{"".join(p["paras"])}</div>
-      <div class="filo-chiusa">{CHIUSA}</div>
+      <div class="filo-chiusa">{CHIUSA}</div>{profili_html(p.get("profili"))}
       <p class="nota-trad">{nota}</p>
       {_fonti_es(p)}
       <div class="meta puntata-meta"><a href="{p["url_it"]}" hreflang="it" lang="it">Leer el original italiano</a>{en_link}<a href="{p["linkedin"]}">La publicación en LinkedIn (en italiano)</a><a href="/es/filo/">Todas las entregas en español</a></div>
@@ -272,6 +272,8 @@ def filo_es(puntate_it, ES, EN):
                "keywords": "Papa León XIV, León XIV, Santa Sede, Vaticano, " + SERIE_ES + ", " + data_es(p['data'])}
         if p.get('paese'):
             art["contentLocation"] = {"@type": "Country", "name": PAISES[p['paese']], "sameAs": "https://www.wikidata.org/wiki/" + PAESI[p['paese']][2]}
+        if p.get('profili'):
+            art["mentions"] = profili_ld(p['profili'])
         if p.get('fonti'):
             art["isBasedOn"] = [{"@type": "WebPage", "name": t, "url": u, "publisher": {"@type": "Organization", "name": _editore(u)}} for t, u in p['fonti']]
         if p.get('foto'):

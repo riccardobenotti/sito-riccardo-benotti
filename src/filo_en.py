@@ -40,7 +40,7 @@ def puntata_en(p, e):
             break
         desc += ' ' + altro
     return {**p, 'titolo_html': html.escape(titolo_txt, quote=False), 'titolo_txt': titolo_txt, 'paras': paras_html,
-            'sommario': plain[0], 'descrizione': taglia(desc, 158), 'fonti': e['fonti'], 'sintesi': e.get('sintesi'), 'aggiornato': e.get('aggiornato'),
+            'sommario': plain[0], 'descrizione': taglia(desc, 158), 'fonti': e['fonti'], 'sintesi': e.get('sintesi'), 'aggiornato': e.get('aggiornato'), 'modificato': e.get('modificato'), 'profili': e.get('profili'),
             'nota': e.get('nota', ''), 'seo': e.get('seo'), 'url_it': p['url'], 'url': f'/en/filo/{p["slug"]}/',
             'parole': len(re.sub(r'<[^>]+>', ' ', ' '.join(paras_html)).split())}
 
@@ -220,7 +220,7 @@ def filo_en(puntate_it, EN):
         bric, bld = _briciole([('Home', '/en/'), (SERIE_EN, '/en/filo/'), (taglia(p['titolo_txt'], 60), None)], 'Breadcrumb')
         nota = NOTA_BASE.format(it=p['url_it']) + (' ' + p['nota'] if p.get('nota') else '')
         # summary written for the site, shown under the headline (inline style, so the shared stylesheet stays the same)
-        modificato = (p['aggiornato'] + 'T12:00:00+01:00') if p.get('aggiornato') else p['pubblicato']
+        modificato = p.get('modificato') or ((p['aggiornato'] + 'T12:00:00+01:00') if p.get('aggiornato') else p['pubblicato'])
         dek = (f'<p class="in-breve" style="font-family:var(--display);font-size:1.2rem;line-height:1.45;color:var(--ink-soft);margin:-0.5rem 0 1.3rem;max-width:40em">'
                f'{html.escape(typo(p["sintesi"]), quote=False)}</p>\n        ') if p.get('sintesi') else ''
         body = f'''<div class="wrap">
@@ -234,7 +234,7 @@ def filo_en(puntate_it, EN):
       </header>
       {fig}
       <div class="testo">{"".join(p["paras"])}</div>
-      <div class="filo-chiusa">{CHIUSA}</div>
+      <div class="filo-chiusa">{CHIUSA}</div>{profili_html(p.get("profili"))}
       <p class="nota-trad">{nota}</p>
       {_fonti_en(p)}
       {temi_chip_en(p)}
@@ -256,6 +256,8 @@ def filo_en(puntate_it, EN):
                "keywords": "Pope Leo XIV, Leo XIV, Holy See, Vatican, " + SERIE_EN + ", " + data_en(p['data'])}
         if p.get('paese'):
             art["contentLocation"] = {"@type": "Country", "name": PAESI[p['paese']][1], "sameAs": "https://www.wikidata.org/wiki/" + PAESI[p['paese']][2]}
+        if p.get('profili'):
+            art["mentions"] = profili_ld(p['profili'])
         if p.get('fonti'):
             art["isBasedOn"] = [{"@type": "WebPage", "name": t, "url": u, "publisher": {"@type": "Organization", "name": _editore(u)}} for t, u in p['fonti']]
         if p.get('foto'):
