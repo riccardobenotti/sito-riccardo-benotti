@@ -35,12 +35,14 @@ def puntata_en(p, e):
     paras_html = [f'<p>{_md(x)}</p>' for x in paras]
     plain = [html.unescape(re.sub(r'<[^>]+>', '', h)) for h in paras_html]
     desc = typo(e['sintesi']) if e.get('sintesi') else plain[0]
+    if e.get('descrizione_seo'):
+        desc = e['descrizione_seo']
     for altro in plain[1:]:
         if len(desc) >= 140:
             break
         desc += ' ' + altro
     return {**p, 'titolo_html': html.escape(titolo_txt, quote=False), 'titolo_txt': titolo_txt, 'paras': paras_html,
-            'sommario': plain[0], 'descrizione': taglia(desc, 158), 'fonti': e['fonti'], 'sintesi': e.get('sintesi'), 'aggiornato': e.get('aggiornato'), 'modificato': e.get('modificato'), 'profili': e.get('profili'),
+            'sommario': plain[0], 'descrizione': taglia(desc, 158), 'fonti': e['fonti'], 'sintesi': e.get('sintesi'), 'aggiornato': e.get('aggiornato'), 'modificato': e.get('modificato'), 'profili': e.get('profili'), 'parole_chiave': e.get('parole_chiave'),
             'nota': e.get('nota', ''), 'seo': e.get('seo'), 'url_it': p['url'], 'url': f'/en/filo/{p["slug"]}/',
             'parole': len(re.sub(r'<[^>]+>', ' ', ' '.join(paras_html)).split())}
 
@@ -253,7 +255,7 @@ def filo_en(puntate_it, EN):
                "author": {"@type": "Person", "@id": SITE + "/#riccardo-benotti", "name": "Riccardo Benotti", "url": SITE + "/en/"},
                "publisher": {"@id": SITE + "/#riccardo-benotti"},
                "isPartOf": {"@id": SITE + "/en/filo/#serie"}, "about": LEONE_LD_EN,
-               "keywords": "Pope Leo XIV, Leo XIV, Holy See, Vatican, " + SERIE_EN + ", " + data_en(p['data'])}
+               "keywords": "Pope Leo XIV, Leo XIV, Holy See, Vatican, " + SERIE_EN + ", " + data_en(p['data']) + (", " + p['parole_chiave'] if p.get('parole_chiave') else '')}
         if p.get('paese'):
             art["contentLocation"] = {"@type": "Country", "name": PAESI[p['paese']][1], "sameAs": "https://www.wikidata.org/wiki/" + PAESI[p['paese']][2]}
         if p.get('profili'):

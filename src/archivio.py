@@ -64,6 +64,8 @@ def titolo_seo(p):
     """Titolo per i motori di ricerca, entro ~70 caratteri: nome e data in testa, poi l'inizio del titolo (tagliato a un confine naturale). Il titolo intero resta nell'H1."""
     t = p['titolo_txt']
     pre = f'Papa Leone XIV, {data_it(p["data"])}: '
+    if p.get('seo'):
+        return pre + p['seo']
     cap = max(82 - len(pre), 30)
     frasi = re.split(r'(?<=[.!?”"])(?<![Mm]ons\.)(?<![Cc]ard\.)\s+(?=[A-ZÀ-Ý“"])', t)
     prima = frasi[0].rstrip('.')
@@ -280,7 +282,7 @@ def archivio(puntate):
                "author": {"@type": "Person", "@id": SITE + "/#riccardo-benotti", "name": "Riccardo Benotti", "url": SITE + "/"},
                "publisher": {"@id": SITE + "/#riccardo-benotti"},
                "isPartOf": {"@id": SITE + "/filo/#serie"}, "about": LEONE_LD,
-               "keywords": "Leone XIV, papa Leone XIV, Santa Sede, " + SERIE + ", " + data_it(p['data']),
+               "keywords": "Leone XIV, papa Leone XIV, Santa Sede, " + SERIE + ", " + data_it(p['data']) + (", " + p['parole_chiave'] if p.get('parole_chiave') else ''),
                **({"sameAs": p['linkedin']} if p.get('urn') else {})}
         if p.get('paese'):
             art["contentLocation"] = {"@type": "Country", "name": PAESI[p['paese']][0], "sameAs": "https://www.wikidata.org/wiki/" + PAESI[p['paese']][2]}

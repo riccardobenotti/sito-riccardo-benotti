@@ -116,6 +116,8 @@ def puntata(p):
     plain = html.unescape(re.sub(r'<[^>]+>', '', paras_html[0])) if paras_html else ''
     # descrizione per i motori di ricerca: l'attacco della puntata, completato con il primo tema se è troppo breve
     desc = typo(p['sintesi']) if p.get('sintesi') else plain
+    if p.get('descrizione_seo'):  # descrizione scritta apposta per i motori (es. con i nomi delle persone)
+        desc = p['descrizione_seo']
     for altro in paras_html[1:]:
         if len(desc) >= 140:
             break
