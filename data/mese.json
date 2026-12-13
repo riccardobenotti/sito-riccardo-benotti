@@ -218,25 +218,27 @@
        "Angelus"
       ]
      ],
-     "testi_titolo": "Cento testi pubblicati",
+     "testi_titolo": "Cento testi",
      "testi": [
       [
        "Discorsi",
        45,
-       "var(--oro)"
+       "#D2AE5C"
       ],
       [
        "Omelie",
        19,
-       "color-mix(in srgb, var(--oro) 55%, var(--paper))"
+       "#A98E53"
       ],
       [
        "Altri testi",
        36,
-       "color-mix(in srgb, var(--ink-soft) 35%, var(--paper))"
+       "#7D8C99"
       ]
      ],
-     "nota": "Altri testi: catechesi, testi dell’Angelus, messaggi, videomessaggi, telegrammi, atti normativi e conferenze stampa. Le udienze sono le voci dell’elenco \"Le Udienze\" del Bollettino. Fonte: archivio del pontificato di Leone XIV curato dall’autore, con dati certificati sul Bollettino della Sala Stampa della Santa Sede e su vatican.va."
+     "nota": "Altri testi: catechesi, testi dell’Angelus, messaggi, videomessaggi, telegrammi, atti normativi e conferenze stampa. Le udienze sono le voci dell’elenco \"Le Udienze\" del Bollettino. Fonte: archivio del pontificato di Leone XIV curato dall’autore, con dati certificati sul Bollettino della Sala Stampa della Santa Sede e su vatican.va.",
+     "sotto": "Che cosa ha fatto il Papa a novembre, contato giorno per giorno sugli atti ufficiali.",
+     "testi_sotto": "pubblicati sul Bollettino e su vatican.va"
     }
    ]
   ],

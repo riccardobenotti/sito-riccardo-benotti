@@ -81,22 +81,29 @@ dialog.fm-lb figure{margin:0;height:100%;display:grid;grid-template-rows:1fr aut
 dialog.fm-lb img{max-width:100%;max-height:100%;object-fit:contain}
 dialog.fm-lb figcaption{max-width:50rem;font-size:0.95rem;padding:0.8rem 0 0;text-align:center}
 dialog.fm-lb button{position:absolute;top:0.8rem;right:1rem;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid #888;background:none;color:#fff;font-size:1.4rem;cursor:pointer}
-.fm-num{margin:2.8rem 0;padding:1.4rem 1.5rem 1.2rem;background:var(--paper-alt);border-top:3px solid var(--oro);border-radius:0 0 4px 4px;font-size:1rem;line-height:1.45}
-.fm-num .occhiello{display:block;font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--oro);margin:0 0 0.4rem}
-.fm-num h3{font-family:var(--display);font-weight:600;font-size:1.3rem;margin:0 0 1rem}
-.fm-num dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem 1.4rem;margin:0}
-.fm-num dl div{border-top:1px solid var(--rule);padding-top:0.55rem}
-.fm-num dt{font-family:var(--display);font-size:2.1rem;line-height:1;font-weight:600;color:var(--ink);font-variant-numeric:lining-nums}
-.fm-num dd{margin:0.3rem 0 0;font-size:0.92rem;color:var(--ink-soft)}
-.fm-num h4{font-family:var(--body);font-size:0.95rem;font-weight:700;margin:1.6rem 0 0.6rem}
-.fm-num .barra{display:flex;height:1.6rem;border-radius:2px;overflow:hidden;gap:2px}
-.fm-num .barra span{display:block}
-.fm-num .leg{display:flex;flex-wrap:wrap;gap:0.3rem 1.2rem;margin:0.55rem 0 0;padding:0;list-style:none;font-size:0.92rem}
+.fm-num{--o:#D2AE5C;width:min(100vw - 2rem,64rem);margin:3.4rem 0 3.4rem 50%;transform:translateX(-50%);padding:2.2rem 2.4rem 1.6rem;background:var(--band);color:var(--band-ink);border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);font-size:1rem;line-height:1.45}
+.fm-num .testa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.4rem 2.8rem}
+.fm-num .occhiello{display:block;font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--o);margin:0 0 0.6rem}
+.fm-num h3{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.15;margin:0 0 0.8rem;color:var(--band-ink)}
+.fm-num .sotto{margin:0;color:var(--band-soft);font-size:0.98rem}
+.fm-num dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 1.8rem;margin:0}
+.fm-num dl div{border-top:1px solid rgba(243,241,236,.22);padding-top:0.7rem}
+.fm-num dt{font-family:var(--display);font-size:clamp(2.4rem,4.6vw,3.3rem);line-height:0.95;font-weight:600;color:var(--o);font-variant-numeric:lining-nums}
+.fm-num dd{margin:0.45rem 0 0;font-size:0.93rem;color:var(--band-ink)}
+.fm-num .testi{margin:2.2rem 0 0;padding-top:1.3rem;border-top:1px solid rgba(243,241,236,.22);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0.8rem 2.8rem;align-items:center}
+.fm-num h4{font-family:var(--display);font-size:1.25rem;font-weight:600;margin:0;color:var(--band-ink)}
+.fm-num h4 small{display:block;font-family:var(--body);font-size:0.85rem;font-weight:400;color:var(--band-soft);margin-top:0.2rem}
+.fm-num .barra{display:flex;height:2.1rem;gap:3px}
+.fm-num .barra span{display:flex;align-items:center;padding-left:0.55rem;font-weight:700;font-size:0.95rem;color:#17283A;border-radius:2px;white-space:nowrap;overflow:hidden}
+.fm-num .leg{display:flex;flex-wrap:wrap;gap:0.3rem 1.3rem;margin:0.6rem 0 0;padding:0;list-style:none;font-size:0.92rem;color:var(--band-soft)}
 .fm-num .leg i{display:inline-block;width:0.75rem;height:0.75rem;border-radius:2px;margin-right:0.4rem;vertical-align:-0.05rem}
-.fm-num figcaption{margin-top:1rem;padding-top:0.7rem;border-top:1px solid var(--rule);font-size:0.85rem;line-height:1.45;color:var(--ink-soft)}
+.fm-num .leg b{color:var(--band-ink)}
+.fm-num figcaption{margin-top:1.5rem;padding-top:0.8rem;border-top:1px solid rgba(243,241,236,.22);font-size:0.84rem;line-height:1.5;color:var(--band-soft)}
 @media (max-width:760px){
- .fm-num{padding:1.1rem 1rem 1rem;margin-left:-0.25rem;margin-right:-0.25rem}
- .fm-num dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fm-num{width:100vw;border-radius:0;padding:1.8rem 1.25rem 1.3rem}
+ .fm-num .testa,.fm-num .testi{grid-template-columns:1fr}
+ .fm-num dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem 1.2rem}
+ .fm-num .testi{gap:0.7rem}
  .fm-graf{padding:1.1rem 1rem 1rem;margin-left:-0.25rem;margin-right:-0.25rem}
  .fm-hero img{height:52vh}
  .fm-corpo{font-size:1.07rem}
@@ -191,14 +198,13 @@ def _grafico():
 
 def _numeri(it):
     celle = ''.join(f'<div><dt>{n}</dt><dd>{html.escape(t)}</dd></div>' for n, t in it['celle'])
-    tot = sum(v for _, v, _ in it['testi'])
     barra = ''.join(f'<span style="flex:{v} 1 0;background:{c}"></span>' for _, v, c in it['testi'])
     leg = ''.join(f'<li><i style="background:{c}"></i>{html.escape(n)} <b>{v}</b></li>' for n, v, c in it['testi'])
-    return (f'<figure class="fm-num" role="group" aria-label="Box: {html.escape(it["titolo"])}"><span class="occhiello">I numeri</span><h3>{html.escape(it["titolo"])}</h3>'
-            f'<dl>{celle}</dl><h4>{html.escape(it["testi_titolo"])}</h4>'
-            f'<div class="barra" role="img" aria-label="{html.escape(", ".join(f"{n} {v}" for n, v, _ in it["testi"]))}">{barra}</div><ul class="leg">{leg}</ul>'
+    return (f'<figure class="fm-num" role="group" aria-label="Box: {html.escape(it["titolo"])}"><div class="testa"><div><span class="occhiello">I numeri</span><h3>{html.escape(it["titolo"])}</h3>'
+            f'<p class="sotto">{html.escape(it["sotto"])}</p></div><dl>{celle}</dl></div>'
+            f'<div class="testi"><h4>{html.escape(it["testi_titolo"])}<small>{html.escape(it["testi_sotto"])}</small></h4><div>'
+            f'<div class="barra" role="img" aria-label="{html.escape(", ".join(f"{n} {v}" for n, v, _ in it["testi"]))}">{barra}</div><ul class="leg">{leg}</ul></div></div>'
             f'<figcaption>{html.escape(it["nota"])}</figcaption></figure>')
-
 
 def _inserto(it, video_ld):
     t = it['tipo']
