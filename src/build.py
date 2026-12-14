@@ -252,6 +252,7 @@ def head(lang, title, desc, path, alt=None, og_type='website', jsonld=None, extr
 <link rel="stylesheet" href="/style.css?v={CSS_VER}">
 <link rel="alternate" type="application/rss+xml" title="Leone, il filo del giorno" href="{SITE}/filo/feed.xml">
 {ld}{extra}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "5dbe16ea38a5458b937287b9e55afe86"}}'></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="0d3330b8-92c9-42f3-9a3a-1fcf07b22b20" data-domains="riccardobenotti.it"></script>
 </head>
 <body>
 '''
@@ -466,13 +467,13 @@ document.querySelectorAll('[data-copia]').forEach(function (b) {
 def csp(content):
     """Content-Security-Policy come <meta>: GitHub Pages non permette intestazioni HTTP proprie.
     Ammette solo ciò che il sito usa davvero: file propri, gli script in pagina (per impronta, calcolata qui),
-    le statistiche di Cloudflare e le anteprime dei video da YouTube. Una risorsa esterna nuova va aggiunta qui."""
+    le statistiche di Cloudflare e di Umami e le anteprime dei video da YouTube. Una risorsa esterna nuova va aggiunta qui."""
     import base64, hashlib
     inline = re.findall(r'<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>(.*?)</script>', content, flags=re.S)
     impronte = ' '.join(sorted({"'sha256-" + base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in inline}))
-    regola = ("default-src 'self'; script-src 'self' https://static.cloudflareinsights.com " + impronte + "; "
-              "style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; "
-              "connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; "
+    regola = ("default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cloud.umami.is " + impronte + "; "
+              "style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; "
+              "connect-src 'self' https://cloudflareinsights.com https://cloud.umami.is https://api-gateway.umami.dev; manifest-src 'self'; "
               "base-uri 'self'; form-action 'none'; object-src 'none'")
     return content.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="' + regola + '">', 1)
 
