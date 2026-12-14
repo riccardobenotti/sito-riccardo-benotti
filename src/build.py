@@ -473,7 +473,7 @@ def csp(content):
     impronte = ' '.join(sorted({"'sha256-" + base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in inline}))
     regola = ("default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cloud.umami.is " + impronte + "; "
               "style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; "
-              "connect-src 'self' https://cloudflareinsights.com https://cloud.umami.is https://api-gateway.umami.dev; manifest-src 'self'; "
+              "connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; "
               "base-uri 'self'; form-action 'none'; object-src 'none'")
     return content.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="' + regola + '">', 1)
 
