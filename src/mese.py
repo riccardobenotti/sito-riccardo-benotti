@@ -183,7 +183,7 @@ def _viaggio(v):
                   f'<div class="quando">{quando}</div><div class="dove">{html.escape(dove)}</div></div>')
     n = sum(len(t[4].split(', ')) for t in v['viaggio'])
     return (f'<aside class="fm-viaggio" aria-label="Le tappe del viaggio"><div class="tappe">{tappe}</div>'
-            f'<p class="nota">Il sesto viaggio apostolico: dodici giorni, {n} località, oltre trentamila chilometri.</p></aside>')
+            f'<p class="nota">{html.escape(v.get("viaggio_nota") or f"Il sesto viaggio apostolico: dodici giorni, {n} località, oltre trentamila chilometri.")}</p></aside>')
 
 
 def _grafico():
