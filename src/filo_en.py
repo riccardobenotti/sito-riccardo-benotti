@@ -135,7 +135,7 @@ def filo_en(puntate_it, EN):
     <p class="intro">{html.escape(INTRO_EN)} <a href="{LINKEDIN}">Follow it on LinkedIn</a> or with the <a href="/en/filo/feed.xml">RSS feed</a>.</p>
     <p class="nota-trad">{ORIGINALE}</p>
     <nav class="mesi" aria-label="Archive by month"><span class="label">Archive by month</span><ul>{indice_mesi}</ul></nav>
-    <p class="ultima-p"><span class="label">By subject</span> <a href="/en/filo/topics/">People, places and topics of the instalments</a> · <a href="/en/filo/journeys/">The Pope’s journeys</a></p>
+    {_riga_mese_t('en')}<p class="ultima-p"><span class="label">By subject</span> <a href="/en/filo/topics/">People, places and topics of the instalments</a> · <a href="/en/filo/journeys/">The Pope’s journeys</a></p>
     <p class="ultima-p"><span class="label">In Italian</span> <a href="/filo/" hreflang="it" lang="it">The complete archive: {n_it} instalments</a></p>
     <p class="ultima-p"><span class="label">Latest instalment</span> <a href="{punt[0]["url"]}">{punt[0]["titolo_html"]}</a> <time datetime="{punt[0]["data"]}">({data_en(punt[0]["data"])})</time></p>
     {blocchi}
@@ -183,7 +183,7 @@ def filo_en(puntate_it, EN):
     <span class="label gold">{SERIE_EN} · {len(lista)} instalments</span>
     <h1>The Thread of the Day, <em>{nome}</em></h1>
     {SEGNO}
-    <p class="intro">The {nome} instalments of Riccardo Benotti’s daily column on Pope Leo XIV, in English. <a href="{path_it}" hreflang="it" lang="it">The Italian originals</a>.</p>
+    <p class="intro">The {nome} instalments of Riccardo Benotti’s daily column on Pope Leo XIV, in English. <a href="{path_it}" hreflang="it" lang="it">The Italian originals</a>.{_riga_mese_t('en', k)}</p>
     <ol class="lista-mese filo-linea">{voci}
     </ol>
     {vic}
