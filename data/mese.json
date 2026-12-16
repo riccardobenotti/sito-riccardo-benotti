@@ -644,7 +644,7 @@
    ]
   ],
   "pubblicato": "2026-12-16T21:50:00+01:00",
-  "modificato": "2026-12-16T21:50:00+01:00",
+  "modificato": "2026-12-16T22:15:00+01:00",
   "foto": "2026-09-26.webp",
   "credito": "Vatican Media",
   "didascalia": "Leone XIV in preghiera alla Grotta di Massabielle, a Lourdes, il 26 settembre 2026",
@@ -744,10 +744,10 @@
     2,
     {
      "tipo": "foto",
-     "file": "2026-09-28.webp",
-     "didascalia": "Leone XIV nella cabina di pilotaggio dell'aereo papale, durante il viaggio in Francia",
+     "file": "mese-2026-09-orly.webp",
+     "didascalia": "Parigi, 25 settembre: l'arrivo all'aeroporto di Orly",
      "credito": "Vatican Media",
-     "puntata": "2026-09-28"
+     "puntata": "2026-09-25"
     }
    ],
    [
@@ -763,7 +763,7 @@
     {
      "tipo": "foto",
      "file": "2026-09-27.webp",
-     "didascalia": "Lourdes, 27 settembre: la benedizione a un bambino",
+     "didascalia": "Lourdes, 27 settembre: il saluto a una persona malata, nel giorno della Messa nella Prairie",
      "credito": "Vatican Media",
      "puntata": "2026-09-27",
      "largo": true
@@ -844,6 +844,7 @@
      "fonte": "Fonte: archivio del pontificato di Leone XIV curato dall’autore, con dati certificati sul Bollettino della Sala Stampa della Santa Sede e su vatican.va."
     }
    ]
-  ]
+  ],
+  "hero": "mese-2026-09"
  }
 ]
