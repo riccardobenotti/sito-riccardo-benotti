@@ -342,7 +342,7 @@ def filo_mese(puntate):
             else:
                 srcset = f'/img/filo/{v["foto"]} {w}w, /img/filo/{grande} {gw}w'
                 hw, hh, src_h = gw, gh, grande
-            hero = (f'<figure class="fm-hero"><img src="/img/filo/{src_h}" srcset="{srcset}" sizes="100vw" '
+            hero = (f'<figure class="fm-hero"><img src="/img/filo/{src_h}" srcset="{srcset}" sizes="100vw" ' + (f'style="object-position:{v["hero_fuoco"]}" ' if v.get("hero_fuoco") else '') + f''
                     f'width="{hw}" height="{hh}" alt="{html.escape(v.get("didascalia") or v["titolo"])}" fetchpriority="high"><figcaption>{cap}</figcaption></figure>')
         prec = voci[i + 1] if i + 1 < len(voci) else None
         succ = voci[i - 1] if i > 0 else None
