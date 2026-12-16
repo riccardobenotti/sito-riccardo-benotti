@@ -1,9 +1,13 @@
 # «Leone, il filo del mese»: un editoriale al mese che rilegge le puntate e ne tira fuori le notizie vere.
 # Dati in data/mese.json (il più recente in cima). Eseguito da build.py (usa le sue funzioni e quelle di archivio.py).
 # Impaginazione da long-form: foto a tutta larghezza, citazioni, video (caricati solo al clic), grafico, galleria del mese.
+# Versioni inglese e spagnola: testi in data/mese_en.json e data/mese_es.json (stessa struttura, inserti nello stesso ordine),
+# pagine in /en/filo/month/ e /es/filo/mes/, collegate all'originale italiano con hreflang.
 # Gli stili stanno nella pagina, per non cambiare il foglio di stile (e la sua impronta) di tutto il sito.
 from calendar import monthrange
 SERIE_MESE = 'Leone, il filo del mese'
+SERIE_MESE_EN = 'Leo, the Thread of the Month'
+SERIE_MESE_ES = 'León, el hilo del mes'
 INTRO_MESE = ('Una volta al mese, un editoriale di Riccardo Benotti che rilegge le puntate del filo del giorno '
               'e porta in superficie quello che il mese di papa Leone XIV ha davvero detto, oltre la cronaca.')
 
@@ -140,7 +144,7 @@ if(lb&&lb.showModal){document.querySelectorAll('.fm-fig button').forEach(functio
  lb.querySelector('figcaption').textContent=b.dataset.cap;lb.showModal()})});
  lb.addEventListener('click',function(e){if(e.target.tagName!=='IMG')lb.close()})}
 var c=document.querySelector('.fm-copia');
-if(c&&navigator.clipboard){c.addEventListener('click',function(){navigator.clipboard.writeText(location.href.split('#')[0]);c.setAttribute('aria-label','Link copiato');c.title='Link copiato'})}else if(c){c.remove()}
+if(c&&navigator.clipboard){c.addEventListener('click',function(){navigator.clipboard.writeText(location.href.split('#')[0]);c.setAttribute('aria-label','__COPIATO__');c.title='__COPIATO__'})}else if(c){c.remove()}
 })();
 </script>
 '''
@@ -154,14 +158,101 @@ ICONE = {
 }
 
 
-def _par_mese(par, link, usati):
+
+# Testi dell'interfaccia nelle tre lingue
+TXT = {
+ 'it': {'base': '/filo/mese/', 'home': '/', 'filo': '/filo/', 'serie': SERIE_MESE, 'serie_giorno': 'Leone, il filo del giorno',
+        'home_lab': 'Home', 'bric_aria': 'Percorso', 'mese_lab': 'Il filo del mese', 'di': 'di', 'min': '{} minuti di lettura',
+        'prec': '← Mese precedente', 'succ': 'Mese successivo →', 'vicini': 'Mesi vicini',
+        'gal_t': '{}, giorno per giorno', 'gal_s': 'Le puntate del filo del giorno da cui nasce questo editoriale. Ogni immagine apre la puntata.',
+        'foto': 'Foto', 'puntata': 'La puntata', 'ingr': 'Ingrandisci la foto', 'foto_ingr': 'Foto ingrandita', 'chiudi': 'Chiudi',
+        'video_t': 'Guarda il video: {}', 'video_c': 'Video Vatican News, {}. Si carica da YouTube solo al clic. <a href="https://www.youtube.com/watch?v={}">Apri su YouTube</a>',
+        'numeri': 'I numeri', 'box': 'Box: {}', 'cron': 'La cronologia', 'tappe': 'Le tappe del viaggio',
+        'share': ('Condividi su LinkedIn', 'Condividi su X', 'Condividi su WhatsApp', 'Invia per email'), 'copia': 'Copia il link', 'copiato': 'Link copiato',
+        'tutti': 'Tutti gli editoriali del mese', 'giorno': 'Il filo del giorno', 'e': 'e', 'etichetta': 'Editoriale mensile',
+        'h1': 'Leone, <em>il filo del mese</em>'},
+ 'en': {'base': '/en/filo/month/', 'home': '/en/', 'filo': '/en/filo/', 'serie': SERIE_MESE_EN, 'serie_giorno': 'Leo, the Thread of the Day',
+        'home_lab': 'Home', 'bric_aria': 'Breadcrumb', 'mese_lab': 'The Thread of the Month', 'di': 'by', 'min': '{} min read',
+        'prec': '← Previous month', 'succ': 'Next month →', 'vicini': 'Adjacent months',
+        'gal_t': '{}, day by day', 'gal_s': 'The instalments of the Thread of the Day from which this editorial grew. Each picture opens the instalment.',
+        'foto': 'Photo', 'puntata': 'The instalment', 'ingr': 'Enlarge the photo', 'foto_ingr': 'Enlarged photo', 'chiudi': 'Close',
+        'video_t': 'Watch the video: {}', 'video_c': 'Video Vatican News, {}. It loads from YouTube only when you click. <a href="https://www.youtube.com/watch?v={}">Open on YouTube</a>',
+        'numeri': 'The figures', 'box': 'Box: {}', 'cron': 'Timeline', 'tappe': 'The stages of the journey',
+        'share': ('Share on LinkedIn', 'Share on X', 'Share on WhatsApp', 'Send by email'), 'copia': 'Copy the link', 'copiato': 'Link copied',
+        'tutti': 'All the monthly editorials', 'giorno': 'The Thread of the Day', 'e': 'and', 'etichetta': 'Monthly editorial',
+        'h1': 'Leo, <em>the Thread of the Month</em>'},
+ 'es': {'base': '/es/filo/mes/', 'home': '/es/', 'filo': '/es/filo/', 'serie': SERIE_MESE_ES, 'serie_giorno': 'León, el hilo del día',
+        'home_lab': 'Inicio', 'bric_aria': 'Ruta de navegación', 'mese_lab': 'El hilo del mes', 'di': 'por', 'min': '{} minutos de lectura',
+        'prec': '← Mes anterior', 'succ': 'Mes siguiente →', 'vicini': 'Meses cercanos',
+        'gal_t': '{}, día a día', 'gal_s': 'Las entregas del hilo del día de las que nace este editorial. Cada imagen abre la entrega.',
+        'foto': 'Foto', 'puntata': 'La entrega', 'ingr': 'Ampliar la foto', 'foto_ingr': 'Foto ampliada', 'chiudi': 'Cerrar',
+        'video_t': 'Ver el vídeo: {}', 'video_c': 'Vídeo de Vatican News, {}. Se carga desde YouTube solo al hacer clic. <a href="https://www.youtube.com/watch?v={}">Abrir en YouTube</a>',
+        'numeri': 'Las cifras', 'box': 'Recuadro: {}', 'cron': 'La cronología', 'tappe': 'Las etapas del viaje',
+        'share': ('Compartir en LinkedIn', 'Compartir en X', 'Compartir en WhatsApp', 'Enviar por correo'), 'copia': 'Copiar el enlace', 'copiato': 'Enlace copiado',
+        'tutti': 'Todos los editoriales del mes', 'giorno': 'El hilo del día', 'e': 'y', 'etichetta': 'Editorial mensual',
+        'h1': 'León, <em>el hilo del mes</em>'},
+}
+INTRO_MESE_T = {
+ 'en': ('Once a month, an editorial by Riccardo Benotti that rereads the instalments of the Thread of the Day '
+        'and draws out what the month of Pope Leo XIV really said, beyond the day-to-day news. '
+        'It is written in Italian and published here in an English adaptation.'),
+ 'es': ('Una vez al mes, un editorial de Riccardo Benotti que relee las entregas del hilo del día '
+        'y saca a la luz lo que de verdad dijo el mes del papa León XIV, más allá de la crónica. '
+        'Se escribe en italiano y se publica aquí en una adaptación al español.'),
+}
+NOTA_MESE = {
+ 'en': 'English adaptation of the <a href="{it}" hreflang="it" lang="it">Italian original</a>, which remains the reference text.',
+ 'es': 'Adaptación al español del <a href="{it}" hreflang="it" lang="it">original italiano</a>, que sigue siendo el texto de referencia.',
+}
+# indirizzi delle versioni tradotte: italiano -> inglese / spagnolo (per sitemap e rimandi dalle pagine del filo)
+MESE_EN, MESE_ES = {}, {}
+MESE_LINK = {'en': {}, 'es': {}}
+
+
+def _mesi(lang):
+    return {'it': MESI, 'en': MONTHS}.get(lang) or MESES
+
+
+def _nome_mese(k, lang):
+    """'novembre 2026', 'November 2026', 'noviembre de 2026'"""
+    if lang == 'it':
+        return _mese(k + '-01')
+    if lang == 'en':
+        return f'{MONTHS[int(k[5:7]) - 1]} {k[:4]}'
+    return mes_es(k)
+
+
+def _data(iso, lang):
+    return {'it': data_it, 'en': data_en}.get(lang, data_es)(iso)
+
+
+def _cap(s):
+    return s[:1].upper() + s[1:]
+
+
+def _url_punt(data, lang):
+    """Indirizzo della puntata nella lingua della pagina, se esiste; altrimenti l'originale italiano (con hreflang)."""
+    if lang == 'en' and data in EN_MAP:
+        return f'/en/filo/{data}/', ''
+    if lang == 'es' and data in ES_MAP:
+        return f'/es/filo/{data}/', ''
+    return f'/filo/{data}/', ('' if lang == 'it' else ' hreflang="it"')
+
+
+def _q(testo, lang):
+    """Citazione tra virgolette: alte nell'italiano e nell'inglese, caporali nello spagnolo (come nelle puntate spagnole)."""
+    return '«' + testo + '»' if lang == 'es' else chr(34) + testo + chr(34)
+
+
+def _par_mese(par, link, usati, lang='it'):
     t = html.escape(typo(par), quote=False)
     for frase, data in link:
         if data in usati:
             continue
         f = html.escape(typo(frase), quote=False)
         if f in t:
-            t = t.replace(f, f'<a href="/filo/{data}/">{f}</a>', 1)
+            u, hl = _url_punt(data, lang)
+            t = t.replace(f, f'<a href="{u}"{hl}>{f}</a>', 1)
             usati.add(data)
     return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
 
@@ -176,18 +267,35 @@ def _grande(nome):
     return g if (PUB / 'img' / 'filo' / g).exists() else nome
 
 
-def _viaggio(v):
+def _viaggio(v, lang='it'):
     tappe = ''
     for sig, nome, quando, peso, dove in v['viaggio']:
         tappe += (f'<div class="tappa" style="flex:{peso} 1 0"><div class="paese"><img src="/img/bandiere/{sig}.svg" alt="" width="24" height="16">{nome}</div>'
                   f'<div class="quando">{quando}</div><div class="dove">{html.escape(dove)}</div></div>')
     n = sum(len(t[4].split(', ')) for t in v['viaggio'])
-    return (f'<aside class="fm-viaggio" aria-label="Le tappe del viaggio"><div class="tappe">{tappe}</div>'
+    return (f'<aside class="fm-viaggio" aria-label="{TXT[lang]["tappe"]}"><div class="tappe">{tappe}</div>'
             f'<p class="nota">{html.escape(v.get("viaggio_nota") or f"Il sesto viaggio apostolico: dodici giorni, {n} località, oltre trentamila chilometri.")}</p></aside>')
 
 
-def _grafico():
-    righe = [('Battesimi', 625, 330), ('Matrimoni religiosi', 153, 20)]
+GRAFICO = {
+ 'it': {'righe': ('Battesimi', 'Matrimoni religiosi'), 'val': '{}mila', 'titolo': 'Argentina, i sacramenti in calo',
+        'sotto': 'Battesimi e matrimoni religiosi celebrati in un anno, 1980 e 2024: {a} per cento in meno i primi, {b} per cento in meno i secondi.',
+        'aria': 'Battesimi in Argentina: 625mila nel 1980, 330mila nel 2024. Matrimoni religiosi: 153mila nel 1980, 20mila nel 2024.',
+        'fonte': 'Fonte: dati diffusi dalla Sala Stampa della Santa Sede alla vigilia del viaggio (<a href="{u}"{hl}>puntata del 3 novembre</a>).'},
+ 'en': {'righe': ('Baptisms', 'Religious marriages'), 'val': '{},000', 'titolo': 'Argentina, the sacraments in decline',
+        'sotto': 'Baptisms and religious marriages celebrated in a year, 1980 and 2024: {a} per cent fewer of the former, {b} per cent fewer of the latter.',
+        'aria': 'Baptisms in Argentina: 625,000 in 1980, 330,000 in 2024. Religious marriages: 153,000 in 1980, 20,000 in 2024.',
+        'fonte': 'Source: figures released by the Holy See Press Office on the eve of the journey (<a href="{u}"{hl}>instalment of 3 November</a>).'},
+ 'es': {'righe': ('Bautismos', 'Matrimonios religiosos'), 'val': '{}.000', 'titolo': 'Argentina, los sacramentos en descenso',
+        'sotto': 'Bautismos y matrimonios religiosos celebrados en un año, 1980 y 2024: un {a} por ciento menos los primeros, un {b} por ciento menos los segundos.',
+        'aria': 'Bautismos en Argentina: 625.000 en 1980, 330.000 en 2024. Matrimonios religiosos: 153.000 en 1980, 20.000 en 2024.',
+        'fonte': 'Fuente: datos difundidos por la Oficina de Prensa de la Santa Sede en vísperas del viaje (<a href="{u}"{hl}>entrega del 3 de noviembre</a>, en italiano).'},
+}
+
+
+def _grafico(lang='it'):
+    g = GRAFICO[lang]
+    righe = [(g['righe'][0], 625, 330), (g['righe'][1], 153, 20)]
     W, sx, y, out = 440, 280 / 625, 8, ''
     for nome, a, b in righe:
         out += f'<text x="0" y="{y + 14}" font-size="15" font-weight="700">{nome}</text>'
@@ -196,28 +304,29 @@ def _grafico():
             w = max(val * sx, 3)
             out += (f'<text x="0" y="{y + 17}" font-size="13" class="tenue">{anno}</text>'
                     f'<rect x="48" y="{y + 3}" width="{w:.1f}" height="20" rx="2" class="{cls}"/>'
-                    f'<text x="{48 + w + 8:.1f}" y="{y + 18}" font-size="14" font-weight="600">{val}mila</text>')
+                    f'<text x="{48 + w + 8:.1f}" y="{y + 18}" font-size="14" font-weight="600">{g["val"].format(val)}</text>')
             y += 28
         y += 14
     calo = lambda a, b: round((a - b) / a * 100)
-    return (f'<figure class="fm-graf" role="group" aria-label="Box: Argentina, i sacramenti in calo"><span class="occhiello">I numeri</span><h3>Argentina, i sacramenti in calo</h3>'
-            f'<p class="sotto">Battesimi e matrimoni religiosi celebrati in un anno, 1980 e 2024: {calo(625, 330)} per cento in meno i primi, {calo(153, 20)} per cento in meno i secondi.</p>'
-            f'<svg viewBox="0 0 {W} {y}" role="img" aria-label="Battesimi in Argentina: 625mila nel 1980, 330mila nel 2024. Matrimoni religiosi: 153mila nel 1980, 20mila nel 2024.">{out}</svg>'
-            f'<figcaption>Fonte: dati diffusi dalla Sala Stampa della Santa Sede alla vigilia del viaggio (<a href="/filo/2026-11-03/">puntata del 3 novembre</a>).</figcaption></figure>')
+    u, hl = _url_punt('2026-11-03', lang)
+    return (f'<figure class="fm-graf" role="group" aria-label="{TXT[lang]["box"].format(g["titolo"])}"><span class="occhiello">{TXT[lang]["numeri"]}</span><h3>{g["titolo"]}</h3>'
+            f'<p class="sotto">{g["sotto"].format(a=calo(625, 330), b=calo(153, 20))}</p>'
+            f'<svg viewBox="0 0 {W} {y}" role="img" aria-label="{g["aria"]}">{out}</svg>'
+            f'<figcaption>{g["fonte"].format(u=u, hl=hl)}</figcaption></figure>')
 
 
-def _numeri(it):
+def _numeri(it, lang='it'):
     celle = ''.join(f'<div><dt>{n}</dt><dd>{html.escape(t)}</dd></div>' for n, t in it['celle'])
     barra = ''.join(f'<span style="flex:{v} 1 0;background:{c}"></span>' for _, v, c in it['testi'])
     leg = ''.join(f'<li><i style="background:{c}"></i>{html.escape(n)} <b>{v}</b></li>' for n, v, c in it['testi'])
-    return (f'<figure class="fm-num" role="group" aria-label="Box: {html.escape(it["titolo"])}"><div class="testa"><div><span class="occhiello">I numeri</span><h3>{html.escape(it["titolo"])}</h3>'
+    return (f'<figure class="fm-num" role="group" aria-label="{html.escape(TXT[lang]["box"].format(it["titolo"]))}"><div class="testa"><div><span class="occhiello">{TXT[lang]["numeri"]}</span><h3>{html.escape(it["titolo"])}</h3>'
             f'<p class="sotto">{html.escape(it["sotto"])}</p></div><dl>{celle}</dl></div>'
             f'<div class="testi"><h4>{html.escape(it["testi_titolo"])}<small>{html.escape(it["testi_sotto"])}</small></h4><div>'
             f'<div class="barra" role="img" aria-label="{html.escape(", ".join(f"{n} {v}" for n, v, _ in it["testi"]))}">{barra}</div><ul class="leg">{leg}</ul></div></div>'
             f'<figcaption>{html.escape(it["nota"])}<span class="fonte">{html.escape(it["fonte"])}</span></figcaption></figure>')
 
 
-def _cronologia(it):
+def _cronologia(it, lang='it'):
     li = ''
     for v in it['voci']:
         d, testo = v[0], v[1]
@@ -225,27 +334,33 @@ def _cronologia(it):
         forte = len(v) > 3 and v[3]
         t = html.escape(typo(testo), quote=False)
         if punt:
-            t = f'<a href="/filo/{punt}/">{t}</a>'
-        li += (f'<li{" class=\"forte\"" if forte else ""}><time datetime="{d}">{int(d[8:])} {MESI[int(d[5:7]) - 1][:3]}</time>'
+            u, hl = _url_punt(punt, lang)
+            t = f'<a href="{u}"{hl}>{t}</a>'
+        li += (f'<li{" class=\"forte\"" if forte else ""}><time datetime="{d}">{int(d[8:])} {_mesi(lang)[int(d[5:7]) - 1][:3]}</time>'
                f'<span>{t}</span></li>')
-    return (f'<figure class="fm-graf fm-cron" role="group" aria-label="Box: {html.escape(it["titolo"])}"><span class="occhiello">{html.escape(it.get("occhiello", "La cronologia"))}</span>'
+    return (f'<figure class="fm-graf fm-cron" role="group" aria-label="{html.escape(TXT[lang]["box"].format(it["titolo"]))}"><span class="occhiello">{html.escape(it.get("occhiello", TXT[lang]["cron"]))}</span>'
             f'<h3>{html.escape(it["titolo"])}</h3><p class="sotto">{html.escape(typo(it["sotto"]), quote=False)}</p>'
             f'<ol>{li}</ol><figcaption>{html.escape(it["fonte"])}</figcaption></figure>')
 
-def _inserto(it, video_ld):
+
+def _inserto(it, video_ld, lang='it'):
+    T = TXT[lang]
     t = it['tipo']
     if t == 'citazione':
-        return (f'<figure class="fm-cit"><blockquote><p>{html.escape(typo(chr(34) + it["testo"] + chr(34)), quote=False)}</p></blockquote>'
+        return (f'<figure class="fm-cit"><blockquote><p>{html.escape(typo(_q(it["testo"], lang)), quote=False)}</p></blockquote>'
                 f'<figcaption><cite>{html.escape(it["fonte"])}</cite></figcaption></figure>')
     if t == 'foto':
         w, h = _img_dim(it['file'])
         g = _grande(it['file'])
         gw, gh = _img_dim(g)
         cap = html.escape(typo(it['didascalia']), quote=False)
-        cr = f' <span class="fm-cr">Foto {html.escape(it["credito"])}</span>' if it.get('credito') else ''
-        rimando = f' <a href="/filo/{it["puntata"]}/">La puntata</a>' if it.get('puntata') else ''
+        cr = f' <span class="fm-cr">{T["foto"]} {html.escape(it["credito"])}</span>' if it.get('credito') else ''
+        rimando = ''
+        if it.get('puntata'):
+            u, hl = _url_punt(it['puntata'], lang)
+            rimando = f' <a href="{u}"{hl}>{T["puntata"]}</a>'
         return (f'<figure class="fm-fig{" largo" if it.get("largo") else ""}">'
-                f'<button type="button" data-grande="/img/filo/{g}" data-cap="{html.escape(typo(it["didascalia"]))}" aria-label="Ingrandisci la foto">'
+                f'<button type="button" data-grande="/img/filo/{g}" data-cap="{html.escape(typo(it["didascalia"]))}" aria-label="{T["ingr"]}">'
                 f'<img src="/img/filo/{it["file"]}" srcset="/img/filo/{it["file"]} {w}w, /img/filo/{g} {gw}w" sizes="(max-width: 760px) 100vw, {"1024px" if it.get("largo") else "736px"}" width="{w}" height="{h}" alt="{html.escape(it["didascalia"])}" loading="lazy"></button>'
                 f'<figcaption>{cap}.{cr}{rimando}</figcaption></figure>')
     if t == 'video':
@@ -254,47 +369,276 @@ def _inserto(it, video_ld):
                          "thumbnailUrl": f'https://i.ytimg.com/vi/{vid}/hqdefault.jpg', "uploadDate": it['data'],
                          "embedUrl": f'https://www.youtube-nocookie.com/embed/{vid}', "url": f'https://www.youtube.com/watch?v={vid}',
                          "publisher": {"@type": "Organization", "name": "Vatican News"}})
-        return (f'<figure class="fm-video"><div class="schermo"><button type="button" data-id="{vid}" data-titolo="{html.escape(tit)}" aria-label="Guarda il video: {html.escape(tit)}">'
+        return (f'<figure class="fm-video"><div class="schermo"><button type="button" data-id="{vid}" data-titolo="{html.escape(tit)}" aria-label="{html.escape(T["video_t"].format(tit))}">'
                 f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">'
                 f'<span class="play"><i></i>{html.escape(typo(tit), quote=False)}</span></button></div>'
-                f'<figcaption>Video Vatican News, {data_it(it["data"])}. Si carica da YouTube solo al clic. <a href="https://www.youtube.com/watch?v={vid}">Apri su YouTube</a></figcaption></figure>')
+                f'<figcaption>{T["video_c"].format(_data(it["data"], lang), vid)}</figcaption></figure>')
     if t == 'grafico':
-        return _grafico()
+        return _grafico(lang)
     if t == 'numeri':
-        return _numeri(it)
+        return _numeri(it, lang)
     if t == 'cronologia':
-        return _cronologia(it)
+        return _cronologia(it, lang)
     return ''
 
 
-def _galleria(puntate, mese, nome):
+def _galleria(puntate, mese, nome, lang='it'):
+    T = TXT[lang]
     voci = [p for p in sorted(puntate, key=lambda p: p['data']) if p['data'].startswith(mese) and p.get('foto') and p['data'] not in ('2026-11-18',)]
+    abbr = _mesi(lang)[int(mese[5:]) - 1]
     li = ''
     for p in voci:
         g = int(p['data'][8:])
-        li += (f'<li><a href="{p["url"]}"><img src="/img/filo/{p["foto"]}" alt="" loading="lazy" width="320" height="213"{fuoco(p)}>'
-               f'<time datetime="{p["data"]}">{g} {MESI[int(mese[5:]) - 1][:3]}</time><span>{html.escape(taglia(p["titolo_txt"], 90))}</span></a></li>')
+        titolo, url, attr = p['titolo_txt'], p['url'], ''
+        if lang == 'en' and p['slug'] in EN_MAP:
+            q = puntata_en(p, EN_MAP[p['slug']]); titolo, url = q['titolo_txt'], q['url']
+        elif lang == 'es' and p['slug'] in ES_MAP:
+            q = puntata_es(p, ES_MAP[p['slug']]); titolo, url = q['titolo_txt'], q['url']
+        elif lang != 'it':
+            attr = ' lang="it"'
+        li += (f'<li><a href="{url}"{" hreflang=" + chr(34) + "it" + chr(34) if attr else ""}><img src="/img/filo/{p["foto"]}" alt="" loading="lazy" width="320" height="213"{fuoco(p)}>'
+               f'<time datetime="{p["data"]}">{g} {abbr[:3]}</time><span{attr}>{html.escape(taglia(titolo, 90))}</span></a></li>')
     crediti = {}
     for p in voci:
         crediti.setdefault(p.get('credito') or 'Vatican Media', []).append(str(int(p['data'][8:])))
     princ = max(crediti, key=lambda k: len(crediti[k]))
-    altri = ' '.join(f'{" e ".join(gg)} {MESI[int(mese[5:]) - 1]}: {html.escape(k)}.' for k, gg in crediti.items() if k != princ)
-    cr = f'Foto {html.escape(princ)}.' + (f' {altri}' if altri else '')
-    return (f'<section class="fm-gal" aria-labelledby="gal-t"><h2 id="gal-t">{nome.capitalize()}, giorno per giorno</h2>'
-            f'<p class="sotto">Le puntate del filo del giorno da cui nasce questo editoriale. Ogni immagine apre la puntata.</p>'
+    di = ' de ' if lang == 'es' else ' '
+    altri = ' '.join(f'{(" " + T["e"] + " ").join(gg)}{di}{abbr}: {html.escape(k)}.' for k, gg in crediti.items() if k != princ)
+    cr = {'it': 'Foto', 'en': 'Photos', 'es': 'Fotos'}[lang] + (': ' if lang != 'it' else ' ') + f'{html.escape(princ)}.' + (f' {altri}' if altri else '')
+    sotto = T['gal_s']
+    if lang == 'es' and not any(p['slug'] in ES_MAP for p in voci):
+        sotto = 'Las entregas del hilo del día, en italiano, de las que nace este editorial. Cada imagen abre la entrega.'
+    return (f'<section class="fm-gal" aria-labelledby="gal-t"><h2 id="gal-t">{T["gal_t"].format(_cap(nome))}</h2>'
+            f'<p class="sotto">{sotto}</p>'
             f'<ol>{li}</ol><p class="crediti">{cr}</p></section>')
 
 
-def _condividi(url, titolo):
+def _condividi(url, titolo, lang='it'):
+    T = TXT[lang]
     u = urllib.parse.quote(url, safe='')
     t = urllib.parse.quote(titolo, safe='')
-    voci = [('linkedin', f'https://www.linkedin.com/sharing/share-offsite/?url={u}', 'Condividi su LinkedIn'),
-            ('x', f'https://x.com/intent/post?url={u}&text={t}', 'Condividi su X'),
-            ('whatsapp', f'https://wa.me/?text={t}%20{u}', 'Condividi su WhatsApp'),
-            ('mail', f'mailto:?subject={t}&body={u}', 'Invia per email')]
+    voci = [('linkedin', f'https://www.linkedin.com/sharing/share-offsite/?url={u}', T['share'][0]),
+            ('x', f'https://x.com/intent/post?url={u}&text={t}', T['share'][1]),
+            ('whatsapp', f'https://wa.me/?text={t}%20{u}', T['share'][2]),
+            ('mail', f'mailto:?subject={t}&body={u}', T['share'][3])]
     a = ''.join(f'<a href="{h}" aria-label="{lab}" title="{lab}" rel="noopener" target="_blank">{ICONE[k]}</a>' if k != 'mail'
                 else f'<a href="{h}" aria-label="{lab}" title="{lab}">{ICONE[k]}</a>' for k, h, lab in voci)
-    return f'<div class="fm-share">{a}<button type="button" class="fm-copia" aria-label="Copia il link" title="Copia il link">{ICONE["link"]}</button></div>'
+    return f'<div class="fm-share">{a}<button type="button" class="fm-copia" aria-label="{T["copia"]}" title="{T["copia"]}">{ICONE["link"]}</button></div>'
+
+
+def _tradotto(v, t):
+    """Voce del mese in un'altra lingua: dati e immagini dell'originale italiano v, testi della traduzione t."""
+    w = dict(v)
+    for k in ('titolo', 'seo', 'descrizione_seo', 'sommario', 'parole_chiave', 'didascalia', 'paragrafi', 'link',
+              'viaggio_nota', 'pubblicato', 'modificato', 'nota'):
+        if k in t:
+            w[k] = t[k]
+        elif k in ('seo', 'descrizione_seo', 'parole_chiave', 'viaggio_nota', 'nota', 'modificato'):
+            w.pop(k, None)
+    if 'viaggio' in t:
+        w['viaggio'] = [[sig, nome, quando, it[3], dove] for (sig, nome, quando, dove), it in zip(t['viaggio'], v['viaggio'])]
+    ins = t.get('inserti', [])
+    assert len(ins) == len(v.get('inserti', [])), f'{v["mese"]}: inserti tradotti {len(ins)} contro {len(v.get("inserti", []))}'
+    w['inserti'] = [[dopo, {**it, **(o or {})}] for (dopo, it), o in zip(v.get('inserti', []), ins)]
+    nomi = t.get('nomi', {})
+    w['menzioni'] = [[nomi.get(q, n), q, ty] for n, q, ty in v.get('menzioni', [])]
+    w['url_it'] = f'/filo/mese/{v["slug"]}/'
+    return w
+
+
+def _pagina_mese(lang, v, i, voci, puntate, alt_di, trad_di):
+    """Una pagina dell'editoriale mensile in una lingua. alt_di: slug -> [(lingua, path)] per gli hreflang."""
+    T = TXT[lang]
+    nome = _nome_mese(v['mese'], lang)
+    path = f'{T["base"]}{v["slug"]}/'
+    per_data = {p['slug'] for p in puntate}
+    usati = set()
+    paras = [_par_mese(x, [l for l in v.get('link', []) if l[1] in per_data], usati, lang) for x in v['paragrafi']]
+    testo_piano = ' '.join(x.replace('**', '') for x in v['paragrafi'])
+    minuti = max(1, round(len(testo_piano.split()) / 200))
+    video_ld = []
+    ins = {}
+    for dopo, it in v.get('inserti', []):
+        ins.setdefault(dopo, []).append(it)
+    corpo = ''
+    for k, par in enumerate(paras):
+        corpo += f'<p>{par}</p>\n'
+        for it in ins.get(k, []):
+            corpo += (_viaggio(v, lang) if it['tipo'] == 'viaggio' else _inserto(it, video_ld, lang)) + '\n'
+    hero, grande, srcset, gw, gh = '', None, '', None, None
+    if v.get('foto'):
+        w, h = _img_dim(v['foto'])
+        grande = _grande(v['foto'])
+        gw, gh = _img_dim(grande)
+        cap = html.escape(typo(v.get('didascalia', '')), quote=False) + (f'. {T["foto"]} {html.escape(v["credito"])}' if v.get('credito') else '')
+        if v.get('hero'):
+            # foto di apertura ad alta risoluzione, in più larghezze (file <hero>-<larghezza>.webp)
+            larg = [x for x in (800, 1200, 1600, 2400) if (PUB / 'img' / 'filo' / f'{v["hero"]}-{x}.webp').exists()]
+            srcset = ', '.join(f'/img/filo/{v["hero"]}-{x}.webp {x}w' for x in larg)
+            grande = f'{v["hero"]}-1200.webp'
+            gw, gh = _img_dim(grande)
+            hw, hh = _img_dim(f'{v["hero"]}-{larg[-1]}.webp')
+            src_h = f'{v["hero"]}-1600.webp'
+        else:
+            srcset = f'/img/filo/{v["foto"]} {w}w, /img/filo/{grande} {gw}w'
+            hw, hh, src_h = gw, gh, grande
+        hero = (f'<figure class="fm-hero"><img src="/img/filo/{src_h}" srcset="{srcset}" sizes="100vw" ' + (f'style="object-position:{v["hero_fuoco"]}" ' if v.get("hero_fuoco") else '') + f''
+                f'width="{hw}" height="{hh}" alt="{html.escape(v.get("didascalia") or v["titolo"])}" fetchpriority="high"><figcaption>{cap}</figcaption></figure>')
+    prec = voci[i + 1] if i + 1 < len(voci) else None
+    succ = voci[i - 1] if i > 0 else None
+    vic = ''
+    if prec or succ:
+        vic = f'<nav class="vicine" aria-label="{T["vicini"]}">'
+        vic += f'<a href="{T["base"]}{prec["slug"]}/" rel="prev"><span class="label">{T["prec"]}</span>{html.escape(prec["titolo"])}</a>' if prec else '<span></span>'
+        vic += f'<a href="{T["base"]}{succ["slug"]}/" rel="next" style="text-align:right"><span class="label">{T["succ"]}</span>{html.escape(succ["titolo"])}</a>' if succ else '<span></span>'
+        vic += '</nav>'
+    k = v['mese']
+    if lang == 'it':
+        n_punt = sum(1 for p in puntate if p['data'].startswith(k))
+        piede = f'<a href="{_mese_url(k + "-01")}">Le {n_punt} puntate di {nome}</a>'
+    elif lang == 'en':
+        n_punt = sum(1 for p in puntate if p['data'].startswith(k) and p['slug'] in EN_MAP)
+        piede = f'<a href="/en/filo/{k[:4]}/{k[5:7]}/">The {n_punt} instalments of {nome}</a>' if n_punt else ''
+    else:
+        n_es = sum(1 for p in puntate if p['data'].startswith(k) and p['slug'] in ES_MAP)
+        n_punt = sum(1 for p in puntate if p['data'].startswith(k))
+        piede = (f'<a href="/es/filo/{k[:4]}/{k[5:7]}/">Las {n_es} entregas de {nome}</a>' if n_es
+                 else f'<a href="{_mese_url(k + "-01")}" hreflang="it">Las {n_punt} entregas de {nome} (en italiano)</a>')
+    if lang == 'it':
+        bric_voci = [('Home', '/'), (SERIE, '/filo/'), (T['mese_lab'], T['base']), (_cap(nome), None)]
+    else:
+        bric_voci = [(T['home_lab'], T['home']), (T['serie_giorno'], T['filo']), (T['mese_lab'], T['base']), (_cap(nome), None)]
+    bric, bld = _briciole(bric_voci, T['bric_aria'])
+    nota = f'\n      <p class="nota-trad">{NOTA_MESE[lang].format(it=v["url_it"])}' + (f' {html.escape(v["nota"])}' if v.get('nota') else '') + '</p>' if lang != 'it' else ''
+    body = f'''<div class="fm-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <main id="contenuto" class="pagina">
+    {bric}
+    <article>
+      {hero}
+      <header class="fm-testa">
+        <span class="label gold"><a href="{T["base"]}">{T["serie"]}</a> · <time datetime="{v["mese"]}">{nome}</time></span>
+        <h1>{html.escape(v["titolo"])}</h1>
+        <p class="fm-dek">{html.escape(typo(v["sommario"]), quote=False)}</p>
+        <div class="fm-meta"><p class="firma-art">{T["di"]} <a href="{T["home"]}" rel="author">Riccardo Benotti</a></p><time datetime="{v["pubblicato"]}">{_data(v["pubblicato"][:10], lang)}</time><span>{T["min"].format(minuti)}</span>{_condividi(SITE + path, v["titolo"], lang)}</div>
+      </header>
+      <div class="fm-corpo">
+{corpo}      </div>{nota}
+      <div class="filo-chiusa">{CHIUSA}</div>
+      {_galleria(puntate, v["mese"], nome, lang)}
+      <div class="meta puntata-meta">{piede}<a href="{T["base"]}">{T["tutti"]}</a><a href="{T["filo"]}">{T["giorno"]}</a></div>
+    </article>
+    {vic}
+  </main>
+</div>
+<dialog class="fm-lb" aria-label="{T["foto_ingr"]}"><button type="button" aria-label="{T["chiudi"]}">×</button><figure><img src="" alt=""><figcaption></figcaption></figure></dialog>
+{JS_MESE.replace("__COPIATO__", T["copiato"])}'''
+    img_url = SITE + '/img/filo/' + grande if grande else SITE + '/img/og-2.jpg'
+    leone = {'it': LEONE_LD, 'en': LEONE_LD_EN, 'es': LEONE_LD_ES}[lang]
+    alt_head = {'it': 'Papa Leone XIV', 'en': 'Pope Leo XIV', 'es': 'Papa León XIV'}[lang]
+    kw0 = {'it': f'Leone XIV, papa Leone XIV, {nome}, {SERIE_MESE}, Santa Sede',
+           'en': f'Leo XIV, Pope Leo XIV, {nome}, {SERIE_MESE_EN}, Holy See',
+           'es': f'León XIV, papa León XIV, {nome}, {SERIE_MESE_ES}, Santa Sede'}[lang]
+    if lang == 'en':
+        base_su = [{"@id": SITE + f'/en/filo/{p["slug"]}/#articolo'} if p['slug'] in EN_MAP else {"@id": SITE + p['url'] + '#articolo'} for p in puntate if p['data'].startswith(k)]
+    elif lang == 'es':
+        base_su = [{"@id": SITE + f'/es/filo/{p["slug"]}/#articolo'} if p['slug'] in ES_MAP else {"@id": SITE + p['url'] + '#articolo'} for p in puntate if p['data'].startswith(k)]
+    else:
+        base_su = [{"@id": SITE + p['url'] + '#articolo'} for p in puntate if p['data'].startswith(k)]
+    art = {"@type": "AnalysisNewsArticle", "@id": SITE + path + '#articolo', "headline": v['titolo'],
+           "alternativeHeadline": f'{alt_head}, {nome}', "description": typo(v['sommario']), "abstract": typo(v['sommario']),
+           "datePublished": v['pubblicato'], "dateModified": v.get('modificato', v['pubblicato']),
+           "inLanguage": lang, "url": SITE + path, "mainEntityOfPage": SITE + path,
+           "wordCount": len(testo_piano.split()), "timeRequired": f'PT{minuti}M', "articleSection": T['serie'],
+           "author": {"@type": "Person", "@id": SITE + "/#riccardo-benotti", "name": "Riccardo Benotti", "url": SITE + "/"},
+           "publisher": {"@id": SITE + "/#riccardo-benotti"}, "isPartOf": {"@id": SITE + T['base'] + "#serie"}, "about": leone,
+           "temporalCoverage": f'{k}-01/{k}-{monthrange(int(k[:4]), int(k[5:]))[1]:02d}',
+           "keywords": kw0 + (', ' + v['parole_chiave'] if v.get('parole_chiave') else ''),
+           "image": [img_url] + [SITE + '/img/filo/' + _grande(it['file']) for _, it in v.get('inserti', []) if it['tipo'] == 'foto'],
+           "isBasedOn": base_su}
+    if lang != 'it':
+        art["translationOfWork"] = {"@id": SITE + v['url_it'] + '#articolo'}
+        art["translator"] = {"@id": SITE + "/#riccardo-benotti"}
+    elif trad_di.get(v['slug']):
+        art["workTranslation"] = [{"@id": SITE + p + '#articolo'} for p in trad_di[v['slug']]]
+    if video_ld:
+        art["video"] = video_ld
+    if v.get('menzioni'):
+        art["mentions"] = [{"@type": t, "name": n, "sameAs": f'https://www.wikidata.org/wiki/{q}'} for n, q, t in v['menzioni']]
+    extra = (f'<meta property="article:published_time" content="{v["pubblicato"]}">\n'
+             f'<meta property="article:author" content="{SITE}/">\n<meta property="article:section" content="{T["serie"]}">\n'
+             + (f'<meta property="og:image:width" content="{gw}">\n<meta property="og:image:height" content="{gh}">\n' if grande else '')
+             + (f'<link rel="preload" as="image" imagesrcset="{srcset}" imagesizes="100vw">\n' if grande else '') + CSS_MESE)
+    serie = {"@type": "CreativeWorkSeries", "@id": SITE + T['base'] + "#serie", "name": T['serie'], "url": SITE + T['base'],
+             "inLanguage": lang, "author": {"@id": SITE + "/#riccardo-benotti"}, "about": leone}
+    if lang == 'it':
+        title = v.get('seo') or f'Papa Leone XIV, {nome}: {v["titolo"]} | Il filo del mese'
+    elif lang == 'en':
+        title = v.get('seo') or f'Pope Leo XIV, {nome}: {v["titolo"]} | The Thread of the Month'
+    else:
+        title = v.get('seo') or f'Papa León XIV, {nome}: {v["titolo"]} | El hilo del mes'
+    alt = alt_di[v['slug']]
+    desc = taglia(typo(v.get('descrizione_seo') or v['sommario']), 158)
+    img = ('filo/' + grande) if grande else None
+    if lang == 'it':
+        _pagina(title, desc, path, body, [art, serie, bld], og_type='article', img=img, extra=extra, alt=alt)
+    elif lang == 'en':
+        _pagina_en(title, desc, path, body, [art, serie, bld], alt=alt, switch=v['url_it'], og_type='article', img=img, extra=extra)
+    else:
+        _pagina_es(title, desc, path, body, [art, serie, bld], alt=alt, switch=v['url_it'], og_type='article', img=img, extra=extra)
+    return path, (v.get('modificato') or v['pubblicato'])[:10], img
+
+
+def _indice_mese(lang, voci, alt):
+    T = TXT[lang]
+    righe = ''
+    for v in voci:
+        th = f'<a class="th" href="{T["base"]}{v["slug"]}/" tabindex="-1" aria-hidden="true"><img src="/img/filo/{v["foto"]}" alt="" loading="lazy" width="160" height="107"></a>' if v.get('foto') else ''
+        righe += f'''
+      <li class="voce-mese">
+        {th}<div><time class="mono" datetime="{v["mese"]}">{_nome_mese(v["mese"], lang)}</time>
+        <h2><a href="{T["base"]}{v["slug"]}/">{html.escape(v["titolo"])}</a></h2>
+        <p>{html.escape(typo(v["sommario"]), quote=False)}</p></div>
+      </li>'''
+    if lang == 'it':
+        bric, bld = _briciole([('Home', '/'), (SERIE, '/filo/'), (T['mese_lab'], None)])
+        intro = f'{html.escape(INTRO_MESE)} Le puntate quotidiane sono nell’<a href="/filo/">archivio del filo del giorno</a>.'
+        desc_i = INTRO_MESE
+    else:
+        bric, bld = _briciole([(T['home_lab'], T['home']), (T['serie_giorno'], T['filo']), (T['mese_lab'], None)], T['bric_aria'])
+        desc_i = INTRO_MESE_T[lang]
+        intro = html.escape(desc_i) + {'en': ' The daily instalments are in the <a href="/en/filo/">archive of the Thread of the Day</a>. <a href="/filo/mese/" hreflang="it" lang="it">The Italian originals</a>.',
+                                       'es': ' Las entregas diarias están en el <a href="/es/filo/">archivo del hilo del día</a>. <a href="/filo/mese/" hreflang="it" lang="it">Los originales en italiano</a>.'}[lang]
+    body = f'''<div class="wrap">
+  <main id="contenuto" class="pagina larga">
+    {bric}
+    <span class="label gold">{T["etichetta"]}</span>
+    <h1>{T["h1"]}</h1>
+    {SEGNO}
+    <p class="intro">{intro}</p>
+    <ol class="lista-mese filo-linea">{righe}
+    </ol>
+  </main>
+</div>
+'''
+    leone = {'it': LEONE_LD, 'en': LEONE_LD_EN, 'es': LEONE_LD_ES}[lang]
+    serie = {"@type": "CreativeWorkSeries", "@id": SITE + T['base'] + "#serie", "name": T['serie'], "url": SITE + T['base'],
+             "inLanguage": lang, "author": {"@id": SITE + "/#riccardo-benotti"}, "about": leone}
+    if lang != 'it':
+        serie["translationOfWork"] = {"@id": SITE + "/filo/mese/#serie"}
+    graph = [{"@type": "CollectionPage", "@id": SITE + T['base'], "url": SITE + T['base'], "name": T['serie'],
+              "description": desc_i, "inLanguage": lang, "isPartOf": {"@id": SITE + "/#sito"}, "mainEntity": {"@id": SITE + T['base'] + "#serie"},
+              "author": {"@id": SITE + "/#riccardo-benotti"}}, serie, bld]
+    title = {'it': f'{SERIE_MESE}: il mese di papa Leone XIV | Riccardo Benotti',
+             'en': f'{SERIE_MESE_EN}: the month of Pope Leo XIV | Riccardo Benotti',
+             'es': f'{SERIE_MESE_ES}: el mes del papa León XIV | Riccardo Benotti'}[lang]
+    if lang == 'it':
+        _pagina(title, taglia(desc_i, 158), T['base'], body, graph, alt=alt)
+    elif lang == 'en':
+        _pagina_en(title, taglia(desc_i, 158), T['base'], body, graph, alt=alt, switch='/filo/mese/')
+    else:
+        _pagina_es(title, taglia(desc_i, 158), T['base'], body, graph, alt=alt, switch='/filo/mese/')
+    return (T['base'], max((x.get('modificato') or x['pubblicato']) for x in voci)[:10])
 
 
 def filo_mese(puntate):
@@ -303,132 +647,54 @@ def filo_mese(puntate):
     voci = json.loads((ROOT / 'data' / 'mese.json').read_text())
     if not voci:
         return []
-    urls = []
-    per_data = {p['slug']: p for p in puntate}
-    serie = {"@type": "CreativeWorkSeries", "@id": SITE + "/filo/mese/#serie", "name": SERIE_MESE, "url": SITE + "/filo/mese/",
-             "inLanguage": "it", "author": {"@id": SITE + "/#riccardo-benotti"}, "about": LEONE_LD}
-    for i, v in enumerate(voci):
-        nome = _mese(v['mese'] + '-01')
-        path = f'/filo/mese/{v["slug"]}/'
-        v['url'] = path
-        usati = set()
-        paras = [_par_mese(x, [l for l in v.get('link', []) if l[1] in per_data], usati) for x in v['paragrafi']]
-        testo_piano = ' '.join(x.replace('**', '') for x in v['paragrafi'])
-        minuti = max(1, round(len(testo_piano.split()) / 200))
-        video_ld = []
-        ins = {}
-        for dopo, it in v.get('inserti', []):
-            ins.setdefault(dopo, []).append(it)
-        corpo = ''
-        for k, par in enumerate(paras):
-            corpo += f'<p>{par}</p>\n'
-            for it in ins.get(k, []):
-                corpo += (_viaggio(v) if it['tipo'] == 'viaggio' else _inserto(it, video_ld)) + '\n'
-        hero = ''
-        grande = None
-        if v.get('foto'):
-            w, h = _img_dim(v['foto'])
-            grande = _grande(v['foto'])
-            gw, gh = _img_dim(grande)
-            cap = html.escape(typo(v.get('didascalia', '')), quote=False) + (f'. Foto {html.escape(v["credito"])}' if v.get('credito') else '')
-            if v.get('hero'):
-                # foto di apertura ad alta risoluzione, in più larghezze (file <hero>-<larghezza>.webp)
-                larg = [x for x in (800, 1200, 1600, 2400) if (PUB / 'img' / 'filo' / f'{v["hero"]}-{x}.webp').exists()]
-                srcset = ', '.join(f'/img/filo/{v["hero"]}-{x}.webp {x}w' for x in larg)
-                grande = f'{v["hero"]}-1200.webp'
-                gw, gh = _img_dim(grande)
-                hw, hh = _img_dim(f'{v["hero"]}-{larg[-1]}.webp')
-                src_h = f'{v["hero"]}-1600.webp'
-            else:
-                srcset = f'/img/filo/{v["foto"]} {w}w, /img/filo/{grande} {gw}w'
-                hw, hh, src_h = gw, gh, grande
-            hero = (f'<figure class="fm-hero"><img src="/img/filo/{src_h}" srcset="{srcset}" sizes="100vw" ' + (f'style="object-position:{v["hero_fuoco"]}" ' if v.get("hero_fuoco") else '') + f''
-                    f'width="{hw}" height="{hh}" alt="{html.escape(v.get("didascalia") or v["titolo"])}" fetchpriority="high"><figcaption>{cap}</figcaption></figure>')
-        prec = voci[i + 1] if i + 1 < len(voci) else None
-        succ = voci[i - 1] if i > 0 else None
-        vic = ''
-        if prec or succ:
-            vic = '<nav class="vicine" aria-label="Mesi vicini">'
-            vic += f'<a href="/filo/mese/{prec["slug"]}/" rel="prev"><span class="label">← Mese precedente</span>{html.escape(prec["titolo"])}</a>' if prec else '<span></span>'
-            vic += f'<a href="/filo/mese/{succ["slug"]}/" rel="next" style="text-align:right"><span class="label">Mese successivo →</span>{html.escape(succ["titolo"])}</a>' if succ else '<span></span>'
-            vic += '</nav>'
-        n_punt = sum(1 for p in puntate if p['data'].startswith(v['mese']))
-        bric, bld = _briciole([('Home', '/'), (SERIE, '/filo/'), ('Il filo del mese', '/filo/mese/'), (nome.capitalize(), None)])
-        body = f'''<div class="fm-progress" aria-hidden="true"></div>
-<div class="wrap">
-  <main id="contenuto" class="pagina">
-    {bric}
-    <article>
-      {hero}
-      <header class="fm-testa">
-        <span class="label gold"><a href="/filo/mese/">{SERIE_MESE}</a> · <time datetime="{v["mese"]}">{nome}</time></span>
-        <h1>{html.escape(v["titolo"])}</h1>
-        <p class="fm-dek">{html.escape(typo(v["sommario"]), quote=False)}</p>
-        <div class="fm-meta"><p class="firma-art">di <a href="/" rel="author">Riccardo Benotti</a></p><time datetime="{v["pubblicato"]}">{data_it(v["pubblicato"][:10])}</time><span>{minuti} minuti di lettura</span>{_condividi(SITE + path, v["titolo"])}</div>
-      </header>
-      <div class="fm-corpo">
-{corpo}      </div>
-      <div class="filo-chiusa">{CHIUSA}</div>
-      {_galleria(puntate, v["mese"], nome)}
-      <div class="meta puntata-meta"><a href="{_mese_url(v["mese"] + "-01")}">Le {n_punt} puntate di {nome}</a><a href="/filo/mese/">Tutti gli editoriali del mese</a><a href="/filo/">Il filo del giorno</a></div>
-    </article>
-    {vic}
-  </main>
-</div>
-<dialog class="fm-lb" aria-label="Foto ingrandita"><button type="button" aria-label="Chiudi">×</button><figure><img src="" alt=""><figcaption></figcaption></figure></dialog>
-{JS_MESE}'''
-        img_url = SITE + '/img/filo/' + grande if grande else SITE + '/img/og-2.jpg'
-        art = {"@type": "AnalysisNewsArticle", "@id": SITE + path + '#articolo', "headline": v['titolo'],
-               "alternativeHeadline": f'Papa Leone XIV, {nome}', "description": typo(v['sommario']), "abstract": typo(v['sommario']),
-               "datePublished": v['pubblicato'], "dateModified": v.get('modificato', v['pubblicato']),
-               "inLanguage": "it", "url": SITE + path, "mainEntityOfPage": SITE + path,
-               "wordCount": len(testo_piano.split()), "timeRequired": f'PT{minuti}M', "articleSection": SERIE_MESE,
-               "author": {"@type": "Person", "@id": SITE + "/#riccardo-benotti", "name": "Riccardo Benotti", "url": SITE + "/"},
-               "publisher": {"@id": SITE + "/#riccardo-benotti"}, "isPartOf": {"@id": SITE + "/filo/mese/#serie"}, "about": LEONE_LD,
-               "temporalCoverage": f'{v["mese"]}-01/{v["mese"]}-{monthrange(int(v["mese"][:4]), int(v["mese"][5:]))[1]:02d}',
-               "keywords": f'Leone XIV, papa Leone XIV, {nome}, {SERIE_MESE}, Santa Sede' + (', ' + v['parole_chiave'] if v.get('parole_chiave') else ''),
-               "image": [img_url] + [SITE + '/img/filo/' + _grande(it['file']) for _, it in v.get('inserti', []) if it['tipo'] == 'foto'],
-               "isBasedOn": [{"@id": SITE + p['url'] + '#articolo'} for p in puntate if p['data'].startswith(v['mese'])]}
-        if video_ld:
-            art["video"] = video_ld
-        if v.get('menzioni'):
-            art["mentions"] = [{"@type": t, "name": n, "sameAs": f'https://www.wikidata.org/wiki/{q}'} for n, q, t in v['menzioni']]
-        extra = (f'<meta property="article:published_time" content="{v["pubblicato"]}">\n'
-                 f'<meta property="article:author" content="{SITE}/">\n<meta property="article:section" content="{SERIE_MESE}">\n'
-                 + (f'<meta property="og:image:width" content="{gw}">\n<meta property="og:image:height" content="{gh}">\n' if grande else '')
-                 + (f'<link rel="preload" as="image" imagesrcset="{srcset}" imagesizes="100vw">\n' if grande else '') + CSS_MESE)
-        _pagina(v.get('seo') or f'Papa Leone XIV, {nome}: {v["titolo"]} | Il filo del mese', taglia(typo(v.get('descrizione_seo') or v['sommario']), 158), path, body,
-                [art, serie, bld], og_type='article', img=('filo/' + grande) if grande else None, extra=extra,
-                alt=[('it', path), ('x-default', path)])
-        urls.append((path, (v.get('modificato') or v['pubblicato'])[:10], ('filo/' + grande) if grande else None))
-
-    # --- indice /filo/mese/
-    righe = ''
     for v in voci:
-        th = f'<a class="th" href="{v["url"]}" tabindex="-1" aria-hidden="true"><img src="/img/filo/{v["foto"]}" alt="" loading="lazy" width="160" height="107"></a>' if v.get('foto') else ''
-        righe += f'''
-      <li class="voce-mese">
-        {th}<div><time class="mono" datetime="{v["mese"]}">{_mese(v["mese"] + "-01")}</time>
-        <h2><a href="{v["url"]}">{html.escape(v["titolo"])}</a></h2>
-        <p>{html.escape(typo(v["sommario"]), quote=False)}</p></div>
-      </li>'''
-    bric, bld = _briciole([('Home', '/'), (SERIE, '/filo/'), ('Il filo del mese', None)])
-    body = f'''<div class="wrap">
-  <main id="contenuto" class="pagina larga">
-    {bric}
-    <span class="label gold">Editoriale mensile</span>
-    <h1>Leone, <em>il filo del mese</em></h1>
-    {SEGNO}
-    <p class="intro">{html.escape(INTRO_MESE)} Le puntate quotidiane sono nell’<a href="/filo/">archivio del filo del giorno</a>.</p>
-    <ol class="lista-mese filo-linea">{righe}
-    </ol>
-  </main>
-</div>
-'''
-    graph = [{"@type": "CollectionPage", "@id": SITE + "/filo/mese/", "url": SITE + "/filo/mese/", "name": SERIE_MESE,
-              "description": INTRO_MESE, "inLanguage": "it", "isPartOf": {"@id": SITE + "/#sito"}, "mainEntity": {"@id": SITE + "/filo/mese/#serie"},
-              "author": {"@id": SITE + "/#riccardo-benotti"}}, serie, bld]
-    _pagina(f'{SERIE_MESE}: il mese di papa Leone XIV | Riccardo Benotti', taglia(INTRO_MESE, 158), '/filo/mese/', body, graph,
-            alt=[('it', '/filo/mese/'), ('x-default', '/filo/mese/')])
-    urls.append(('/filo/mese/', max((x.get('modificato') or x['pubblicato']) for x in voci)[:10]))
+        v['url'] = f'/filo/mese/{v["slug"]}/'
+        v['url_it'] = v['url']
+    trad = {}
+    for lang in ('en', 'es'):
+        f = ROOT / 'data' / f'mese_{lang}.json'
+        tm = {t['mese']: t for t in json.loads(f.read_text())} if f.exists() else {}
+        trad[lang] = [_tradotto(v, tm[v['mese']]) for v in voci if v['mese'] in tm]
+    # hreflang: per ogni mese le lingue disponibili
+    alt_di, trad_di = {}, {}
+    MESE_EN.clear(); MESE_ES.clear(); MESE_LINK['en'].clear(); MESE_LINK['es'].clear()
+    for v in voci:
+        a = [('it', v['url'])]
+        for lang in ('en', 'es'):
+            if any(w['slug'] == v['slug'] for w in trad[lang]):
+                p = f'{TXT[lang]["base"]}{v["slug"]}/'
+                a.append((lang, p))
+                trad_di.setdefault(v['slug'], []).append(p)
+                (MESE_EN if lang == 'en' else MESE_ES)[v['url']] = p
+                w = next(w for w in trad[lang] if w['slug'] == v['slug'])
+                MESE_LINK[lang][v['mese']] = (p, w['titolo'])
+        alt_di[v['slug']] = a + [('x-default', v['url'])]
+    urls = []
+    for i, v in enumerate(voci):
+        urls.append(_pagina_mese('it', v, i, voci, puntate, alt_di, trad_di))
+    a_idx = [('it', '/filo/mese/')] + [(l, TXT[l]['base']) for l in ('en', 'es') if trad[l]] + [('x-default', '/filo/mese/')]
+    urls.append(_indice_mese('it', voci, a_idx))
+    for lang in ('en', 'es'):
+        if not trad[lang]:
+            continue
+        for i, v in enumerate(trad[lang]):
+            urls.append(_pagina_mese(lang, v, i, trad[lang], puntate, alt_di, trad_di))
+        urls.append(_indice_mese(lang, trad[lang], a_idx))
+        (MESE_EN if lang == 'en' else MESE_ES)['/filo/mese/'] = TXT[lang]['base']
     return urls
+
+
+def _riga_mese_t(lang, k=None):
+    """Rimando all'editoriale mensile tradotto: negli indici l'ultimo uscito, nelle pagine dei mesi quello del mese."""
+    m = MESE_LINK.get(lang) or {}
+    if not m:
+        return ''
+    if k is not None:
+        if k not in m:
+            return ''
+        u, t = m[k]
+        return {'en': f' The month in one editorial: <a href="{u}">{html.escape(t)}</a>.', 'es': f' El mes en un editorial: <a href="{u}">{html.escape(t)}</a>.'}[lang]
+    u, t = m[max(m)]
+    lab = {'en': ('Monthly editorial', 'All the editorials'), 'es': ('Editorial del mes', 'Todos los editoriales')}[lang]
+    return (f'<p class="ultima-p"><span class="label">{lab[0]}</span> <a href="{u}">{html.escape(t)}</a> · '
+            f'<a href="{TXT[lang]["base"]}">{lab[1]}</a></p>\n    ')

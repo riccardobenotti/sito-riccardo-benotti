@@ -151,7 +151,7 @@ def filo_es(puntate_it, ES, EN):
     {SEGNO}
     <p class="intro">{html.escape(INTRO_ES)} <a href="{LINKEDIN}">Síguela en LinkedIn</a> o con el <a href="/es/filo/feed.xml">canal RSS</a>.</p>
     <p class="nota-trad">{ORIGINALE_ES}</p>
-    <p class="ultima-p"><span class="label">En italiano</span> <a href="/filo/" hreflang="it" lang="it">El archivio completo: {n_it} entregas</a></p>
+    {_riga_mese_t('es')}<p class="ultima-p"><span class="label">En italiano</span> <a href="/filo/" hreflang="it" lang="it">El archivo completo: {n_it} entregas</a></p>
     <p class="ultima-p"><span class="label">En inglés</span> <a href="/en/filo/" hreflang="en" lang="en">Leo, the Thread of the Day: {n_en} entregas</a></p>
     <p class="ultima-p"><span class="label">Última entrega</span> <a href="{punt[0]["url"]}">{punt[0]["titolo_html"]}</a> <time datetime="{punt[0]["data"]}">({data_es(punt[0]["data"])})</time></p>
     {blocchi}
