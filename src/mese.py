@@ -65,6 +65,15 @@ body{overflow-x:clip}
 .fm-graf .tenue{fill:var(--ink-soft)}
 .fm-graf .b80{fill:var(--ink-soft);fill-opacity:0.35}
 .fm-graf .b24{fill:var(--oro)}
+.fm-cron ol{list-style:none;margin:0.2rem 0 0;padding:0;position:relative}
+.fm-cron ol::before{content:"";position:absolute;left:4.35rem;top:0.7rem;bottom:0.7rem;width:1px;background:var(--oro);opacity:0.55}
+.fm-cron li{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:0 1.5rem;padding:0.36rem 0;position:relative}
+.fm-cron li::before{content:"";position:absolute;left:calc(4.35rem - 4px);top:0.82rem;width:9px;height:9px;border-radius:50%;background:var(--paper-alt);box-shadow:inset 0 0 0 1.5px var(--oro)}
+.fm-cron li.forte::before{background:var(--oro);box-shadow:none}
+.fm-cron time{font-size:0.8rem;font-weight:700;letter-spacing:0.02em;color:var(--oro);text-align:right;padding-top:0.18rem;white-space:nowrap}
+.fm-cron li.forte span{font-weight:600}
+.fm-cron a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:0.18em}
+.fm-cron a:hover{text-decoration-color:var(--oro)}
 .fm-gal{width:min(100vw - 2rem,64rem);margin:4rem 0 0 50%;transform:translateX(-50%);padding-top:2rem;border-top:2px solid var(--ink)}
 .fm-gal .sotto{color:var(--ink-soft);margin:0 0 1.4rem}
 .fm-gal ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr));gap:1.4rem 1rem}
@@ -207,6 +216,22 @@ def _numeri(it):
             f'<div class="barra" role="img" aria-label="{html.escape(", ".join(f"{n} {v}" for n, v, _ in it["testi"]))}">{barra}</div><ul class="leg">{leg}</ul></div></div>'
             f'<figcaption>{html.escape(it["nota"])}<span class="fonte">{html.escape(it["fonte"])}</span></figcaption></figure>')
 
+
+def _cronologia(it):
+    li = ''
+    for v in it['voci']:
+        d, testo = v[0], v[1]
+        punt = v[2] if len(v) > 2 else None
+        forte = len(v) > 3 and v[3]
+        t = html.escape(typo(testo), quote=False)
+        if punt:
+            t = f'<a href="/filo/{punt}/">{t}</a>'
+        li += (f'<li{" class=\"forte\"" if forte else ""}><time datetime="{d}">{int(d[8:])} {MESI[int(d[5:7]) - 1][:3]}</time>'
+               f'<span>{t}</span></li>')
+    return (f'<figure class="fm-graf fm-cron" role="group" aria-label="Box: {html.escape(it["titolo"])}"><span class="occhiello">{html.escape(it.get("occhiello", "La cronologia"))}</span>'
+            f'<h3>{html.escape(it["titolo"])}</h3><p class="sotto">{html.escape(typo(it["sotto"]), quote=False)}</p>'
+            f'<ol>{li}</ol><figcaption>{html.escape(it["fonte"])}</figcaption></figure>')
+
 def _inserto(it, video_ld):
     t = it['tipo']
     if t == 'citazione':
@@ -237,6 +262,8 @@ def _inserto(it, video_ld):
         return _grafico()
     if t == 'numeri':
         return _numeri(it)
+    if t == 'cronologia':
+        return _cronologia(it)
     return ''
 
 
@@ -359,16 +386,18 @@ def filo_mese(puntate):
                "author": {"@type": "Person", "@id": SITE + "/#riccardo-benotti", "name": "Riccardo Benotti", "url": SITE + "/"},
                "publisher": {"@id": SITE + "/#riccardo-benotti"}, "isPartOf": {"@id": SITE + "/filo/mese/#serie"}, "about": LEONE_LD,
                "temporalCoverage": f'{v["mese"]}-01/{v["mese"]}-{monthrange(int(v["mese"][:4]), int(v["mese"][5:]))[1]:02d}',
-               "keywords": f'Leone XIV, papa Leone XIV, {nome}, {SERIE_MESE}, Santa Sede',
+               "keywords": f'Leone XIV, papa Leone XIV, {nome}, {SERIE_MESE}, Santa Sede' + (', ' + v['parole_chiave'] if v.get('parole_chiave') else ''),
                "image": [img_url] + [SITE + '/img/filo/' + _grande(it['file']) for _, it in v.get('inserti', []) if it['tipo'] == 'foto'],
                "isBasedOn": [{"@id": SITE + p['url'] + '#articolo'} for p in puntate if p['data'].startswith(v['mese'])]}
         if video_ld:
             art["video"] = video_ld
+        if v.get('menzioni'):
+            art["mentions"] = [{"@type": t, "name": n, "sameAs": f'https://www.wikidata.org/wiki/{q}'} for n, q, t in v['menzioni']]
         extra = (f'<meta property="article:published_time" content="{v["pubblicato"]}">\n'
                  f'<meta property="article:author" content="{SITE}/">\n<meta property="article:section" content="{SERIE_MESE}">\n'
                  + (f'<meta property="og:image:width" content="{gw}">\n<meta property="og:image:height" content="{gh}">\n' if grande else '')
                  + (f'<link rel="preload" as="image" imagesrcset="{srcset}" imagesizes="100vw">\n' if grande else '') + CSS_MESE)
-        _pagina(v.get('seo') or f'Papa Leone XIV, {nome}: {v["titolo"]} | Il filo del mese', taglia(typo(v['sommario']), 158), path, body,
+        _pagina(v.get('seo') or f'Papa Leone XIV, {nome}: {v["titolo"]} | Il filo del mese', taglia(typo(v.get('descrizione_seo') or v['sommario']), 158), path, body,
                 [art, serie, bld], og_type='article', img=('filo/' + grande) if grande else None, extra=extra,
                 alt=[('it', path), ('x-default', path)])
         urls.append((path, (v.get('modificato') or v['pubblicato'])[:10], ('filo/' + grande) if grande else None))
@@ -401,5 +430,5 @@ def filo_mese(puntate):
               "author": {"@id": SITE + "/#riccardo-benotti"}}, serie, bld]
     _pagina(f'{SERIE_MESE}: il mese di papa Leone XIV | Riccardo Benotti', taglia(INTRO_MESE, 158), '/filo/mese/', body, graph,
             alt=[('it', '/filo/mese/'), ('x-default', '/filo/mese/')])
-    urls.append(('/filo/mese/', voci[0]['pubblicato'][:10]))
+    urls.append(('/filo/mese/', max((x.get('modificato') or x['pubblicato']) for x in voci)[:10]))
     return urls

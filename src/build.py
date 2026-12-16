@@ -624,6 +624,13 @@ def main():
             news += (f'  <url><loc>{SITE}{p["url"]}</loc><news:news><news:publication><news:name>Riccardo Benotti</news:name>'
                      f'<news:language>it</news:language></news:publication><news:publication_date>{p["pubblicato"]}</news:publication_date>'
                      f'<news:title>{html.escape(p["titolo_txt"])}</news:title></news:news></url>\n')
+    # anche gli editoriali del filo del mese usciti nelle ultime 48 ore
+    for v in json.loads((ROOT / 'data' / 'mese.json').read_text()):
+        dt = datetime.datetime.fromisoformat(v['pubblicato'])
+        if adesso - dt <= datetime.timedelta(hours=48):
+            news += (f'  <url><loc>{SITE}/filo/mese/{v["slug"]}/</loc><news:news><news:publication><news:name>Riccardo Benotti</news:name>'
+                     f'<news:language>it</news:language></news:publication><news:publication_date>{v["pubblicato"]}</news:publication_date>'
+                     f'<news:title>{html.escape(v["titolo"])}</news:title></news:news></url>\n')
     write('/sitemap-news.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
           'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + news + '</urlset>\n')
     # scheda per assistenti IA (llms.txt)
