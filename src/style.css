@@ -217,6 +217,11 @@ footer .contatto a { color: var(--band-ink); text-decoration-color: var(--band-s
 .voce-mese h2 a { text-decoration: none; }
 .voce-mese h2 a:hover { text-decoration: underline; }
 .voce-mese p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+@media (min-width: 900px) {
+  .voce-mese { grid-template-columns: 18rem minmax(0, 1fr); gap: 0 1.8rem; padding: 1.8rem 0; align-items: center; }
+  .voce-mese h2 { font-size: 1.6rem; }
+  .voce-mese p { font-size: 1.05rem; }
+}
 .voce-mese time, .archivio time { font-weight: 700; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--link); }
 .firma-art { margin: -0.6rem 0 1.4rem; color: var(--ink-soft); }
 .puntata-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
