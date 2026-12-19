@@ -18,6 +18,12 @@ def coppie_en(EN):
     for t in json.loads((ROOT / 'data' / 'temi.json').read_text()):
         if t.get('slug_en'):
             c[f'/filo/temi/{t["slug"]}/'] = f'/en/filo/topics/{t["slug_en"]}/'
+    # pagine di riferimento (riferimento.py)
+    c['/filo/oggi/'] = '/en/filo/today/'
+    c['/filo/collegio-cardinalizio/'] = '/en/filo/college-of-cardinals/'
+    for v in json.loads((ROOT / 'data' / 'viaggi.json').read_text())['viaggi']:
+        if v.get('pagina') and v.get('pagina_en'):
+            c[f'/filo/viaggi/{v["pagina"]}/'] = f'/en/filo/journeys/{v["pagina_en"]}/'
     return c
 
 
@@ -108,6 +114,12 @@ def temi_en(punt, TEMI):
   </main>
 </div>
 '''
+        cr = CRONOLOGIE.get(t['slug']) if CRONOLOGIE.get(t['slug'], {}).get('title_en') else None
+        if cr:  # tema con cronologia (la salute del Papa): titolo, foto e cronologia prima dell'elenco
+            body = re.sub(r'<p class="intro">The instalments of .*?</p>\n    <p class="intro">.*?</p>', lambda m: f'<p class="intro">{typo(cr["intro_en"])}</p>', body, count=1, flags=re.S)
+            body = body.replace(f'<h1>{nome}</h1>', f'<h1>{html.escape(cr["h1_en"][0])} <em>{html.escape(cr["h1_en"][1])}</em></h1>', 1)
+            blocco = cronologia_html(cr, {p['data']: p for p, _ in hit}, 'en')
+            body = body.replace('\n    <ol class="lista-mese filo-linea">', blocco + '\n    <h2 class="viaggi-gruppo">All instalments on the subject</h2>\n    <ol class="lista-mese filo-linea">', 1)
         graph = [{"@type": "CollectionPage", "@id": SITE + path, "url": SITE + path, "name": f'{t["nome_en"]} and Pope Leo XIV: instalments of {SERIE_EN}',
                   "inLanguage": "en", "isPartOf": {"@id": SITE + "/en/filo/topics/"},
                   "about": {"@type": tipo_ld, "name": t['nome_en'], **({"sameAs": f'https://www.wikidata.org/wiki/{t["qid"]}'} if t.get('qid') else {})},
@@ -115,6 +127,12 @@ def temi_en(punt, TEMI):
                   "hasPart": [{"@type": "NewsArticle", "headline": p['titolo_txt'][:110], "url": SITE + p['url'], "datePublished": p['pubblicato']}
                               for p, _ in hit[:60]]}, bld]
         cosa = f'featuring {t["nome_en"]}' if t['tipo'] == 'persona' else f'on “{t["nome_en"]}”'
+        if cr:
+            graph[0]['name'] = cr['title_en']
+            _pagina_en(cr['title_en'], taglia(cr['desc_en'], 158), path, body, graph,
+                       alt=[('it', path_it), ('en', path), ('x-default', path_it)], switch=path_it, img=cr['foto']['file'] + '-1200.webp')
+            urls.append((path, hit[0][0]['data'], cr['foto']['file'] + '-1200.webp'))
+            continue
         _pagina_en(f'{t["nome_en"]} and Pope Leo XIV: all instalments | Leo, the Thread of the Day',
                    taglia(f'The {n} instalments of “{SERIE_EN}” by Riccardo Benotti {cosa}, most recent first: '
                           + '; '.join(p['titolo_txt'] for p, _ in hit[:3]), 158), path, body, graph,
@@ -166,10 +184,13 @@ def viaggi_en(punt):
             titolo = v.get('titolo_en', v['titolo'])
             voci = ''.join(f'''
         <li><time class="mono" datetime="{p["data"]}">{data_en(p["data"])}{bandiera(p, "en")}</time> <a href="{p["url"]}">{p["titolo_html"]}</a></li>''' for p in lista)
+            pag = f'/en/filo/journeys/{v["pagina_en"]}/' if v.get('pagina_en') else ''
+            tit = f'<a href="{pag}">{html.escape(titolo)}</a>' if pag else html.escape(titolo)
+            vai = f'\n      <p class="v-pagina"><a href="{pag}">{"Dates, earlier visits and programme" if tipo == "annunciato" else "The programme day by day, with the Pope’s texts"}</a></p>' if pag else ''
             blocchi += f'''
     <section class="viaggio" id="{v["slug"]}">
-      <h3>{html.escape(titolo)}</h3>
-      <span class="label">{html.escape(v.get("periodo_en", v["periodo"]))} · {len(lista)} {"instalment" if len(lista) == 1 else "instalments"}</span>
+      <h3>{tit}</h3>
+      <span class="label">{html.escape(v.get("periodo_en", v["periodo"]))} · {len(lista)} {"instalment" if len(lista) == 1 else "instalments"}</span>{vai}
       <ol class="viaggio-puntate">{voci}
       </ol>
     </section>'''
@@ -177,7 +198,7 @@ def viaggi_en(punt):
         if blocchi:
             sezioni += f'\n    <h2 class="viaggi-gruppo">{GRUPPI_VIAGGI_EN[tipo]}</h2>{blocchi}'
     prossimo_html = ''.join(f'''
-    <p class="prossimo" style="margin:1.4rem 0 .4rem;padding:.8rem 1rem;border-left:3px solid var(--oro);background:color-mix(in srgb,var(--oro) 7%,transparent)"><b>Next journey:</b> <a href="#{v["slug"]}">{html.escape(v["tappe_en"])}</a>.</p>'''
+    <p class="prossimo" style="margin:1.4rem 0 .4rem;padding:.8rem 1rem;border-left:3px solid var(--oro);background:color-mix(in srgb,var(--oro) 7%,transparent)"><b>Next journey:</b> <a href="{('/en/filo/journeys/' + v['pagina_en'] + '/') if v.get('pagina_en') else '#' + v['slug']}">{html.escape(v["tappe_en"])}</a>.</p>'''
                             for v in cfg['viaggi'] if v['tipo'] == 'annunciato' and v.get('tappe_en'))
     bric, bld = _briciole([('Home', '/en/'), (SERIE_EN, '/en/filo/'), ('Journeys', None)], 'Breadcrumb')
     body = f'''<div class="wrap">

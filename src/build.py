@@ -556,6 +556,8 @@ def main():
     urls += cardinali(puntate)
     urls += viaggi_pagine(puntate) + pagina_oggi(puntate) + collegio(puntate)
     u_te = temi_en(punt_en, TEMI) + viaggi_en(punt_en)
+    if punt_en:
+        u_te += viaggi_pagine(punt_en, 'en') + pagina_oggi(punt_en, 'en') + collegio(None, 'en')
     urls += u_te
     fatte_en = {u for u, *_ in u_en + u_te}
     en_coppie.update({k: v for k, v in EN_COPPIE.items() if v in fatte_en})

@@ -11,7 +11,9 @@
    "file": "rif/salute-del-papa",
    "alt": "Leone XIV stringe la mano al chirurgo Stefano Margaritora, in camice bianco, all’uscita dal Policlinico Gemelli",
    "didascalia": "Roma, 17 ottobre 2026: all’uscita dal Policlinico Gemelli Leone XIV saluta il professor Stefano Margaritora, che lo ha operato.",
-   "credito": "Vatican Media/SIR"
+   "credito": "Vatican Media/SIR",
+   "alt_en": "Pope Leo XIV shakes hands with the surgeon Stefano Margaritora, in a white coat, as he leaves the Gemelli hospital",
+   "didascalia_en": "Rome, 17 October 2026: leaving the Gemelli hospital, Pope Leo XIV greets Professor Stefano Margaritora, who operated on him."
   },
   "eventi": [
    {
@@ -20,6 +22,13 @@
     "fonti": [
      [
       "Bollettino n. 804",
+      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/11/0804/01502.html"
+     ]
+    ],
+    "testo_en": "At the Angelus Pope Leo XIV announces that during some check-ups doctors found a circumscribed nodule on his lung, identified at a very early stage and well localised. He has decided to have an operation, already scheduled for the following days.",
+    "fonti_en": [
+     [
+      "Bulletin no. 804",
       "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/11/0804/01502.html"
      ]
     ]
@@ -32,6 +41,13 @@
       "Bollettino n. 807",
       "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/12/0807/01509.html"
      ]
+    ],
+    "testo_en": "The Prefecture of the Papal Household cancels all audiences until Tuesday 20 October because of the Pope’s stay in hospital.",
+    "fonti_en": [
+     [
+      "Bulletin no. 807",
+      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/12/0807/01509.html"
+     ]
     ]
    },
    {
@@ -40,6 +56,13 @@
     "fonti": [
      [
       "Bollettino n. 809",
+      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/13/0809/01512.html"
+     ]
+    ],
+    "testo_en": "Thoracic surgery. To make the operation radical, the doctors remove the lower lobe of the right lung by video-assisted technique, and the intraoperative histological examination confirms a pulmonary adenocarcinoma. The Pope spends about three hours in the operating theatre, for an operation of about ninety minutes, without complications. The surgical team is led by Professor Stefano Margaritora.",
+    "fonti_en": [
+     [
+      "Bulletin no. 809",
       "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/13/0809/01512.html"
      ]
     ]
@@ -56,6 +79,17 @@
       "Bollettino n. 810",
       "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/14/0810/01513.html"
      ]
+    ],
+    "testo_en": "Post-operative recovery is proceeding normally. Pope Leo XIV does respiratory physiotherapy, walks in his room and concelebrates Mass in a room on the tenth floor. In St Peter’s Square Cardinal Luis Antonio Tagle reads the homily the Pope had prepared for the tenth anniversary of Amoris laetitia.",
+    "fonti_en": [
+     [
+      "Holy See Press Office statement to journalists",
+      ""
+     ],
+     [
+      "Bulletin no. 810",
+      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/14/0810/01513.html"
+     ]
     ]
    },
    {
@@ -64,6 +98,13 @@
     "fonti": [
      [
       "Comunicazione della Sala Stampa della Santa Sede ai giornalisti",
+      ""
+     ]
+    ],
+    "testo_en": "A chest X-ray shows that the operated lung is recovering well. The Pope returns to work and in the afternoon receives Monsignor Paolo Rudelli of the Secretariat of State.",
+    "fonti_en": [
+     [
+      "Holy See Press Office statement to journalists",
       ""
      ]
     ]
@@ -80,6 +121,17 @@
       "Bollettino n. 817",
       "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/16/0817/01524.html"
      ]
+    ],
+    "testo_en": "Tests confirm a steady improvement in his general condition. Pope Leo XIV celebrates Mass in the presence of the doctors and nurses caring for him. From the hospital he holds a telephone conversation with the Russian President, Vladimir Putin, about the town of Oleshky.",
+    "fonti_en": [
+     [
+      "Holy See Press Office statement to journalists",
+      ""
+     ],
+     [
+      "Bulletin no. 817",
+      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/16/0817/01524.html"
+     ]
     ]
    },
    {
@@ -88,6 +140,13 @@
     "fonti": [
      [
       "Bollettino n. 819",
+      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/17/0819/01526.html"
+     ]
+    ],
+    "testo_en": "Pope Leo XIV leaves the Gemelli hospital and returns to the Vatican. On leaving he thanks Professor Margaritora and the medical and nursing team.",
+    "fonti_en": [
+     [
+      "Bulletin no. 819",
       "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/17/0819/01526.html"
      ]
     ]
@@ -100,6 +159,13 @@
       "Bollettino n. 820",
       "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/18/0820/01527.html"
      ]
+    ],
+    "testo_en": "First Angelus after the operation, from the window of the Apostolic Palace, with the announcement of a gradual return to his activities.",
+    "fonti_en": [
+     [
+      "Bulletin no. 820",
+      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/18/0820/01527.html"
+     ]
     ]
    },
    {
@@ -108,6 +174,13 @@
     "fonti": [
      [
       "Comunicazione della Sala Stampa della Santa Sede ai giornalisti",
+      ""
+     ]
+    ],
+    "testo_en": "Histological and molecular biology tests confirm a localised pulmonary adenocarcinoma. According to the oncological assessment no further treatment is needed.",
+    "fonti_en": [
+     [
+      "Holy See Press Office statement to journalists",
       ""
      ]
     ]
@@ -120,6 +193,13 @@
       "Comunicazione della Sala Stampa della Santa Sede ai giornalisti",
       ""
      ]
+    ],
+    "testo_en": "A follow-up X-ray confirms good progress, but the doctors advise against the helicopter flight to Assisi on 27 October as a precaution. A message is sent in the Pope’s place.",
+    "fonti_en": [
+     [
+      "Holy See Press Office statement to journalists",
+      ""
+     ]
     ]
    },
    {
@@ -128,6 +208,13 @@
     "fonti": [
      [
       "Bollettino n. 842",
+      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/26/0842/01560.html"
+     ]
+    ],
+    "testo_en": "Two weeks after the operation the Press Office confirms the journey to Uruguay, Argentina and Peru. Dr Luigi Carbone attests to the Pope’s good health and the absence of contraindications.",
+    "fonti_en": [
+     [
+      "Bulletin no. 842",
       "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/26/0842/01560.html"
      ]
     ]
@@ -140,6 +227,13 @@
       "Santa Sede, parole del Papa ai giornalisti durante il volo",
       "https://www.vatican.va/content/leo-xiv/it/events/event.dir.html/content/vaticanevents/it/2026/11/6/uruguay-volo-andata.html"
      ]
+    ],
+    "testo_en": "On the flight to Montevideo Pope Leo XIV talks to journalists about his illness and urges people not to be afraid of early diagnosis.",
+    "fonti_en": [
+     [
+      "Holy See, the Pope’s words to journalists on the flight",
+      "https://www.vatican.va/content/leo-xiv/en/events/event.dir.html/content/vaticanevents/en/2026/11/6/uruguay-volo-andata.html"
+     ]
     ]
    },
    {
@@ -149,6 +243,13 @@
      [
       "Santa Sede, omelia nelle Pampas de Pimentel",
       "https://www.vatican.va/content/leo-xiv/it/homilies/2026/documents/20261113-peru-messa-chiclayo.html"
+     ]
+    ],
+    "testo_en": "At Mass in Chiclayo, the diocese he once led as bishop, he thanks the faithful for their prayers, “especially for my health during this time of trial which, with God’s help, I am overcoming”.",
+    "fonti_en": [
+     [
+      "Holy See, homily at the Pampas de Pimentel",
+      "https://www.vatican.va/content/leo-xiv/en/homilies/2026/documents/20261113-peru-messa-chiclayo.html"
      ]
     ]
    },
@@ -161,8 +262,23 @@
       "Santa Sede, conferenza stampa durante il volo diretto a Roma",
       "https://www.vatican.va/content/leo-xiv/it/events/event.dir.html/content/vaticanevents/it/2026/11/16/peru-volo-ritorno.html"
      ]
+    ],
+    "testo_en": "At the press conference on the flight back from Lima: “I’m not at 100 per cent, but I’m doing quite well.” The tumour, he explains, was completely contained and no further therapy is needed.",
+    "fonti_en": [
+     [
+      "Holy See, press conference on the flight to Rome",
+      "https://www.vatican.va/content/leo-xiv/en/events/event.dir.html/content/vaticanevents/en/2026/11/16/peru-volo-ritorno.html"
+     ]
     ]
    }
-  ]
+  ],
+  "title_en": "Pope Leo XIV’s health: the lung operation and the official timeline",
+  "desc_en": "From the announcement at the Angelus of 11 October 2026 to surgery at the Gemelli, discharge and the return to travel: Pope Leo XIV’s health day by day, with sources.",
+  "h1_en": [
+   "The health of",
+   "Pope Leo XIV"
+  ],
+  "intro_en": "Pope Leo XIV himself announced, at the Angelus of 11 October 2026, that he needed an operation for a nodule on his lung. Two days later came the surgery at the Gemelli hospital, then convalescence, confirmation that the disease was localised and the return to travel. Below is a timeline built on the Holy See’s bulletins and statements and, further down, every instalment of “Leo, the Thread of the Day” on the subject.",
+  "nota_en": "The Press Office bulletins cited are published in Italian. Quotations not taken from an official English text are our translation from the Italian."
  }
 }

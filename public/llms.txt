@@ -54,7 +54,10 @@ Rubrica quotidiana di Riccardo Benotti sulle notizie e gli appuntamenti di Papa 
 - English edition (adaptation in British English, from the Italian original): https://riccardobenotti.it/en/filo/
 - English RSS feed: https://riccardobenotti.it/en/filo/feed.xml
 - English topics, people and places: https://riccardobenotti.it/en/filo/topics/
-- English journeys of the Pope: https://riccardobenotti.it/en/filo/journeys/
+- English journeys of the Pope, with a page for each apostolic journey (official programme day by day, the Pope's texts, instalments): https://riccardobenotti.it/en/filo/journeys/
+- Pope Leo XIV today (latest instalment, announced engagements, latest Angelus and General Audience): https://riccardobenotti.it/en/filo/today/
+- The College of Cardinals today (electors and non-electors from the Holy See Press Office statistics, full list): https://riccardobenotti.it/en/filo/college-of-cardinals/
+- Pope Leo XIV's health, timeline with official sources: https://riccardobenotti.it/en/filo/topics/the-popes-health/
 - Edición en español (adaptación del original italiano, desde diciembre de 2026): https://riccardobenotti.it/es/filo/
 - Canal RSS en español: https://riccardobenotti.it/es/filo/feed.xml
 

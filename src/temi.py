@@ -115,20 +115,28 @@ EXTRA_TEMI = {'concistoro': '\n    <p class="ultima-p"><span class="label">Appro
 CRONOLOGIE = json.loads((ROOT / 'data' / 'cronologie.json').read_text()) if (ROOT / 'data' / 'cronologie.json').exists() else {}
 
 
-def cronologia_html(cr, per_data):
-    """Cronologia di un tema: data, fatto, fonti ufficiali e rimando alla puntata del giorno (data/cronologie.json)."""
+def cronologia_html(cr, per_data, lang='it'):
+    """Cronologia di un tema: data, fatto, fonti ufficiali e rimando alla puntata del giorno (data/cronologie.json). In inglese i campi *_en."""
+    en = lang == 'en'
     voci = ''
     for e in cr['eventi']:
         d = datetime.date.fromisoformat(e['data'])
-        gg = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'][d.weekday()]
-        fonti = ' · '.join(f'<a href="{html.escape(u)}">{html.escape(t)}</a>' if u else html.escape(t) for t, u in e['fonti'])
+        gg = (['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] if en else
+              ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'])[d.weekday()]
+        fonti = ' · '.join(f'<a href="{html.escape(u)}">{html.escape(t)}</a>' if u else html.escape(t) for t, u in e['fonti_en' if en else 'fonti'])
         pp = per_data.get(e.get('puntata', e['data']))
-        filo = f' · <a href="{pp["url"]}">La puntata del {data_it(pp["data"]).rsplit(" ", 1)[0]}</a>' if pp else ''
-        testo = ''.join(x if x.startswith('<') else typo(x) for x in re.split(r'(<[^>]+>)', e['testo']))
-        voci += (f'\n      <li><time datetime="{e["data"]}"><span class="g">{gg}</span> {d.day} {MESI[d.month - 1]}</time>'
+        if pp:
+            gm = (data_en if en else data_it)(pp['data']).rsplit(' ', 1)[0]
+            filo = f' · <a href="{pp["url"]}">{"The instalment of" if en else "La puntata del"} {gm}</a>'
+        else:
+            filo = ''
+        testo = ''.join(x if x.startswith('<') else typo(x) for x in re.split(r'(<[^>]+>)', e['testo_en' if en else 'testo']))
+        mese = (MONTHS if en else MESI)[d.month - 1]
+        voci += (f'\n      <li><time datetime="{e["data"]}"><span class="g">{gg}</span> {d.day} {mese}</time>'
                  f'<div><p>{testo}</p><p class="cr-fonti">{fonti}{filo}</p></div></li>')
-    return (f'\n    {_figura_rif(cr["foto"])}'
-            f'\n    <h2 class="viaggi-gruppo">La cronologia</h2>'
+    nota = f'\n    <p class="nota-prog">{html.escape(cr["nota_en"])}</p>' if en and cr.get('nota_en') else ''
+    return (f'\n    {_figura_rif(cr["foto"], lang=lang)}'
+            f'\n    <h2 class="viaggi-gruppo">{"The timeline" if en else "La cronologia"}</h2>{nota}'
             f'\n    <ol class="cronologia">{voci}\n    </ol>')
 
 

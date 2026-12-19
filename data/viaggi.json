@@ -70,7 +70,47 @@
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/07/0995/01828.html"
     ]
    ],
-   "annuncio": "2026-12-07"
+   "annuncio": "2026-12-07",
+   "paesi_en": [
+    "Croatia",
+    "Slovenia"
+   ],
+   "intro_en": [
+    "On 7 December 2026 the Holy See Press Office announced Pope Leo XIV’s apostolic journey to Croatia, from 15 to 16 May, and to Slovenia, from 16 to 17 May 2027. The Pope is accepting the invitation of the heads of state and of the Church authorities of both countries.",
+    "In the words of the Press Office director, Matteo Bruni, the programme “will be announced in due course”. This page will carry it stage by stage, with times and texts, as soon as it is published."
+   ],
+   "foto_en": {
+    "alt": "Pope Leo XIV shakes hands with the President of Slovenia, Nataša Pirc Musar, in a room of the Apostolic Palace",
+    "didascalia": "Vatican, 26 October 2026: Pope Leo XIV receives the President of the Republic of Slovenia, Nataša Pirc Musar."
+   },
+   "sezioni_en": [
+    {
+     "titolo": "Popes in Croatia and Slovenia",
+     "paragrafi": [
+      "John Paul II went to Croatia three times: to Zagreb on <a href=\"https://www.vatican.va/content/john-paul-ii/it/speeches/1994/september/documents/hf_jp-ii_spe_19940911_congedo-croazia.html\">10 and 11 September 1994</a>, then <a href=\"https://www.vatican.va/content/john-paul-ii/en/homilies/1998/documents/hf_jp-ii_hom_19981003_croazia-beatification.html\">from 2 to 4 October 1998</a>, to beatify Cardinal Alojzije Stepinac, and <a href=\"https://www.vatican.va/content/john-paul-ii/it/audiences/2003/documents/hf_jp-ii_aud_20030611.html\">from 5 to 9 June 2003</a>, on his hundredth apostolic journey. Benedict XVI was in Zagreb on <a href=\"https://www.vatican.va/content/benedict-xvi/it/travels/2011/documents/trav_ben-xvi_croazia_20110604.html\">4 and 5 June 2011</a>.",
+      "John Paul II visited Slovenia <a href=\"https://www.vatican.va/content/john-paul-ii/it/audiences/1996/documents/hf_jp-ii_aud_19960522.html\">from 17 to 19 May 1996</a>, the first papal visit in the country’s history, and returned on <a href=\"https://www.vatican.va/content/john-paul-ii/en/travels/1999/travels/documents/trav_slovenia-1999.html\">19 September 1999</a> to Maribor, to beatify Bishop Anton Martin Slomšek. Pope Leo XIV will be the first Pope in Slovenia for twenty-eight years and in Croatia for sixteen."
+     ]
+    },
+    {
+     "titolo": "The cardinals of the two countries",
+     "paragrafi": [
+      "In the College of Cardinals Croatia currently has one elector, Cardinal Josip Bozanić, Archbishop emeritus of Zagreb. His successor, Dražen Kutleša, will be created a cardinal at the <a href=\"/filo/concistori/\" hreflang=\"it\" lang=\"it\">consistory of 22 February 2027</a>. Slovenia has one cardinal over 80, Franc Rodé. Figures for the whole College are on the page <a href=\"/en/filo/college-of-cardinals/\">The College of Cardinals today</a>."
+     ]
+    }
+   ],
+   "correlate_en": {
+    "2026-10-05": "In audience: the Slovenian Prime Minister, Janez Janša.",
+    "2026-10-26": "In audience: the Slovenian President, Nataša Pirc Musar.",
+    "2026-12-07": "The journey is announced.",
+    "2026-12-13": "The Archbishop of Zagreb among the seven new cardinals."
+   },
+   "fonti_en": [
+    [
+     "Holy See Press Office, Bulletin no. 995: announcement of the apostolic journey to Croatia and Slovenia",
+     "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/07/0995/01828.html"
+    ]
+   ],
+   "pagina_en": "croatia-slovenia"
   },
   {
    "slug": "uruguay-argentina-peru",
@@ -139,7 +179,46 @@
      "Santa Sede, galleria fotografica: Perù",
      "https://www.vatican.va/content/photogallery/it/eventi/peru2026.html"
     ]
-   ]
+   ],
+   "paesi_en": [
+    "Uruguay",
+    "Argentina",
+    "Peru"
+   ],
+   "intro_en": [
+    "Twelve days in three Latin American countries, from 6 to 17 November 2026. After Uruguay and Argentina came Peru, where Robert Francis Prevost served as an Augustinian missionary and later as Bishop of Chiclayo. The journey came a few weeks after the lung operation of 13 October, and the Press Office confirmed it on 26 October with the doctors’ approval."
+   ],
+   "foto_en": {
+    "alt": "Pope Leo XIV walks among a crowd waving Peruvian flags",
+    "didascalia": "Peru, 13 November 2026: Pope Leo XIV among the faithful."
+   },
+   "fonti_en": [
+    [
+     "Holy See, apostolic journey to Uruguay, Argentina and Peru: programme and texts",
+     "https://www.vatican.va/content/leo-xiv/en/travels/2026/documents/uruguay-argentina-peru-6-17novembre2026.html"
+    ],
+    [
+     "Holy See Press Office, logos and mottos of the journey",
+     "https://press.vatican.va/content/salastampa/it/info/2026/09/21/loghi-e-motti-del-viaggio-apostolico-del-santo-padre-leone-xiv-i.html"
+    ],
+    [
+     "Holy See, missal for the apostolic journey (pdf)",
+     "https://www.vatican.va/content/dam/liturgy/pdf/2026/20261106-17-messale-uruguay-argentina-peru.pdf"
+    ],
+    [
+     "Holy See, photo gallery: Uruguay",
+     "https://www.vatican.va/content/photogallery/en/eventi/uruguay2026.html"
+    ],
+    [
+     "Holy See, photo gallery: Argentina",
+     "https://www.vatican.va/content/photogallery/en/eventi/argentina2026.html"
+    ],
+    [
+     "Holy See, photo gallery: Peru",
+     "https://www.vatican.va/content/photogallery/en/eventi/peru2026.html"
+    ]
+   ],
+   "pagina_en": "uruguay-argentina-peru"
   },
   {
    "slug": "francia",
@@ -198,7 +277,44 @@
      "Santa Sede, galleria fotografica: Metz",
      "https://www.vatican.va/content/photogallery/it/eventi/francia2026-3.html"
     ]
-   ]
+   ],
+   "paesi_en": [
+    "France"
+   ],
+   "intro_en": [
+    "Four days in France, from 25 to 28 September 2026. In Paris, the Élysée, UNESCO headquarters and Notre-Dame, then an evening vigil with young people at the Stade de France in Saint-Denis. Next came Lourdes, with prayer at the Grotto and the torchlight procession, and finally Metz, with the meeting “To the Roots of Europe for peace and unity”."
+   ],
+   "foto_en": {
+    "alt": "Pope Leo XIV kneels before the candlelit Grotto of Massabielle",
+    "didascalia": "Lourdes, 26 September 2026: Pope Leo XIV in prayer at the Grotto of Massabielle."
+   },
+   "fonti_en": [
+    [
+     "Holy See, apostolic journey to France: programme and texts",
+     "https://www.vatican.va/content/leo-xiv/en/travels/2026/documents/francia-25-28settembre2026.html"
+    ],
+    [
+     "Holy See Press Office, logo and motto of the journey",
+     "https://press.vatican.va/content/salastampa/it/info/2026/08/07/logo-e-motto-del-viaggio-apostolico-di-sua-santita-papa-leone-xi.html"
+    ],
+    [
+     "Holy See, missal for the apostolic journey (pdf)",
+     "https://www.vatican.va/content/dam/liturgy/pdf/2026/20260925-28-messale-francia.pdf"
+    ],
+    [
+     "Holy See, photo gallery: Paris",
+     "https://www.vatican.va/content/photogallery/en/eventi/francia2026.html"
+    ],
+    [
+     "Holy See, photo gallery: Lourdes",
+     "https://www.vatican.va/content/photogallery/en/eventi/francia2026-2.html"
+    ],
+    [
+     "Holy See, photo gallery: Metz",
+     "https://www.vatican.va/content/photogallery/en/eventi/francia2026-3.html"
+    ]
+   ],
+   "pagina_en": "france"
   },
   {
    "slug": "spagna",
@@ -259,7 +375,44 @@
      "Santa Sede, galleria fotografica: Santa Cruz de Tenerife",
      "https://www.vatican.va/content/photogallery/it/eventi/spagna2026-4.html"
     ]
-   ]
+   ],
+   "paesi_en": [
+    "Spain"
+   ],
+   "intro_en": [
+    "Seven days in Spain, from 6 to 12 June 2026: Madrid, Barcelona with the Sagrada Família and Montserrat, then the Canary Islands. On Gran Canaria and Tenerife the programme put migrants at the centre, with the meeting at the port of Arguineguín and the visit to the “Las Raíces” centre."
+   ],
+   "foto_en": {
+    "alt": "Pope Leo XIV waves to the crowd from the stage in the floodlit Santiago Bernabéu stadium",
+    "didascalia": "Madrid, 8 June 2026: Pope Leo XIV at the meeting with the diocesan community in the Santiago Bernabéu stadium."
+   },
+   "fonti_en": [
+    [
+     "Holy See, apostolic journey to Spain: programme and texts",
+     "https://www.vatican.va/content/leo-xiv/en/travels/2026/documents/spagna-6-12giugno2026.html"
+    ],
+    [
+     "Holy See, missal for the apostolic journey (pdf)",
+     "https://www.vatican.va/content/dam/liturgy/pdf/2026/20260606-12-messale-spagna.pdf"
+    ],
+    [
+     "Holy See, photo gallery: Madrid",
+     "https://www.vatican.va/content/photogallery/en/eventi/spagna2026.html"
+    ],
+    [
+     "Holy See, photo gallery: Barcelona",
+     "https://www.vatican.va/content/photogallery/en/eventi/spagna2026-2.html"
+    ],
+    [
+     "Holy See, photo gallery: Las Palmas de Gran Canaria",
+     "https://www.vatican.va/content/photogallery/en/eventi/spagna2026-3.html"
+    ],
+    [
+     "Holy See, photo gallery: Santa Cruz de Tenerife",
+     "https://www.vatican.va/content/photogallery/en/eventi/spagna2026-4.html"
+    ]
+   ],
+   "pagina_en": "spain"
   },
   {
    "slug": "africa",
@@ -326,7 +479,47 @@
      "Santa Sede, galleria fotografica: Guinea Equatoriale",
      "https://www.vatican.va/content/photogallery/it/eventi/africa2026-guinea-equatoriale.html"
     ]
-   ]
+   ],
+   "paesi_en": [
+    "Algeria",
+    "Cameroon",
+    "Angola",
+    "Equatorial Guinea"
+   ],
+   "intro_en": [
+    "Eleven days and four African countries, from 13 to 23 April 2026: Algeria, Cameroon, Angola and Equatorial Guinea. In Algeria the Augustinian Pope visited the archaeological site of Hippo, the city where Saint Augustine was bishop, and celebrated Mass in the basilica dedicated to him in Annaba."
+   ],
+   "foto_en": {
+    "alt": "Pope Leo XIV leans out of the popemobile to touch a baby held up in the crowd",
+    "didascalia": "Luanda, 18 April 2026: Pope Leo XIV greets the faithful along the route."
+   },
+   "fonti_en": [
+    [
+     "Holy See, apostolic journey to Algeria, Cameroon, Angola and Equatorial Guinea: programme and texts",
+     "https://www.vatican.va/content/leo-xiv/en/travels/2026/documents/africa-13-23aprile2026.html"
+    ],
+    [
+     "Holy See, missal for the apostolic journey (pdf)",
+     "https://www.vatican.va/content/dam/liturgy/pdf/2026/20260413-23-messale-africa.pdf"
+    ],
+    [
+     "Holy See, photo gallery: Algeria",
+     "https://www.vatican.va/content/photogallery/en/eventi/africa2026-algeria.html"
+    ],
+    [
+     "Holy See, photo gallery: Cameroon",
+     "https://www.vatican.va/content/photogallery/en/eventi/africa2026-camerun.html"
+    ],
+    [
+     "Holy See, photo gallery: Angola",
+     "https://www.vatican.va/content/photogallery/en/eventi/africa2026-angola.html"
+    ],
+    [
+     "Holy See, photo gallery: Equatorial Guinea",
+     "https://www.vatican.va/content/photogallery/en/eventi/africa2026-guinea-equatoriale.html"
+    ]
+   ],
+   "pagina_en": "algeria-cameroon-angola-equatorial-guinea"
   },
   {
    "slug": "monaco",
@@ -367,7 +560,32 @@
      "Santa Sede, galleria fotografica",
      "https://www.vatican.va/content/photogallery/it/eventi/principato-monaco2026.html"
     ]
-   ]
+   ],
+   "paesi_en": [
+    "Principality of Monaco"
+   ],
+   "intro_en": [
+    "A single day, Saturday 28 March 2026, flying by helicopter from the Vatican and returning in the evening. It was Pope Leo XIV’s first international apostolic journey of 2026: a visit to the Prince, a meeting with the Catholic community in the cathedral, young people outside the church of Sainte-Dévote and Mass at the Stade Louis II."
+   ],
+   "foto_en": {
+    "alt": "Pope Leo XIV greets a newborn held up over the barriers by a crowd of young people in yellow caps",
+    "didascalia": "Principality of Monaco, 28 March 2026: Pope Leo XIV among the faithful on the day of the meeting with young people."
+   },
+   "fonti_en": [
+    [
+     "Holy See, apostolic journey to the Principality of Monaco: programme and texts",
+     "https://www.vatican.va/content/leo-xiv/en/travels/2026/documents/principato-di-monaco-28marzo2026.html"
+    ],
+    [
+     "Holy See, missal for the apostolic journey (pdf)",
+     "https://www.vatican.va/content/dam/liturgy/pdf/2026/20260328-messale-monaco.pdf"
+    ],
+    [
+     "Holy See, photo gallery",
+     "https://www.vatican.va/content/photogallery/en/eventi/principato-monaco2026.html"
+    ]
+   ],
+   "pagina_en": "principality-of-monaco"
   },
   {
    "slug": "assisi-2026-10",
