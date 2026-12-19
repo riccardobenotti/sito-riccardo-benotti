@@ -554,6 +554,7 @@ def main():
     urls += temi(puntate, TEMI)
     urls += viaggi(puntate)
     urls += cardinali(puntate)
+    urls += viaggi_pagine(puntate) + pagina_oggi(puntate) + collegio(puntate)
     u_te = temi_en(punt_en, TEMI) + viaggi_en(punt_en)
     urls += u_te
     fatte_en = {u for u, *_ in u_en + u_te}
@@ -658,6 +659,7 @@ exec((SRC / 'filo_es.py').read_text())
 exec((SRC / 'temi.py').read_text())
 exec((SRC / 'viaggi.py').read_text())
 exec((SRC / 'cardinali.py').read_text())
+exec((SRC / 'riferimento.py').read_text())
 exec((SRC / 'temi_en.py').read_text())
 exec((SRC / 'libri.py').read_text())
 

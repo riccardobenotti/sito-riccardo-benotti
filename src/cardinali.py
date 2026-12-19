@@ -59,7 +59,7 @@ def cardinali(puntate):
     <p class="intro">Nel 2026 sono morti {n} cardinali: {html.escape(elenco)}. {"Uno solo, il cardinale " + html.escape(elettori[0]["nome"]) + ", era elettore." if len(elettori) == 1 else ""} Per ciascuno, la data e l’età, il ruolo, il telegramma di cordoglio di papa Leone XIV pubblicato dalla Sala Stampa della Santa Sede e le puntate di «{SERIE}» che ne hanno parlato.</p>{sezioni}
     <h2 class="viaggi-gruppo">Fonti</h2>
     <p>Date, ruoli ed esequie sono tratti dal Bollettino della Sala Stampa della Santa Sede, citato sotto ogni nome. L’età alla morte è quella indicata da <a href="{html.escape(cfg["fonti_eta"][0][1])}">GCatholic</a>.</p>
-    <p class="ultima-p"><a href="/filo/concistori/">I concistori di Leone XIV</a> · <a href="/filo/temi/">Temi, persone e luoghi</a> · <a href="/filo/">Tutte le puntate</a></p>
+    <p class="ultima-p"><a href="/filo/collegio-cardinalizio/">Il Collegio cardinalizio oggi</a> · <a href="/filo/concistori/">I concistori di Leone XIV</a> · <a href="/filo/temi/">Temi, persone e luoghi</a> · <a href="/filo/">Tutte le puntate</a></p>
   </main>
 </div>
 '''
@@ -107,7 +107,7 @@ def cardinali(puntate):
     <p class="prossimo" style="margin:1.4rem 0 .4rem;padding:.8rem 1rem;border-left:3px solid var(--oro);background:color-mix(in srgb,var(--oro) 7%,transparent)"><b>Nuovi cardinali:</b> {"sì, vedi sotto" if creati else (f"{annunciati[0]['numero']} annunciati, saranno creati il {data_it(annunciati[0]['inizio'])}. I nomi sono qui sotto" if annunciati else "nessuno finora. Questa pagina sarà aggiornata quando la Sala Stampa annuncerà un concistoro per la creazione di cardinali")}.</p>{sezioni}
     <h2 class="viaggi-gruppo">Che cos’è un concistoro</h2>
     <p>Il concistoro è la riunione dei cardinali convocata dal Papa. Quello ordinario serve per atti solenni, come la creazione di nuovi cardinali o il voto sulle canonizzazioni. Quello straordinario riunisce tutti i cardinali per affrontare questioni di particolare importanza per la Chiesa.</p>
-    <p class="ultima-p"><a href="/filo/cardinali-morti-2026/">Cardinali morti nel 2026</a> · <a href="/filo/temi/concistoro/">Le puntate sul concistoro</a> · <a href="/filo/">Tutte le puntate</a></p>
+    <p class="ultima-p"><a href="/filo/collegio-cardinalizio/">Il Collegio cardinalizio oggi</a> · <a href="/filo/cardinali-morti-2026/">Cardinali morti nel 2026</a> · <a href="/filo/temi/concistoro/">Le puntate sul concistoro</a> · <a href="/filo/">Tutte le puntate</a></p>
   </main>
 </div>
 '''

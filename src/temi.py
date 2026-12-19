@@ -109,7 +109,27 @@ def _chip(temi, escludi=None):
 
 
 # Rimandi a pagine di approfondimento per alcuni temi
-EXTRA_TEMI = {'concistoro': '\n    <p class="ultima-p"><span class="label">Approfondimento</span> <a href="/filo/concistori/">I concistori di papa Leone XIV: date, temi e nuovi cardinali</a> · <a href="/filo/cardinali-morti-2026/">Cardinali morti nel 2026</a></p>'}
+EXTRA_TEMI = {'concistoro': '\n    <p class="ultima-p"><span class="label">Approfondimento</span> <a href="/filo/concistori/">I concistori di papa Leone XIV: date, temi e nuovi cardinali</a> · <a href="/filo/collegio-cardinalizio/">Il Collegio cardinalizio oggi</a> · <a href="/filo/cardinali-morti-2026/">Cardinali morti nel 2026</a></p>'}
+
+
+CRONOLOGIE = json.loads((ROOT / 'data' / 'cronologie.json').read_text()) if (ROOT / 'data' / 'cronologie.json').exists() else {}
+
+
+def cronologia_html(cr, per_data):
+    """Cronologia di un tema: data, fatto, fonti ufficiali e rimando alla puntata del giorno (data/cronologie.json)."""
+    voci = ''
+    for e in cr['eventi']:
+        d = datetime.date.fromisoformat(e['data'])
+        gg = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'][d.weekday()]
+        fonti = ' · '.join(f'<a href="{html.escape(u)}">{html.escape(t)}</a>' if u else html.escape(t) for t, u in e['fonti'])
+        pp = per_data.get(e.get('puntata', e['data']))
+        filo = f' · <a href="{pp["url"]}">La puntata del {data_it(pp["data"]).rsplit(" ", 1)[0]}</a>' if pp else ''
+        testo = ''.join(x if x.startswith('<') else typo(x) for x in re.split(r'(<[^>]+>)', e['testo']))
+        voci += (f'\n      <li><time datetime="{e["data"]}"><span class="g">{gg}</span> {d.day} {MESI[d.month - 1]}</time>'
+                 f'<div><p>{testo}</p><p class="cr-fonti">{fonti}{filo}</p></div></li>')
+    return (f'\n    {_figura_rif(cr["foto"])}'
+            f'\n    <h2 class="viaggi-gruppo">La cronologia</h2>'
+            f'\n    <ol class="cronologia">{voci}\n    </ol>')
 
 
 def temi(puntate, TEMI):
@@ -148,6 +168,14 @@ def temi(puntate, TEMI):
 </div>
 '''
         path = f'/filo/temi/{t["slug"]}/'
+        cr = CRONOLOGIE.get(t['slug'])
+        img_cr = None
+        if cr:  # tema con cronologia (es. la salute del Papa): titolo, foto e cronologia prima dell'elenco delle puntate
+            body = re.sub(r'<p class="intro">Le puntate di .*?</p>\n    <p class="intro">.*?</p>', lambda m: f'<p class="intro">{typo(cr["intro"])}</p>', body, count=1, flags=re.S)
+            body = body.replace(f'<h1>{html.escape(t["nome"])}</h1>', f'<h1>{html.escape(cr["h1"][0])} <em>{html.escape(cr["h1"][1])}</em></h1>', 1)
+            blocco = cronologia_html(cr, {p['data']: p for p, _ in t['hit']})
+            body = body.replace(f'\n    <ol class="lista-mese filo-linea">', blocco + f'\n    <h2 class="viaggi-gruppo">Tutte le puntate sul tema</h2>\n    <ol class="lista-mese filo-linea">', 1)
+            img_cr = cr['foto']['file'] + '-1200.webp'
         graph = [{"@type": "CollectionPage", "@id": SITE + path, "url": SITE + path, "name": f'{t["nome"]} e papa Leone XIV: le puntate di {SERIE}',
                   "inLanguage": "it", "isPartOf": {"@id": SITE + "/filo/temi/"},
                   "about": {"@type": tipo_ld, "name": t['nome'], **({"sameAs": f'https://www.wikidata.org/wiki/{t["qid"]}'} if t.get('qid') else {})},
@@ -155,10 +183,14 @@ def temi(puntate, TEMI):
                   "hasPart": [{"@type": "NewsArticle", "headline": p['titolo_txt'][:110], "url": SITE + p['url'], "datePublished": p['pubblicato']}
                               for p, _ in t['hit'][:60]]}, bld]
         cosa = 'in cui compare' if t['tipo'] == 'persona' else 'sul tema'
-        _pagina(f'{t["nome"]} e papa Leone XIV: tutte le puntate | Il filo del giorno',
-                taglia(f'Le {n} puntate di «{SERIE}» di Riccardo Benotti {cosa} {t["nome"] if t["tipo"] == "persona" else "«" + t["nome"] + "»"}, dalla più recente: '
-                       + '; '.join(p['titolo_txt'] for p, _ in t['hit'][:3]), 158), path, body, graph)
-        urls.append((path, t['hit'][0][0]['data']))
+        if cr:
+            graph[0]['name'] = cr['title']
+            _pagina(cr['title'], taglia(cr['desc'], 158), path, body, graph, img=img_cr)
+        else:
+            _pagina(f'{t["nome"]} e papa Leone XIV: tutte le puntate | Il filo del giorno',
+                    taglia(f'Le {n} puntate di «{SERIE}» di Riccardo Benotti {cosa} {t["nome"] if t["tipo"] == "persona" else "«" + t["nome"] + "»"}, dalla più recente: '
+                           + '; '.join(p['titolo_txt'] for p, _ in t['hit'][:3]), 158), path, body, graph)
+        urls.append((path, t['hit'][0][0]['data']) + ((img_cr,) if img_cr else ()))
 
     # --- indice dei temi
     gruppi = ''

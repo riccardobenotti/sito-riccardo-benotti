@@ -18,10 +18,13 @@ def viaggi(puntate, forza=False, percorso='/filo/viaggi/'):
             n_tot += 1
             voci = ''.join(f'''
         <li><time class="mono" datetime="{p["data"]}">{data_it(p["data"])}{bandiera(p)}</time> <a href="{p["url"]}">{p["titolo_html"]}</a></li>''' for p in lista)
+            pag = f'/filo/viaggi/{v["pagina"]}/' if v.get('pagina') else ''
+            tit = f'<a href="{pag}">{html.escape(v["titolo"])}</a>' if pag else html.escape(v["titolo"])
+            vai = f'\n      <p class="v-pagina"><a href="{pag}">{"Date, precedenti e programma" if tipo == "annunciato" else "Il programma giorno per giorno, con i testi del Papa"}</a></p>' if pag else ''
             blocchi += f'''
     <section class="viaggio" id="{v["slug"]}">
-      <h3>{html.escape(v["titolo"])}</h3>
-      <span class="label">{html.escape(v["periodo"])} · {len(lista)} {"puntata" if len(lista) == 1 else "puntate"}</span>
+      <h3>{tit}</h3>
+      <span class="label">{html.escape(v["periodo"])} · {len(lista)} {"puntata" if len(lista) == 1 else "puntate"}</span>{vai}
       <ol class="viaggio-puntate">{voci}
       </ol>
     </section>'''
@@ -30,7 +33,7 @@ def viaggi(puntate, forza=False, percorso='/filo/viaggi/'):
         if blocchi:
             sezioni += f'\n    <h2 class="viaggi-gruppo">{nome_g}</h2>{blocchi}'
     prossimo_html = ''.join(f'''
-    <p class="prossimo" style="margin:1.4rem 0 .4rem;padding:.8rem 1rem;border-left:3px solid var(--oro);background:color-mix(in srgb,var(--oro) 7%,transparent)"><b>Prossimo viaggio:</b> <a href="#{v["slug"]}">{html.escape(v["tappe"])}</a>.</p>'''
+    <p class="prossimo" style="margin:1.4rem 0 .4rem;padding:.8rem 1rem;border-left:3px solid var(--oro);background:color-mix(in srgb,var(--oro) 7%,transparent)"><b>Prossimo viaggio:</b> <a href="{('/filo/viaggi/' + v['pagina'] + '/') if v.get('pagina') else '#' + v['slug']}">{html.escape(v["tappe"])}</a>.</p>'''
                             for v in cfg['viaggi'] if v['tipo'] == 'annunciato' and v.get('tappe'))
     bric, bld = _briciole([('Home', '/'), (SERIE, '/filo/'), ('Viaggi', None)])
     body = f'''<div class="wrap">

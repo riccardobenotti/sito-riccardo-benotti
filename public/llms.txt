@@ -46,6 +46,11 @@ Rubrica quotidiana di Riccardo Benotti sulle notizie e gli appuntamenti di Papa 
 - Archivio completo: https://riccardobenotti.it/filo/
 - Feed RSS: https://riccardobenotti.it/filo/feed.xml
 - Leone, il filo del mese (editoriale mensile che rilegge il mese del Papa, da dicembre 2026): https://riccardobenotti.it/filo/mese/
+- Papa Leone XIV oggi (l'ultima puntata, l'agenda annunciata, l'ultimo Angelus e l'ultima udienza generale, aggiornata a ogni puntata): https://riccardobenotti.it/filo/oggi/
+- I viaggi di Papa Leone XIV, con una pagina per ogni viaggio apostolico (programma ufficiale giorno per giorno, testi del Papa, puntate): https://riccardobenotti.it/filo/viaggi/
+- Il Collegio cardinalizio oggi (cardinali elettori e non elettori, dalle statistiche della Sala Stampa della Santa Sede, con l'elenco completo): https://riccardobenotti.it/filo/collegio-cardinalizio/
+- La salute di Papa Leone XIV, cronologia con le fonti ufficiali: https://riccardobenotti.it/filo/temi/salute-del-papa/
+- I concistori di Leone XIV: https://riccardobenotti.it/filo/concistori/
 - English edition (adaptation in British English, from the Italian original): https://riccardobenotti.it/en/filo/
 - English RSS feed: https://riccardobenotti.it/en/filo/feed.xml
 - English topics, people and places: https://riccardobenotti.it/en/filo/topics/

@@ -13,7 +13,64 @@
    "titolo_en": "Croatia and Slovenia",
    "periodo_en": "15-17 May 2027",
    "tappe": "Croazia dal 15 al 16 maggio, Slovenia dal 16 al 17 maggio 2027",
-   "tappe_en": "Croatia from 15 to 16 May, Slovenia from 16 to 17 May 2027"
+   "tappe_en": "Croatia from 15 to 16 May, Slovenia from 16 to 17 May 2027",
+   "pagina": "croazia-slovenia",
+   "inizio": "2027-05-15",
+   "fine": "2027-05-17",
+   "paesi": [
+    "Croazia",
+    "Slovenia"
+   ],
+   "intro": [
+    "Il 7 dicembre 2026 la Sala Stampa della Santa Sede ha annunciato il viaggio apostolico di Leone XIV in Croazia, dal 15 al 16 maggio, e in Slovenia, dal 16 al 17 maggio 2027. Il Papa accoglie l’invito dei capi di Stato e delle autorità ecclesiastiche dei due Paesi.",
+    "Il programma, secondo la dichiarazione del direttore della Sala Stampa Matteo Bruni, «sarà reso noto a suo tempo». Questa pagina lo riporterà tappa per tappa, con gli orari e i testi, appena sarà pubblicato."
+   ],
+   "foto": {
+    "file": "rif/viaggio-croazia-slovenia",
+    "alt": "Leone XIV stringe la mano alla presidente della Slovenia, Nataša Pirc Musar, in una sala del Palazzo apostolico",
+    "didascalia": "Vaticano, 26 ottobre 2026: Leone XIV riceve la presidente della Repubblica di Slovenia, Nataša Pirc Musar.",
+    "credito": "Vatican Media/SIR"
+   },
+   "sezioni": [
+    {
+     "titolo": "I Papi in Croazia e in Slovenia",
+     "paragrafi": [
+      "In Croazia Giovanni Paolo II è stato tre volte: a Zagabria il <a href=\"https://www.vatican.va/content/john-paul-ii/it/speeches/1994/september/documents/hf_jp-ii_spe_19940911_congedo-croazia.html\">10 e 11 settembre 1994</a>, poi <a href=\"https://www.vatican.va/content/john-paul-ii/it/speeches/1998/october/documents/hf_jp-ii_spe_19981002_croazia-arrival.html\">dal 2 al 4 ottobre 1998</a>, per la beatificazione del cardinale Alojzije Stepinac, e <a href=\"https://www.vatican.va/content/john-paul-ii/it/audiences/2003/documents/hf_jp-ii_aud_20030611.html\">dal 5 al 9 giugno 2003</a>, nel suo centesimo viaggio apostolico. Benedetto XVI è stato a Zagabria il <a href=\"https://www.vatican.va/content/benedict-xvi/it/travels/2011/documents/trav_ben-xvi_croazia_20110604.html\">4 e 5 giugno 2011</a>.",
+      "In Slovenia Giovanni Paolo II è andato <a href=\"https://www.vatican.va/content/john-paul-ii/it/audiences/1996/documents/hf_jp-ii_aud_19960522.html\">dal 17 al 19 maggio 1996</a>, la prima visita di un Papa nella storia del Paese, e il <a href=\"https://www.vatican.va/content/john-paul-ii/it/homilies/1999/documents/hf_jp-ii_hom_19990919_slovenia-beatification.html\">19 settembre 1999</a> a Maribor, per la beatificazione del vescovo Anton Martin Slomšek. Leone XIV sarà il primo Papa in Slovenia dopo ventotto anni e in Croazia dopo sedici."
+     ]
+    },
+    {
+     "titolo": "I cardinali dei due Paesi",
+     "paragrafi": [
+      "Nel Collegio cardinalizio la Croazia ha oggi un elettore, il cardinale Josip Bozanić, arcivescovo emerito di Zagabria. Il suo successore, Dražen Kutleša, sarà creato cardinale nel <a href=\"/filo/concistori/\">concistoro del 22 febbraio 2027</a>. La Slovenia ha un cardinale con più di 80 anni, Franc Rodé. I numeri di tutto il Collegio sono nella pagina <a href=\"/filo/collegio-cardinalizio/\">Il Collegio cardinalizio oggi</a>."
+     ]
+    }
+   ],
+   "correlate": [
+    [
+     "2026-10-05",
+     "In udienza il primo ministro sloveno Janez Janša."
+    ],
+    [
+     "2026-10-26",
+     "In udienza la presidente slovena Nataša Pirc Musar."
+    ],
+    [
+     "2026-12-07",
+     "L’annuncio del viaggio."
+    ],
+    [
+     "2026-12-13",
+     "L’arcivescovo di Zagabria tra i sette nuovi cardinali."
+    ]
+   ],
+   "fonti": [
+    [
+     "Sala Stampa della Santa Sede, Bollettino n. 995: annuncio del viaggio apostolico in Croazia e Slovenia",
+     "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/07/0995/01828.html"
+    ]
+   ],
+   "annuncio": "2026-12-07"
   },
   {
    "slug": "uruguay-argentina-peru",
@@ -38,7 +95,51 @@
     "2026-11-18"
    ],
    "titolo_en": "Uruguay, Argentina and Peru",
-   "periodo_en": "November 2026"
+   "periodo_en": "November 2026",
+   "pagina": "uruguay-argentina-peru",
+   "programma": "uruguay-argentina-peru-6-17novembre2026",
+   "inizio": "2026-11-06",
+   "fine": "2026-11-17",
+   "paesi": [
+    "Uruguay",
+    "Argentina",
+    "Perù"
+   ],
+   "intro": [
+    "Dodici giorni in tre Paesi dell’America Latina, dal 6 al 17 novembre 2026. Dopo l’Uruguay e l’Argentina, il Perù, dove Robert Francis Prevost è stato missionario agostiniano e poi vescovo di Chiclayo. Il viaggio arriva poche settimane dopo l’intervento al polmone del 13 ottobre, e la Sala Stampa lo ha confermato il 26 ottobre con il parere favorevole dei medici."
+   ],
+   "foto": {
+    "file": "filo/2026-11-13",
+    "alt": "Leone XIV cammina tra i fedeli che sventolano bandiere del Perù",
+    "didascalia": "Perù, 13 novembre 2026: Leone XIV tra i fedeli.",
+    "credito": "Vatican Media"
+   },
+   "fonti": [
+    [
+     "Santa Sede, Viaggio apostolico in Uruguay, Argentina e Perù: il programma e i testi",
+     "https://www.vatican.va/content/leo-xiv/it/travels/2026/documents/uruguay-argentina-peru-6-17novembre2026.html"
+    ],
+    [
+     "Sala Stampa della Santa Sede, loghi e motti del viaggio",
+     "https://press.vatican.va/content/salastampa/it/info/2026/09/21/loghi-e-motti-del-viaggio-apostolico-del-santo-padre-leone-xiv-i.html"
+    ],
+    [
+     "Santa Sede, messale per il viaggio apostolico (pdf)",
+     "https://www.vatican.va/content/dam/liturgy/pdf/2026/20261106-17-messale-uruguay-argentina-peru.pdf"
+    ],
+    [
+     "Santa Sede, galleria fotografica: Uruguay",
+     "https://www.vatican.va/content/photogallery/it/eventi/uruguay2026.html"
+    ],
+    [
+     "Santa Sede, galleria fotografica: Argentina",
+     "https://www.vatican.va/content/photogallery/it/eventi/argentina2026.html"
+    ],
+    [
+     "Santa Sede, galleria fotografica: Perù",
+     "https://www.vatican.va/content/photogallery/it/eventi/peru2026.html"
+    ]
+   ]
   },
   {
    "slug": "francia",
@@ -55,7 +156,49 @@
     "2026-09-30"
    ],
    "titolo_en": "France: Paris, Lourdes, Metz",
-   "periodo_en": "September 2026"
+   "periodo_en": "September 2026",
+   "pagina": "francia",
+   "programma": "francia-25-28settembre2026",
+   "inizio": "2026-09-25",
+   "fine": "2026-09-28",
+   "paesi": [
+    "Francia"
+   ],
+   "intro": [
+    "Quattro giorni in Francia, dal 25 al 28 settembre 2026. A Parigi l’Eliseo, la sede dell’Unesco e Notre-Dame, la sera la veglia con i giovani allo Stade de France di Saint-Denis. Poi Lourdes, con la preghiera alla Grotta e la processione aux flambeaux, e infine Metz, con l’incontro «Alle radici dell’Europa per la pace e l’unità»."
+   ],
+   "foto": {
+    "file": "filo/2026-09-26",
+    "alt": "Leone XIV in ginocchio davanti alla Grotta di Massabielle illuminata dalle candele",
+    "didascalia": "Lourdes, 26 settembre 2026: Leone XIV in preghiera alla Grotta di Massabielle.",
+    "credito": "Vatican Media"
+   },
+   "fonti": [
+    [
+     "Santa Sede, Viaggio apostolico in Francia: il programma e i testi",
+     "https://www.vatican.va/content/leo-xiv/it/travels/2026/documents/francia-25-28settembre2026.html"
+    ],
+    [
+     "Sala Stampa della Santa Sede, logo e motto del viaggio",
+     "https://press.vatican.va/content/salastampa/it/info/2026/08/07/logo-e-motto-del-viaggio-apostolico-di-sua-santita-papa-leone-xi.html"
+    ],
+    [
+     "Santa Sede, messale per il viaggio apostolico (pdf)",
+     "https://www.vatican.va/content/dam/liturgy/pdf/2026/20260925-28-messale-francia.pdf"
+    ],
+    [
+     "Santa Sede, galleria fotografica: Parigi",
+     "https://www.vatican.va/content/photogallery/it/eventi/francia2026.html"
+    ],
+    [
+     "Santa Sede, galleria fotografica: Lourdes",
+     "https://www.vatican.va/content/photogallery/it/eventi/francia2026-2.html"
+    ],
+    [
+     "Santa Sede, galleria fotografica: Metz",
+     "https://www.vatican.va/content/photogallery/it/eventi/francia2026-3.html"
+    ]
+   ]
   },
   {
    "slug": "spagna",
@@ -74,7 +217,49 @@
     "2026-06-17"
    ],
    "titolo_en": "Spain: Madrid, Barcelona, Canary Islands",
-   "periodo_en": "June 2026"
+   "periodo_en": "June 2026",
+   "pagina": "spagna",
+   "programma": "spagna-6-12giugno2026",
+   "inizio": "2026-06-06",
+   "fine": "2026-06-12",
+   "paesi": [
+    "Spagna"
+   ],
+   "intro": [
+    "Sette giorni in Spagna, dal 6 al 12 giugno 2026: Madrid, Barcellona con la Sagrada Família e Montserrat, poi le Canarie. A Gran Canaria e a Tenerife il programma mette al centro i migranti, con l’incontro al porto di Arguineguín e quello nel centro «Las Raíces»."
+   ],
+   "foto": {
+    "file": "rif/viaggio-spagna",
+    "alt": "Leone XIV saluta la folla dal palco nello stadio Santiago Bernabéu illuminato",
+    "didascalia": "Madrid, 8 giugno 2026: Leone XIV all’incontro con la comunità diocesana nello stadio Santiago Bernabéu.",
+    "credito": "Vatican Media/SIR"
+   },
+   "fonti": [
+    [
+     "Santa Sede, Viaggio apostolico in Spagna: il programma e i testi",
+     "https://www.vatican.va/content/leo-xiv/it/travels/2026/documents/spagna-6-12giugno2026.html"
+    ],
+    [
+     "Santa Sede, messale per il viaggio apostolico (pdf)",
+     "https://www.vatican.va/content/dam/liturgy/pdf/2026/20260606-12-messale-spagna.pdf"
+    ],
+    [
+     "Santa Sede, galleria fotografica: Madrid",
+     "https://www.vatican.va/content/photogallery/it/eventi/spagna2026.html"
+    ],
+    [
+     "Santa Sede, galleria fotografica: Barcellona",
+     "https://www.vatican.va/content/photogallery/it/eventi/spagna2026-2.html"
+    ],
+    [
+     "Santa Sede, galleria fotografica: Las Palmas de Gran Canaria",
+     "https://www.vatican.va/content/photogallery/it/eventi/spagna2026-3.html"
+    ],
+    [
+     "Santa Sede, galleria fotografica: Santa Cruz de Tenerife",
+     "https://www.vatican.va/content/photogallery/it/eventi/spagna2026-4.html"
+    ]
+   ]
   },
   {
    "slug": "africa",
@@ -96,7 +281,52 @@
     "2026-04-23"
    ],
    "titolo_en": "Algeria, Cameroon, Angola and Equatorial Guinea",
-   "periodo_en": "April 2026"
+   "periodo_en": "April 2026",
+   "pagina": "algeria-camerun-angola-guinea-equatoriale",
+   "programma": "africa-13-23aprile2026",
+   "inizio": "2026-04-13",
+   "fine": "2026-04-23",
+   "paesi": [
+    "Algeria",
+    "Camerun",
+    "Angola",
+    "Guinea Equatoriale"
+   ],
+   "intro": [
+    "Undici giorni e quattro Paesi africani, dal 13 al 23 aprile 2026: Algeria, Camerun, Angola e Guinea Equatoriale. In Algeria il Papa agostiniano visita il sito archeologico di Ippona, la città di cui sant’Agostino fu vescovo, e celebra la messa nella basilica a lui dedicata ad Annaba."
+   ],
+   "foto": {
+    "file": "rif/viaggio-africa",
+    "alt": "Leone XIV si sporge dall’auto e accarezza un bambino tenuto in braccio tra la folla",
+    "didascalia": "Luanda, 18 aprile 2026: Leone XIV saluta i fedeli lungo il percorso.",
+    "credito": "Vatican Media/SIR"
+   },
+   "fonti": [
+    [
+     "Santa Sede, Viaggio apostolico in Algeria, Camerun, Angola e Guinea Equatoriale: il programma e i testi",
+     "https://www.vatican.va/content/leo-xiv/it/travels/2026/documents/africa-13-23aprile2026.html"
+    ],
+    [
+     "Santa Sede, messale per il viaggio apostolico (pdf)",
+     "https://www.vatican.va/content/dam/liturgy/pdf/2026/20260413-23-messale-africa.pdf"
+    ],
+    [
+     "Santa Sede, galleria fotografica: Algeria",
+     "https://www.vatican.va/content/photogallery/it/eventi/africa2026-algeria.html"
+    ],
+    [
+     "Santa Sede, galleria fotografica: Camerun",
+     "https://www.vatican.va/content/photogallery/it/eventi/africa2026-camerun.html"
+    ],
+    [
+     "Santa Sede, galleria fotografica: Angola",
+     "https://www.vatican.va/content/photogallery/it/eventi/africa2026-angola.html"
+    ],
+    [
+     "Santa Sede, galleria fotografica: Guinea Equatoriale",
+     "https://www.vatican.va/content/photogallery/it/eventi/africa2026-guinea-equatoriale.html"
+    ]
+   ]
   },
   {
    "slug": "monaco",
@@ -107,7 +337,37 @@
     "2026-03-28"
    ],
    "titolo_en": "Principality of Monaco",
-   "periodo_en": "March 2026"
+   "periodo_en": "March 2026",
+   "pagina": "principato-di-monaco",
+   "programma": "principato-di-monaco-28marzo2026",
+   "inizio": "2026-03-28",
+   "fine": "2026-03-28",
+   "paesi": [
+    "Principato di Monaco"
+   ],
+   "intro": [
+    "Una sola giornata, sabato 28 marzo 2026, con il volo in elicottero dal Vaticano e il rientro in serata. È il primo viaggio apostolico internazionale di Leone XIV nel 2026: la visita al principe, l’incontro con la comunità cattolica in cattedrale, i giovani davanti alla chiesa di Santa Devota e la messa allo Stadio Louis II."
+   ],
+   "foto": {
+    "file": "rif/viaggio-monaco",
+    "alt": "Leone XIV saluta un neonato sollevato oltre le transenne da una folla di giovani con cappellini gialli",
+    "didascalia": "Principato di Monaco, 28 marzo 2026: Leone XIV tra i fedeli, nella giornata dell’incontro con i giovani.",
+    "credito": "Vatican Media/SIR"
+   },
+   "fonti": [
+    [
+     "Santa Sede, Viaggio apostolico nel Principato di Monaco: il programma e i testi",
+     "https://www.vatican.va/content/leo-xiv/it/travels/2026/documents/principato-di-monaco-28marzo2026.html"
+    ],
+    [
+     "Santa Sede, messale per il viaggio apostolico (pdf)",
+     "https://www.vatican.va/content/dam/liturgy/pdf/2026/20260328-messale-monaco.pdf"
+    ],
+    [
+     "Santa Sede, galleria fotografica",
+     "https://www.vatican.va/content/photogallery/it/eventi/principato-monaco2026.html"
+    ]
+   ]
   },
   {
    "slug": "assisi-2026-10",

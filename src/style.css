@@ -737,3 +737,74 @@ footer .crediti { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
 @media (max-width: 760px) {
   .libro-primo > .vl-cover a { flex: 1; display: flex; align-items: center; justify-content: center; }
 }
+/* Pagine di riferimento (dicembre 2026): i singoli viaggi, «Papa Leone XIV oggi», il Collegio cardinalizio, le cronologie dei temi */
+.pagina-rif .foto-rif, .pagina .foto-rif { margin: 1.8rem 0 0; }
+.foto-rif img { aspect-ratio: 3 / 2; object-fit: cover; }
+.foto-rif figcaption .credito { color: var(--ink-soft); font-size: 0.82rem; letter-spacing: 0.02em; }
+.pagina .in-breve { margin-top: 1.8rem; }
+.tappe { margin: 1rem 0 0; color: var(--ink-soft); max-width: 70ch; }
+.tappe .label { margin-right: 0.45rem; }
+.nota-prog { color: var(--ink-soft); font-size: 0.95rem; margin: 0.25rem 0 0; max-width: 64ch; }
+.giorno { margin: 2.1rem 0 0; padding-top: 0.9rem; border-top: 1px solid var(--ink); }
+.giorno h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.9rem; font-family: var(--display); font-weight: 600; font-size: 1.24rem; line-height: 1.2; margin: 0 0 0.6rem; }
+.giorno .g-percorso { font-family: var(--body); font-size: 0.95rem; font-weight: 400; color: var(--oro); }
+.programma { list-style: none; margin: 0; padding: 0; }
+.programma li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 0 1rem; padding: 0.5rem 0; border-bottom: 1px solid color-mix(in srgb, var(--rule) 65%, transparent); }
+.programma li:last-child { border-bottom: 0; }
+.programma .ora { font-variant-numeric: tabular-nums; font-size: 0.92rem; color: var(--ink-soft); padding-top: 0.1rem; }
+.programma p { margin: 0; line-height: 1.5; }
+.programma strong { font-weight: 600; }
+.programma strong a { text-decoration-color: color-mix(in srgb, var(--link) 60%, transparent); }
+.programma a.altro { font-size: 0.93rem; }
+.nel-filo { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0 1.1rem; align-items: start; margin: 0.9rem 0 0; padding: 0.9rem 1rem; background: var(--paper-alt); border-radius: 4px; }
+.nel-filo:not(:has(.th)) { grid-template-columns: minmax(0, 1fr); }
+.nel-filo .th img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; }
+.nel-filo .label { display: block; color: var(--oro); font-size: 0.72rem; }
+.nf-tit { display: block; font-family: var(--display); font-weight: 600; font-size: 1.14rem; line-height: 1.25; margin: 0.25rem 0 0.35rem; color: var(--ink); text-decoration: none; text-wrap: balance; }
+.nf-tit:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.nel-filo p { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--ink-soft); }
+.viaggio-puntate .nota { display: block; color: var(--ink-soft); font-size: 0.92rem; }
+.pagina .viaggio .v-pagina { margin: 0.35rem 0 0; font-weight: 600; }
+@media (max-width: 560px) {
+  .nel-filo { grid-template-columns: 5.6rem minmax(0, 1fr); padding: 0.8rem; }
+  .programma li { grid-template-columns: 3rem minmax(0, 1fr); gap: 0 0.7rem; }
+}
+.oggi-apertura { margin: 2.2rem 0 0; }
+.ultimi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 1.8rem; margin: 2.4rem 0 0; }
+.ultimo { border-top: 1px solid var(--ink); padding-top: 0.8rem; }
+.ultimo h2.label { margin: 0; }
+.ultimo .u-data { margin: 0.2rem 0 0; color: var(--ink-soft); font-size: 0.92rem; }
+.ultimo p { margin: 0.35rem 0 0; font-size: 0.95rem; }
+@media (max-width: 640px) { .ultimi { grid-template-columns: minmax(0, 1fr); } }
+.pagina .cifre { margin-top: 1.8rem; }
+.pagina .cifre dd { font-size: clamp(2.1rem, 6vw, 3.1rem); font-weight: 500; line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; }
+.tab-scroll { overflow-x: auto; margin: 0.8rem 0 0; -webkit-overflow-scrolling: touch; }
+.tabella { width: 100%; border-collapse: collapse; font-size: 0.98rem; font-variant-numeric: tabular-nums; }
+.tabella th, .tabella td { text-align: left; padding: 0.45rem 0.9rem 0.45rem 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+.tabella th:last-child, .tabella td:last-child { padding-right: 0; }
+.tabella thead th { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 1px solid var(--ink); }
+.tabella tbody th { font-weight: 400; }
+.tabella:not(.tab-card) td, .tabella:not(.tab-card) thead th:not(:first-child) { text-align: right; }
+.tabella tfoot th, .tabella tfoot td { font-weight: 700; border-top: 1px solid var(--ink); border-bottom: 0; }
+.tab-card { min-width: 36rem; }
+.tab-card .eta { color: var(--ink-soft); white-space: nowrap; }
+.tab-card td:nth-child(3) { white-space: nowrap; }
+details.altri-card { margin: 1.4rem 0 0; border-top: 1px solid var(--rule); }
+details.altri-card summary { cursor: pointer; font-weight: 600; padding: 0.7rem 0; color: var(--link); }
+.cambi .nota { display: inline; margin-left: 0.4rem; color: var(--oro); font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+.cronologia { list-style: none; margin: 1rem 0 0; padding: 0; }
+.cronologia li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0 1.3rem; padding: 0.95rem 0; border-bottom: 1px solid var(--rule); }
+.cronologia time { font-family: var(--display); font-weight: 600; font-size: 1.08rem; line-height: 1.3; }
+.cronologia time .g { display: block; font-family: var(--body); font-weight: 400; font-size: 0.8rem; color: var(--ink-soft); }
+.cronologia p { margin: 0; }
+.cronologia .cr-fonti { margin-top: 0.35rem; font-size: 0.9rem; color: var(--ink-soft); }
+@media (max-width: 560px) {
+  .cronologia li { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .cronologia time .g { display: inline; margin-right: 0.3rem; }
+}
+.pagina-rif .vicine + .ultima-p, .pagina-rif .viaggio-puntate + .ultima-p, .pagina-rif .fonti + .ultima-p { margin-top: 2rem; }
+@media (max-width: 440px) {
+  .pagina .in-breve, .pagina .cifre { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pagina .in-breve div:nth-child(2), .pagina .cifre div:nth-child(2) { margin-top: 0; border-top: 0; }
+  .pagina .in-breve div:nth-child(even), .pagina .cifre div:nth-child(even) { padding-left: 1rem; border-left: 1px solid var(--rule); }
+}
