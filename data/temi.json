@@ -444,7 +444,7 @@
   "slug": "lavoro",
   "nome": "Lavoro",
   "tipo": "tema",
-  "rx": "\\blavoro\\b(?! sul)|\\blavorator|disoccupa|sindacat",
+  "rx": "(?<!suo )\\blavoro\\b(?! sul)|\\blavorator|disoccupa|sindacat",
   "qid": "Q192581",
   "slug_en": "work",
   "nome_en": "Work"
@@ -471,7 +471,7 @@
   "slug": "cura-del-creato",
   "nome": "Cura del creato",
   "tipo": "tema",
-  "rx": "\\bcreato\\b|ambiental|\\bclima|Laudato si|ecologi|inquinare la creazione|violenza fatta alla terra|(?i:deforestazione)",
+  "rx": "\\bcreato\\b(?! cardinal)|ambiental|\\bclima|Laudato si|ecologi|inquinare la creazione|violenza fatta alla terra|(?i:deforestazione)",
   "qid": "Q7150",
   "slug_en": "care-for-creation",
   "nome_en": "Care for creation"
