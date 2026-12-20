@@ -866,3 +866,84 @@ details.altri-card summary { cursor: pointer; font-weight: 600; padding: 0.7rem 
 .pod-ascolta.in-corso .pod-ic-pausa { display: block; }
 .pod-ascolta .pod-dur { font-weight: 400; opacity: 0.75; padding-left: 0.7rem; border-left: 1px solid color-mix(in srgb, var(--paper) 35%, transparent); }
 @media (max-width: 760px) { .pod-ascolta { display: flex; width: 100%; justify-content: center; font-size: 1.12rem; padding-block: 1rem; } }
+/* Podcast, pagina della puntata: testata con copertina, lettore sulla fascia scura, testo a capitoli */
+.pagina-ep { max-width: 50rem; }
+.pod-testata { display: grid; grid-template-columns: 15rem minmax(0, 1fr); grid-template-areas: 'cop tit' 'cop intro' 'cop dati'; grid-template-rows: auto auto 1fr; gap: 0 2rem; align-items: start; }
+.pod-testata .pod-cop { grid-area: cop; margin: 0; }
+.pod-testata .pod-cop img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 1px 2px rgba(23,40,58,.16), 0 14px 30px -16px rgba(23,40,58,.5); }
+.pod-tit { grid-area: tit; }
+.pod-tit .label a { color: inherit; text-decoration: none; }
+.pod-tit .label a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.pod-tit h1 { margin: 0.35rem 0 0.5rem; font-size: clamp(2.2rem, 5vw, 3.3rem); line-height: 1.05; }
+.pod-testata .intro { grid-area: intro; margin: 1rem 0 0; font-size: 1.08rem; line-height: 1.55; }
+.pod-dati { grid-area: dati; display: flex; flex-wrap: wrap; gap: 0.8rem 2.2rem; margin: 1.2rem 0 0; padding: 0.9rem 0 0; border-top: 1px solid var(--rule); }
+.pod-dati div { min-width: 0; }
+.pod-dati dt { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.pod-dati dd { margin: 0.15rem 0 0; font-size: 1rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pod-lettore { margin: 2.2rem 0 0; padding: 1.4rem 1.5rem 1.1rem; background: var(--band); color: var(--band-ink); border-radius: 6px; }
+.pod-lettore > audio { display: block; width: 100%; }
+.pod-riga { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.3rem; align-items: center; }
+.pod-play { display: grid; place-items: center; width: 4.4rem; height: 4.4rem; padding: 0; border: 0; border-radius: 50%; background: var(--band-ink); color: var(--band); cursor: pointer; transition: transform .15s ease; }
+.pod-play:hover { transform: scale(1.04); }
+.pod-play:focus-visible, .pod-cap button:focus-visible, .pod-sez button:focus-visible, .pod-barra:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+.pod-play svg { width: 2rem; height: 2rem; fill: currentColor; }
+.pod-play .pod-ic-play { margin-left: 0.2rem; }
+.pod-play .pod-ic-pausa, .in-corso .pod-play .pod-ic-play { display: none; }
+.in-corso .pod-play .pod-ic-pausa { display: block; }
+.pod-lab-riga { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.55rem; font-size: 1.05rem; }
+.pod-lab { font-weight: 700; }
+.pod-dur-tot { color: var(--band-soft); }
+.pod-barra { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 1.4rem; margin: 0; background: transparent; cursor: pointer; --p: 0%; }
+.pod-barra::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--band-ink) var(--p), color-mix(in srgb, var(--band-ink) 25%, transparent) var(--p)); }
+.pod-barra::-moz-range-track { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--band-ink) 25%, transparent); }
+.pod-barra::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--band-ink); }
+.pod-barra::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--band-ink); border: 0; }
+.pod-barra::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--band-ink); border: 0; }
+.pod-tempi { display: flex; justify-content: space-between; margin: 0.25rem 0 0; font-size: 0.85rem; color: var(--band-soft); font-variant-numeric: tabular-nums; }
+.pod-cap { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem 1rem; margin: 1.3rem 0 0; padding: 1rem 0 0; border-top: 1px solid color-mix(in srgb, var(--band-ink) 18%, transparent); }
+.pod-cap button { display: flex; gap: 0.6rem; align-items: baseline; width: 100%; padding: 0.35rem 0.5rem; margin-left: -0.5rem; border: 0; border-radius: 4px; background: none; color: var(--band-ink); font: inherit; font-size: 0.98rem; text-align: left; cursor: pointer; }
+.pod-cap button:hover { background: color-mix(in srgb, var(--band-ink) 9%, transparent); }
+.pod-cap-t { min-width: 2.4rem; color: var(--band-soft); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.pod-cap button[aria-current] { background: color-mix(in srgb, var(--band-ink) 14%, transparent); font-weight: 700; }
+.pod-cap button[aria-current] .pod-cap-t { color: var(--band-ink); }
+.pod-lettore .pod-scarica { display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; margin: 1rem 0 0; font-size: 0.92rem; }
+.pod-lettore .pod-scarica a { color: var(--band-soft); text-decoration-color: color-mix(in srgb, var(--band-soft) 50%, transparent); text-underline-offset: 0.2em; }
+.pod-lettore .pod-scarica a:hover { color: var(--band-ink); }
+.pagina-ep .pod-testo { margin-top: 3rem; padding-top: 0; border-top: 0; }
+.pagina-ep .pod-testo h2 { font-family: var(--display); font-weight: 600; font-size: 1.6rem; margin: 0 0 0.4rem; }
+.pagina-ep .pod-testo > p { max-width: 40rem; font-size: 1.06rem; line-height: 1.65; }
+.pod-sez { display: flex; align-items: baseline; gap: 0.8rem; margin: 2.2rem 0 0.8rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.25; }
+.pod-sez button { flex: none; padding: 0.15rem 0.55rem; border: 1px solid var(--rule); border-radius: 999px; background: none; color: var(--oro); font: 600 0.82rem/1.4 var(--body); font-variant-numeric: tabular-nums; cursor: pointer; transform: translateY(-0.12rem); }
+.pod-sez button::before { content: ''; display: inline-block; width: 0; height: 0; margin-right: 0.35rem; border-style: solid; border-width: 0.3rem 0 0.3rem 0.48rem; border-color: transparent transparent transparent currentColor; }
+.pod-sez button:hover { border-color: var(--oro); }
+.pod-sez.in-ascolto { border-top-color: var(--oro); }
+.pod-sez.in-ascolto button { background: var(--oro); border-color: var(--oro); color: var(--paper); }
+.pagina-ep .pod-inserto { max-width: 38rem; margin: 1.6rem 0; padding: 0.4rem 0 0.4rem 1.3rem; }
+.pod-piede { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 3rem; }
+.pod-piede .fonti h2.label { margin: 0 0 0.45rem; }
+.pod-crediti dl { margin: 0; }
+.pod-crediti dl div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0 1rem; padding: 0.2rem 0; }
+.pod-crediti dt { color: var(--ink-soft); font-size: 0.85rem; }
+.pod-crediti dd { margin: 0; color: var(--ink); }
+.pagina-ep .pod-crediti { font-size: 0.98rem; }
+@media (max-width: 760px) {
+  .pod-testata { grid-template-columns: 7.5rem minmax(0, 1fr); grid-template-areas: 'cop tit' 'intro intro' 'dati dati'; grid-template-rows: auto; gap: 0 1.1rem; align-items: center; }
+  .pod-tit h1 { font-size: clamp(1.9rem, 8.4vw, 2.4rem); margin-bottom: 0.3rem; }
+  .pod-tit .filo-segno { display: none; }
+  .pod-testata .intro { margin-top: 1.2rem; font-size: 1.02rem; }
+  .pod-dati { gap: 0.7rem 1.6rem; }
+  .pod-dati div:last-child { flex-basis: 100%; }
+  .pod-lettore { margin-left: -1rem; margin-right: -1rem; padding: 1.2rem 1rem 1rem; border-radius: 0; }
+  .pod-riga { gap: 1rem; }
+  .pod-play { width: 3.8rem; height: 3.8rem; }
+  .pod-cap { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .pod-sez { font-size: 1.18rem; }
+  .pod-crediti dl div { grid-template-columns: minmax(0, 1fr); padding: 0.3rem 0; }
+}
+.pod-lettore > audio[hidden] { display: none; }
+.pod-tit .filo-segno { margin-bottom: 0; }
+.pagina-ep .pod-testo h2 + .pod-sez { border-top: 0; padding-top: 0; margin-top: 1.4rem; }
+.pagina-ep .ultima-p { margin-top: 2.6rem; }
+.pagina-ep .pod-lettore { padding: 1.4rem 1.5rem 1.1rem; border-top: 0; }
+.pagina-ep .pod-testo { padding: 0; }
+@media (max-width: 760px) { .pagina-ep .pod-lettore { padding: 1.2rem 1rem 1rem; } }

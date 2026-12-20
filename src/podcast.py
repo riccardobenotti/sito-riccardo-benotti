@@ -28,16 +28,60 @@ def _player(ep, cls='pod-player', ident=''):
             f'<a href="/audio/{ep["audio"]}">Scarica l’audio della puntata (MP3)</a></audio>')
 
 
-# pulsante grande in cima alla pagina della puntata: avvia e mette in pausa il lettore (i browser non permettono l'avvio automatico)
-ASCOLTA = ('<button class="pod-ascolta" type="button" aria-controls="pod-audio">'
-           '<svg class="pod-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
-           '<svg class="pod-ic-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>'
-           '<span class="pod-lab">Ascolta la puntata</span><span class="pod-dur">{{DUR}}</span></button>\n'
-           '<script>document.addEventListener("DOMContentLoaded",function(){var b=document.querySelector(".pod-ascolta"),a=document.getElementById("pod-audio");if(!b||!a)return;'
-           'function s(){var p=!a.paused;b.classList.toggle("in-corso",p);b.setAttribute("aria-pressed",String(p));'
-           'b.querySelector(".pod-lab").textContent=p?"In ascolto":"Ascolta la puntata";}'
-           'b.addEventListener("click",function(){if(a.paused){a.play();}else{a.pause();}});'
-           'a.addEventListener("play",s);a.addEventListener("pause",s);a.addEventListener("ended",s);});</script>')
+def _mmss(t):
+    return f'{int(t) // 60}:{int(t) % 60:02d}'
+
+
+def _crediti_txt(ep):
+    c = ep['crediti']
+    return c if isinstance(c, str) else ' '.join(f'{k}: {v}.' for k, v in c)
+
+
+# lettore della pagina della puntata: senza JavaScript resta il lettore del browser; con JavaScript compare il lettore
+# del sito, con pulsante grande, barra di avanzamento e capitoli (che seguono i titoletti del testo)
+LETTORE_JS = ('<script>document.addEventListener("DOMContentLoaded",function(){'
+    'var a=document.getElementById("pod-audio"),L=document.querySelector(".pod-lettore");if(!a||!L)return;'
+    'var u=L.querySelector(".pod-ui"),b=L.querySelector(".pod-play"),r=L.querySelector(".pod-barra"),o=L.querySelector(".pod-ora"),D=+L.dataset.durata;'
+    'a.removeAttribute("controls");a.hidden=true;u.hidden=false;'
+    'var cap=[].slice.call(L.querySelectorAll(".pod-cap button")),tit=[].slice.call(document.querySelectorAll(".pod-sez"));'
+    'function f(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}'
+    'function st(){var p=!a.paused;L.classList.toggle("in-corso",p);b.setAttribute("aria-label",p?"Metti in pausa":"Ascolta la puntata");'
+    'L.querySelector(".pod-lab").textContent=p?"In ascolto":"Ascolta";}'
+    'function ag(){var c=a.currentTime||0;r.value=c;o.textContent=f(c);r.setAttribute("aria-valuetext",f(c)+" di "+f(D));'
+    'r.style.setProperty("--p",Math.min(100,c/D*100)+"%");var i=-1;cap.forEach(function(x,k){if(+x.dataset.t<=c+0.3)i=k;});'
+    'var on=c>0||!a.paused;cap.forEach(function(x,k){if(on&&k===i)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");});'
+    'tit.forEach(function(x,k){x.classList.toggle("in-ascolto",on&&k===i);});}'
+    'b.addEventListener("click",function(){if(a.paused)a.play();else a.pause();});'
+    'r.addEventListener("input",function(){a.currentTime=+r.value;ag();});'
+    'function va(t){if(a.readyState>0){a.currentTime=t;}else{a.addEventListener("loadedmetadata",function(){a.currentTime=t;},{once:true});}a.play();ag();}'
+    '[].forEach.call(document.querySelectorAll("button[data-t]"),function(x){x.addEventListener("click",function(){va(+x.dataset.t);});});'
+    'a.addEventListener("timeupdate",ag);["play","pause","ended"].forEach(function(e){a.addEventListener(e,function(){st();ag();});});'
+    '});</script>')
+
+
+def _lettore(ep):
+    """Lettore grande della pagina della puntata, sulla fascia scura del sito."""
+    d = ep['durata']
+    au = ep['audio']
+    capi = [b for b in ep['testo'] if b[0] == 'h']
+    lista = ''.join(f'<li><button type="button" data-t="{t}"><span class="pod-cap-t">{_mmss(t)}</span> {html.escape(n)}</button></li>' for _, n, t in capi)
+    return (f'<section class="pod-lettore" data-durata="{d}" aria-label="Ascolta la puntata">\n'
+            f'      <audio id="pod-audio" controls preload="metadata" src="/audio/{au}"><a href="/audio/{au}">Scarica l’audio della puntata (MP3)</a></audio>\n'
+            f'      <div class="pod-ui" hidden>\n'
+            f'        <div class="pod-riga">\n'
+            f'          <button class="pod-play" type="button" aria-label="Ascolta la puntata">'
+            f'<svg class="pod-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
+            f'<svg class="pod-ic-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>\n'
+            f'          <div class="pod-corsa">\n'
+            f'            <p class="pod-lab-riga"><span class="pod-lab">Ascolta</span><span class="pod-dur-tot">{_durata_txt(d)}</span></p>\n'
+            f'            <input class="pod-barra" type="range" min="0" max="{d}" step="1" value="0" aria-label="Avanzamento della puntata">\n'
+            f'            <p class="pod-tempi"><span class="pod-ora">0:00</span><span>{_mmss(d)}</span></p>\n'
+            f'          </div>\n'
+            f'        </div>\n'
+            f'        <ol class="pod-cap" aria-label="Capitoli">{lista}</ol>\n'
+            f'      </div>\n'
+            f'      <p class="pod-scarica"><a href="/audio/{au}" download>Scarica l’MP3</a><a href="/podcast/feed.xml">Feed RSS del podcast</a></p>\n'
+            f'    </section>\n    {LETTORE_JS}')
 
 
 def _url_ep(ep):
@@ -74,12 +118,16 @@ def podcast():
         u = _url_ep(ep)
         testo = ''
         for blocco in ep['testo']:
-            if blocco[0] == 'p':
+            if blocco[0] == 'h':
+                testo += (f'\n      <h3 class="pod-sez"><button type="button" data-t="{blocco[2]}" aria-label="Ascolta da {_mmss(blocco[2])}">'
+                          f'{_mmss(blocco[2])}</button> {html.escape(blocco[1])}</h3>')
+            elif blocco[0] == 'p':
                 testo += f'\n      <p>{html.escape(typo(blocco[1]), quote=False)}</p>'
             else:
                 lg = f' lang="{blocco[3]}"' if len(blocco) > 3 and blocco[3] != 'it' else ''
                 testo += (f'\n      <blockquote class="pod-inserto"><p{lg}>«{html.escape(blocco[1], quote=False)}»</p>'
                           f'<p class="pod-fonte">{html.escape(typo(blocco[2]), quote=False)}</p></blockquote>')
+        crediti = ''.join(f'<div><dt>{html.escape(k)}</dt><dd>{html.escape(typo(v), quote=False)}</dd></div>' for k, v in ep['crediti'])
         fonti = ''.join(f'\n        <li><a href="{html.escape(fu)}">{html.escape(ft)}</a></li>' for ft, fu in ep['fonti'])
         fili = json.loads((ROOT / 'data' / 'filo.json').read_text())
         tit_f = {p['data']: unb(p['titolo']) for p in fili}
@@ -95,35 +143,42 @@ def podcast():
                    + (f'<a href="{_url_ep(succ)}" style="text-align:right"><span class="label">Puntata successiva</span>{html.escape(succ["titolo"])}</a>' if succ else '')
                    + '</nav>')
         body = f'''<div class="wrap">
-  <main id="contenuto" class="pagina pagina-pod">
+  <main id="contenuto" class="pagina pagina-pod pagina-ep">
     {bric}
-    <span class="label gold">{html.escape(s["titolo"])} · puntata {ep["numero"]}</span>
-    <h1>{html.escape(ep["titolo"])}</h1>
-    {SEGNO}
-    {ASCOLTA.replace("{{DUR}}", f"{round(ep['durata'] / 60)} minuti")}
-    <div class="pod-testa">
-      <figure class="pod-cop">{_cop(s, 600, "(max-width: 760px) 9rem, 13rem")}</figure>
-      <div class="pod-testa-t">
-        <p class="pod-meta"><time datetime="{ep["data"]}">{data_it(ep["data"])}</time> · {_durata_txt(ep["durata"])} · la settimana {html.escape(ep["settimana"])}</p>
-        <p class="intro">{html.escape(typo(ep["sommario"]), quote=False)}</p>
+    <header class="pod-testata">
+      <figure class="pod-cop">{_cop(s, 600, "(max-width: 760px) 7.5rem, 15rem")}</figure>
+      <div class="pod-tit">
+        <span class="label gold"><a href="/podcast/">{html.escape(s["titolo"])}</a> · puntata {ep["numero"]}</span>
+        <h1>{html.escape(ep["titolo"])}</h1>
+        {SEGNO}
       </div>
-    </div>
-    {_player(ep, "pod-player pod-player-grande", ' id="pod-audio"')}
-    <p class="pod-scarica"><a href="/audio/{ep["audio"]}" download>Scarica l’MP3</a> · <a href="/podcast/feed.xml">Feed RSS del podcast</a></p>
+      <p class="intro">{html.escape(typo(ep["sommario"]), quote=False)}</p>
+      <dl class="pod-dati">
+        <div><dt>Uscita</dt><dd><time datetime="{ep["data"]}">{data_it(ep["data"])}</time></dd></div>
+        <div><dt>Durata</dt><dd>{_durata_txt(ep["durata"])}</dd></div>
+        <div><dt>La settimana</dt><dd>{html.escape(ep["settimana"])}</dd></div>
+      </dl>
+    </header>
+    {_lettore(ep)}
     <section class="pod-testo" aria-labelledby="pod-testo-t">
-      <h2 id="pod-testo-t" class="label">Il testo della puntata</h2>{testo}
+      <h2 id="pod-testo-t">Il testo della puntata</h2>{testo}
     </section>
-    <div class="fonti">
-      <span class="label">Le fonti</span>
-      <ul>{fonti}
-      </ul>
-    </div>
-    <div class="fonti pod-filo">
-      <span class="label">Nel filo del giorno</span>
-      <ul class="viaggio-puntate">{filo_l}
-      </ul>
-    </div>
-    <p class="pod-crediti">{html.escape(typo(ep["crediti"]), quote=False)}</p>{vic}
+    <div class="pod-piede">
+      <div class="fonti">
+        <h2 class="label">Le fonti</h2>
+        <ul>{fonti}
+        </ul>
+      </div>
+      <div class="fonti pod-filo">
+        <h2 class="label">Nel filo del giorno</h2>
+        <ul class="viaggio-puntate">{filo_l}
+        </ul>
+      </div>
+      <div class="fonti pod-crediti">
+        <h2 class="label">Crediti</h2>
+        <dl>{crediti}</dl>
+      </div>
+    </div>{vic}
     <p class="ultima-p"><a href="/podcast/">Tutte le puntate del podcast</a> · <a href="/filo/">Leone, il filo del giorno</a></p>
   </main>
 </div>
@@ -201,7 +256,7 @@ def podcast():
    <link>{u}</link>
    <guid isPermaLink="false">riccardobenotti.it/podcast/{ep["slug"]}</guid>
    <pubDate>{email.utils.format_datetime(dt)}</pubDate>
-   <description>{x(typo(ep["sommario"]) + " " + typo(ep["crediti"]) + " Testo e fonti: " + u)}</description>
+   <description>{x(typo(ep["sommario"]) + " " + typo(_crediti_txt(ep)) + " Testo e fonti: " + u)}</description>
    <itunes:summary>{x(typo(ep["sommario"]))}</itunes:summary>
    <enclosure url="{SITE}/audio/{ep["audio"]}" length="{ep["byte"]}" type="audio/mpeg"/>
    <itunes:duration>{ep["durata"]}</itunes:duration>

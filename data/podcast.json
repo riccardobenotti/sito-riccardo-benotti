@@ -11,91 +11,162 @@
    "data": "2026-12-20",
    "pubblicato": "2026-12-20T21:50:00+01:00",
    "audio": "leone-01-quaranta-secondi.mp3",
-   "byte": 10609230,
+   "byte": 10609354,
    "durata": 306,
    "settimana": "dal 14 al 20 dicembre 2026",
-   "sommario": "Novanta messaggi d’odio all’ora, uno ogni quaranta secondi. Dalla testimonianza di Maria Ressa al messaggio di Leone XIV per la pace, dal gesto di Gesù che si china a scrivere per terra alla tregua di Natale tra Russia e Ucraina: il tempo che resta all’uomo per decidere.",
-   "crediti": "Testo e voce di Riccardo Benotti. Inserti audio di Maria Ressa e Leone XIV: Vatican Media. Musica: Ludovico Einaudi, «Fly».",
+   "sommario": "Novanta messaggi d’odio all’ora, uno ogni quaranta secondi. Dalla testimonianza di Maria Ressa al messaggio di Leone XIV per la pace, dal gesto di Gesù che si china a scrivere per terra ai morti di Cala Maluk e alla tregua di Natale tra Russia e Ucraina: il tempo che resta all’uomo per decidere.",
+   "crediti": [
+    [
+     "Testo e voce",
+     "Riccardo Benotti"
+    ],
+    [
+     "Inserti audio",
+     "Maria Ressa e Leone XIV, Vatican Media"
+    ],
+    [
+     "Musica",
+     "Tema originale «Impulso»"
+    ]
+   ],
    "testo": [
     [
-     "p",
-     "Almeno novanta messaggi d’odio all’ora. Li riceveva Maria Ressa, giornalista filippina, premio Nobel per la pace."
+     "h",
+     "Quaranta secondi",
+     0
     ],
     [
      "p",
-     "Martedì, alla presentazione in Vaticano del messaggio di Leone XIV per la pace, Ressa interviene in video. Il Papa scrive che la persona non può mai essere ridotta «a un bersaglio, a un dato o a un calcolo di efficienza». Ressa riprende due parole, bersaglio e dato, e le mette nell’ordine in cui le ha vissute: «Nel 2016 sono stata trasformata in un dato, poi in un bersaglio»."
+     "Almeno novanta messaggi d’odio all’ora. Sono quelli che riceveva Maria Ressa, giornalista filippina, premio Nobel per la pace."
     ],
     [
      "p",
-     "Ecco. Da quando ho cominciato a parlare sono passati quaranta secondi. A novanta messaggi l’ora, è il tempo che passa, in media, fra un messaggio d’odio e l’altro."
+     "Martedì, in Vaticano, si presenta il messaggio di Leone XIV per la pace. Maria Ressa interviene in video. Il Papa scrive che la persona non può mai essere ridotta a un bersaglio, a un dato, a un calcolo di efficienza."
     ],
     [
      "p",
-     "Sono Riccardo Benotti. Questo è Leone, il filo della settimana."
+     "Due parole. Bersaglio e dato. Ressa le mette nell’ordine in cui le ha vissute: «Nel 2016 sono stata trasformata in un dato. Poi in un bersaglio»."
     ],
     [
      "p",
-     "Martedì, scrivendo il Filo del giorno, mi ero fermato su quel «poi» di Maria Ressa. Oggi vorrei tornare a lunedì."
+     "Ecco, da quando ho cominciato a parlare sono passati quaranta secondi. Per Maria Ressa, in media, il tempo fra due messaggi d’odio."
     ],
     [
      "p",
-     "In Vaticano, agli artigiani del silenzio, Leone richiama una scena del Vangelo di Giovanni. Gli scribi e i farisei mettono in mezzo una donna accusata di adulterio. Ricordano a Gesù che la legge di Mosè prescrive di lapidarla. E gli chiedono «Tu che ne dici?». Il Papa si ferma sul gesto che precede la risposta: «Gesù si chinò, si mise a scrivere per terra, e così creò un momento di silenzio, di riflessione»."
+     "Sono Riccardo Benotti e questo è Leone, il filo della settimana."
+    ],
+    [
+     "h",
+     "Il gesto di Gesù",
+     58
     ],
     [
      "p",
-     "Se rileggete il Vangelo, quel gesto lo trovate due volte. In mezzo c’è la risposta: «Chi di voi è senza peccato, getti per primo la pietra contro di lei». La prima volta che Gesù si china, gli accusatori insistono perché risponda. La seconda, se ne vanno. Uno per uno."
+     "Martedì, mentre scrivevo il Filo del giorno, mi sono fermato su quel «poi» di Maria Ressa. Oggi vorrei tornare a lunedì."
     ],
     [
      "p",
-     "Quando si parla di intelligenza artificiale, si dice che l’ultima parola debba spettare all’uomo. Leggendo il messaggio per la pace mi chiedo quanto tempo gli lasciamo per dirla."
+     "In Vaticano Leone incontra gli artigiani del silenzio e ricorda una scena del Vangelo di Giovanni. Scribi e farisei mettono in mezzo una donna accusata di adulterio. Ricordano a Gesù che, per la legge di Mosè, quella donna va lapidata. E gli chiedono: «Tu che ne dici?»."
     ],
     [
      "p",
-     "Il tempo che la macchina guadagna nell’individuare un bersaglio rischia di perderlo chi deve decidere se colpirlo. E se la macchina ha sbagliato? Chi fa in tempo a verificarlo? Nel suo videomessaggio, Maria Ressa usa un’immagine."
+     "Il Papa si ferma sul gesto che precede la risposta: «Gesù si chinò, si mise a scrivere per terra, e così creò un momento di silenzio, di riflessione»."
+    ],
+    [
+     "p",
+     "Se tornate al Vangelo, quel gesto lo trovate due volte. In mezzo c’è la risposta: «Chi di voi è senza peccato, getti per primo la pietra contro di lei». La prima volta che Gesù si china, gli accusatori insistono perché risponda. La seconda, se ne vanno. Uno per uno."
+    ],
+    [
+     "h",
+     "Chi decide?",
+     117
+    ],
+    [
+     "p",
+     "Quando si parla di intelligenza artificiale, si dice che l’ultima parola deve restare all’uomo. Leggendo il messaggio per la pace mi faccio una domanda. Quanto tempo diamo a quell’uomo per dirla?"
+    ],
+    [
+     "p",
+     "La macchina guadagna tempo quando individua un bersaglio. Chi deve decidere se colpirlo rischia di perdere proprio quel tempo. E se la macchina ha sbagliato, chi fa in tempo a verificarlo?"
+    ],
+    [
+     "p",
+     "Nel suo videomessaggio Maria Ressa usa un’immagine."
     ],
     [
      "q",
-     "A human in the loop with seconds to decide isn’t in control; it’s a signature.",
+     "A human in the loop with seconds to decide isn’t in control; it’s a signature",
      "Maria Ressa, videomessaggio del 15 dicembre 2026. Nella traduzione italiana ufficiale: «Un essere umano nel circuito decisionale, con pochi secondi per decidere, non ha il controllo: è una firma».",
      "en"
     ],
     [
-     "p",
-     "Con pochi secondi per decidere, dice Ressa, di quell’uomo resta soltanto una firma. A me è venuta in mente un’altra firma. Quella sul contratto con cui uno Stato compra un’arma."
+     "h",
+     "Le due firme",
+     154
     ],
     [
      "p",
-     "Nel messaggio Leone XIV sostiene gli sforzi per mettere al bando le armi letali autonome. E chiede di esercitare la responsabilità politica «quando il corso degli eventi è ancora aperto»."
+     "Per Maria Ressa, se quell’uomo ha pochi secondi per decidere, non ha il controllo. È una firma."
     ],
     [
      "p",
-     "Il filo della settimana, per me, passa per queste due firme. Chi sta davanti allo schermo fa ancora in tempo a dire di no? E chi ha firmato il contratto, quanto tempo ha avuto per dirlo prima?"
+     "Mi è venuta in mente un’altra firma. Quando uno Stato compra un’arma, qualcuno firma il contratto."
     ],
     [
      "p",
-     "Oggi a mezzogiorno, in piazza San Pietro, il Papa commenta l’Annunciazione. E dice «non temete, viene il Signore!». Dopo l’Angelus prega per le vittime del naufragio di Lampedusa. Tra loro, alcuni bambini. E incoraggia chi contrasta il traffico di esseri umani e soccorre i migranti in pericolo."
+     "Nel messaggio, Leone XIV ribadisce l’impegno della Santa Sede per vietare le armi letali autonome. E chiede alla politica di intervenire quando il corso degli eventi è ancora aperto."
     ],
     [
      "p",
-     "Torno al primo appello. Leone accoglie con speranza l’annuncio della tregua natalizia accettata da Russia e Ucraina."
+     "Per me il filo della settimana passa da queste due firme. Chi sta davanti allo schermo fa ancora in tempo a dire di no? E chi ha firmato il contratto, quanto tempo ha avuto per dirlo prima?"
+    ],
+    [
+     "h",
+     "Lampedusa",
+     193
+    ],
+    [
+     "p",
+     "Venerdì mi sono fermato su un altro avverbio. Ormai."
+    ],
+    [
+     "p",
+     "L’ha usato il parroco di Lampedusa, don Aldo Sciabbarrasi. Parla delle persone che avevano ormai raggiunto le coste dell’isola. Erano partite mercoledì mattina dalla Libia. Nella notte tra giovedì e venerdì il gommone è finito sulla scogliera di Cala Maluk. Diciannove morti. Nove erano bambini."
+    ],
+    [
+     "p",
+     "Ormai è una parola che usiamo quando pensiamo che il peggio sia passato."
+    ],
+    [
+     "p",
+     "Il parroco chiede all’Europa di aprire corridoi umanitari e dice una cosa che dovrebbe essere ovvia. I migranti devono poter arrivare sulla terraferma vivi."
+    ],
+    [
+     "p",
+     "Oggi, dopo l’Angelus, Leone prega per loro. E incoraggia chi combatte il traffico di esseri umani e chi soccorre i migranti in pericolo."
+    ],
+    [
+     "h",
+     "Senza paura",
+     243
+    ],
+    [
+     "p",
+     "Poco prima, dalla stessa finestra, il Papa ha parlato della tregua di Natale. Russia e Ucraina l’hanno accettata. Leone accoglie la notizia con speranza."
     ],
     [
      "q",
-     "Auspico che siano rispettati gli impegni assunti e che tacciano davvero le armi.",
+     "Le popolazioni, stremate dalla guerra, possano ritrovare un po’ di serenità e i fedeli partecipare senza paura alle celebrazioni liturgiche",
      "Leone XIV, dopo l’Angelus del 20 dicembre 2026",
      "it"
     ],
     [
      "p",
-     "Pensa a chi vorrebbe andare a messa a Natale. E prega per un cessate il fuoco definitivo."
+     "Nel pomeriggio, a Roma, il Papa incontra i bambini della parrocchia di San Roberto Bellarmino, ai Parioli. A uno di loro, Angelo, fa gli auguri di compleanno. E dice a tutti: «Con la pioggia, con il freddo, siete tutti qui»."
     ],
     [
      "p",
-     "Nel pomeriggio, a Roma, il Papa incontra i bambini della parrocchia di San Roberto Bellarmino, ai Parioli. Fa gli auguri di compleanno ad Angelo. E dice a tutti «con la pioggia, con il freddo, siete tutti qui». Quel «siete tutti qui» mi fa ripensare all’augurio di mezzogiorno."
-    ],
-    [
-     "p",
-     "Abbiamo cominciato contando quaranta secondi. Per chi vive sotto le bombe, una tregua di Natale si misura anche così. Il tempo di uscire di casa, andare a messa e tornare. Senza paura."
+     "All’inizio abbiamo contato quaranta secondi. Per chi vive sotto le bombe, una tregua di Natale si misura anche così. Il tempo di uscire di casa, andare a messa e tornare. Senza paura."
     ]
    ],
    "fonti": [
@@ -110,6 +181,10 @@
     [
      "Santa Sede, Discorso agli artigiani del silenzio, 14 dicembre 2026",
      "https://www.vatican.va/content/leo-xiv/it/speeches/2026/december/documents/20261214-incontro-dce.html"
+    ],
+    [
+     "SIR, Naufragio a Lampedusa: don Sciabbarrasi, “ho visto i corpi di un bambino e di una donna. L’Europa apra corridoi umanitari”, 18 dicembre 2026",
+     "https://www.agensir.it/quotidiano/2026/12/18/naufragio-a-lampedusa-don-sciabbarrasi-parroco-al-sir-ho-visto-i-corpi-di-un-bambino-e-di-una-donna-leuropa-si-risvegli-e-apra-corridoi-umanitari/"
     ],
     [
      "Santa Sede, Angelus, 20 dicembre 2026",
