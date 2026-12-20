@@ -28,6 +28,9 @@ T = {
 }
 
 
+ISO_PAESI = {'Croazia': 'HR', 'Croatia': 'HR', 'Slovenia': 'SI', 'Uruguay': 'UY', 'Argentina': 'AR', 'Perù': 'PE', 'Peru': 'PE', 'Francia': 'FR', 'France': 'FR', 'Spagna': 'ES', 'Spain': 'ES', 'Algeria': 'DZ', 'Camerun': 'CM', 'Cameroon': 'CM', 'Angola': 'AO', 'Guinea Equatoriale': 'GQ', 'Equatorial Guinea': 'GQ', 'Principato di Monaco': 'MC', 'Principality of Monaco': 'MC'}
+
+
 def _esc(s):
     return html.escape(typo(s), quote=False)
 
@@ -256,7 +259,7 @@ def viaggi_pagine(puntate, lang='it'):
         img = _og(v['foto'])
         ev = {"@type": "Event", "@id": SITE + path + '#viaggio', "name": nome_ev, "startDate": v['inizio'], "endDate": v['fine'],
               "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-              "location": [{"@type": "Country", "name": p} for p in paesi], "description": taglia(intro_txt, 300),
+              "location": [{"@type": "Place", "name": p, "address": {"@type": "PostalAddress", "addressCountry": ISO_PAESI[p]}} for p in paesi], "description": taglia(intro_txt, 300),
               "image": f'{SITE}/img/{img}', "performer": LEONE_LD if lang == 'it' else LEONE_LD_EN, "inLanguage": lang,
               "organizer": {"@type": "Organization", "name": "Santa Sede" if lang == 'it' else "Holy See", "url": "https://www.vatican.va/"},
               "url": SITE + path}
@@ -651,7 +654,7 @@ def collegio(puntate=None, lang='it'):
               "isPartOf": {"@id": SITE + ("/en/filo/" if en else "/filo/")}, "author": {"@id": SITE + "/#riccardo-benotti"},
               "about": {"@type": "Organization", "name": "College of Cardinals" if en else "Collegio cardinalizio"},
               "mainEntity": {"@type": "Dataset", "name": "Cardinal electors and non-electors" if en else "Cardinali elettori e non elettori", "description": intro,
-                             "creator": {"@id": SITE + "/#riccardo-benotti"}, "isBasedOn": (cfg['fonti_en'] if en else cfg['fonti'])[0][1],
+                             "creator": {"@type": "Person", "@id": SITE + "/#riccardo-benotti", "name": "Riccardo Benotti", "url": SITE + "/"}, "isBasedOn": (cfg['fonti_en'] if en else cfg['fonti'])[0][1],
                              "temporalCoverage": oggi.isoformat()}}, bld]
     if en:
         _pagina_en(title, desc, path, body, graph, img='rif/collegio-cardinalizio-1200.webp',

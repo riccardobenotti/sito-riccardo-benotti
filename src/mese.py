@@ -564,7 +564,7 @@ def _pagina_mese(lang, v, i, voci, puntate, alt_di, trad_di):
     if video_ld:
         art["video"] = video_ld
     if v.get('menzioni'):
-        art["mentions"] = [{"@type": t, "name": n, "sameAs": f'https://www.wikidata.org/wiki/{q}'} for n, q, t in v['menzioni']]
+        art["mentions"] = [{"@type": "Thing" if t == "Event" else t, "name": n, "sameAs": f'https://www.wikidata.org/wiki/{q}'} for n, q, t in v['menzioni']]
     extra = (f'<meta property="article:published_time" content="{v["pubblicato"]}">\n'
              f'<meta property="article:author" content="{SITE}/">\n<meta property="article:section" content="{T["serie"]}">\n'
              + (f'<meta property="og:image:width" content="{gw}">\n<meta property="og:image:height" content="{gh}">\n' if grande else '')
