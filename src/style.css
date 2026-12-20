@@ -858,3 +858,11 @@ details.altri-card summary { cursor: pointer; font-weight: 600; padding: 0.7rem 
   .pod-testa { grid-template-columns: 1fr; }
   .pod-cop { max-width: 13rem; }
 }
+.pod-ascolta { display: inline-flex; align-items: center; gap: 0.7rem; margin: 0.2rem 0 1.6rem; padding: 0.85rem 1.5rem 0.85rem 1.15rem; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 700 1.08rem/1.2 var(--body); cursor: pointer; box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 25%, transparent); }
+.pod-ascolta:hover { background: color-mix(in srgb, var(--ink) 88%, var(--oro)); }
+.pod-ascolta:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+.pod-ascolta svg { width: 1.6rem; height: 1.6rem; fill: currentColor; flex: none; }
+.pod-ascolta .pod-ic-pausa, .pod-ascolta.in-corso .pod-ic-play { display: none; }
+.pod-ascolta.in-corso .pod-ic-pausa { display: block; }
+.pod-ascolta .pod-dur { font-weight: 400; opacity: 0.75; padding-left: 0.7rem; border-left: 1px solid color-mix(in srgb, var(--paper) 35%, transparent); }
+@media (max-width: 760px) { .pod-ascolta { display: flex; width: 100%; justify-content: center; font-size: 1.12rem; padding-block: 1rem; } }

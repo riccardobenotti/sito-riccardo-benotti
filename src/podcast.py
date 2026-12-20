@@ -23,9 +23,21 @@ def _cop(serie, w, sizes):
             f'sizes="{sizes}" width="{w}" height="{w}" alt="Copertina del podcast «{html.escape(serie["titolo"])}»" decoding="async">')
 
 
-def _player(ep, cls='pod-player'):
-    return (f'<audio class="{cls}" controls preload="none" src="/audio/{ep["audio"]}">'
+def _player(ep, cls='pod-player', ident=''):
+    return (f'<audio class="{cls}"{ident} controls preload="none" src="/audio/{ep["audio"]}">'
             f'<a href="/audio/{ep["audio"]}">Scarica l’audio della puntata (MP3)</a></audio>')
+
+
+# pulsante grande in cima alla pagina della puntata: avvia e mette in pausa il lettore (i browser non permettono l'avvio automatico)
+ASCOLTA = ('<button class="pod-ascolta" type="button" aria-controls="pod-audio">'
+           '<svg class="pod-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
+           '<svg class="pod-ic-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>'
+           '<span class="pod-lab">Ascolta la puntata</span><span class="pod-dur">{{DUR}}</span></button>\n'
+           '<script>document.addEventListener("DOMContentLoaded",function(){var b=document.querySelector(".pod-ascolta"),a=document.getElementById("pod-audio");if(!b||!a)return;'
+           'function s(){var p=!a.paused;b.classList.toggle("in-corso",p);b.setAttribute("aria-pressed",String(p));'
+           'b.querySelector(".pod-lab").textContent=p?"In ascolto":"Ascolta la puntata";}'
+           'b.addEventListener("click",function(){if(a.paused){a.play();}else{a.pause();}});'
+           'a.addEventListener("play",s);a.addEventListener("pause",s);a.addEventListener("ended",s);});</script>')
 
 
 def _url_ep(ep):
@@ -88,6 +100,7 @@ def podcast():
     <span class="label gold">{html.escape(s["titolo"])} · puntata {ep["numero"]}</span>
     <h1>{html.escape(ep["titolo"])}</h1>
     {SEGNO}
+    {ASCOLTA.replace("{{DUR}}", f"{round(ep['durata'] / 60)} minuti")}
     <div class="pod-testa">
       <figure class="pod-cop">{_cop(s, 600, "(max-width: 760px) 9rem, 13rem")}</figure>
       <div class="pod-testa-t">
@@ -95,7 +108,7 @@ def podcast():
         <p class="intro">{html.escape(typo(ep["sommario"]), quote=False)}</p>
       </div>
     </div>
-    {_player(ep, "pod-player pod-player-grande")}
+    {_player(ep, "pod-player pod-player-grande", ' id="pod-audio"')}
     <p class="pod-scarica"><a href="/audio/{ep["audio"]}" download>Scarica l’MP3</a> · <a href="/podcast/feed.xml">Feed RSS del podcast</a></p>
     <section class="pod-testo" aria-labelledby="pod-testo-t">
       <h2 id="pod-testo-t" class="label">Il testo della puntata</h2>{testo}
