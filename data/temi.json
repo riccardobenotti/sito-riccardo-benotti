@@ -282,7 +282,7 @@
   "slug": "migranti",
   "nome": "Migranti e rifugiati",
   "tipo": "tema",
-  "rx": "migrant|rifugiat",
+  "rx": "migrant|rifugiat|naufrag",
   "qid": "Q177626",
   "slug_en": "migrants-and-refugees",
   "nome_en": "Migrants and refugees"
@@ -408,7 +408,7 @@
   "slug": "pace",
   "nome": "Pace",
   "tipo": "tema",
-  "rx": "\\bpace\\b|\\bdisarm",
+  "rx": "\\bpace\\b|\\bdisarm|\\btregua\\b|cessate il fuoco|cessate-il-fuoco",
   "qid": "Q454",
   "slug_en": "peace",
   "nome_en": "Peace"
