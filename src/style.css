@@ -808,3 +808,53 @@ details.altri-card summary { cursor: pointer; font-weight: 600; padding: 0.7rem 
   .pagina .in-breve div:nth-child(2), .pagina .cifre div:nth-child(2) { margin-top: 0; border-top: 0; }
   .pagina .in-breve div:nth-child(even), .pagina .cifre div:nth-child(even) { padding-left: 1rem; border-left: 1px solid var(--rule); }
 }
+
+/* Podcast «Leone, il filo della settimana» */
+.pod-player { display: block; width: 100%; height: 2.6rem; margin: 0.9rem 0 0.4rem; border-radius: 999px; }
+.pod-player-grande { margin: 1.6rem 0 0.5rem; }
+.pod-home { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); grid-template-areas: 'cop testo' 'cop player' 'cop link'; grid-template-rows: auto auto 1fr; gap: 0 1.4rem; align-items: start; margin: 1.6rem 0 0.4rem; padding: 1.2rem; background: var(--paper-alt); border-top: 3px solid var(--oro); border-radius: 0 0 4px 4px; }
+.pod-home-cop { grid-area: cop; }
+.pod-home > .pod-player { grid-area: player; }
+.pod-home-link { grid-area: link; }
+.pod-home-cop img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.pod-home-testo { grid-area: testo; min-width: 0; }
+.pod-home-testo .label { display: block; margin-bottom: 0.35rem; }
+.pod-home-tit { display: block; font-family: var(--display); font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.15; font-weight: 600; color: var(--ink); text-decoration: none; }
+.pod-home-tit:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.pod-home-serie { margin: 0.35rem 0 0; color: var(--ink-soft); font-size: 0.98rem; }
+.pod-home-link { margin: 0.2rem 0 0; font-size: 0.98rem; }
+.pod-home-link a { font-weight: 600; }
+.pod-testa { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.6rem; align-items: start; margin-top: 0.4rem; }
+.pod-cop { margin: 0; }
+.pod-cop img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 1px 0 var(--rule); }
+.pod-meta { margin: 0 0 0.6rem; font-size: 0.95rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.pod-testa .intro { margin-top: 0; }
+.pod-scarica { margin: 0.2rem 0 0; font-size: 0.95rem; color: var(--ink-soft); }
+.pod-testo { margin-top: 2.4rem; padding: 0; border-top: 1px solid var(--rule); padding-top: 1.4rem; }
+.pod-testo h2 { margin: 0 0 1rem; }
+.pod-testo p { margin: 0 0 1.05rem; }
+.pod-inserto { margin: 1.4rem 0; padding: 0.2rem 0 0.2rem 1.2rem; border-left: 3px solid var(--oro); }
+
+.pod-inserto p:not(.pod-fonte) { font-family: var(--display); font-size: 1.22rem; line-height: 1.4; margin: 0 0 0.4rem; }
+.pod-inserto .pod-fonte { font-size: 0.92rem; line-height: 1.45; color: var(--ink-soft); margin: 0; }
+.pod-filo ul { list-style: none; padding: 0; }
+.pod-filo li { margin: 0.35rem 0; }
+.pod-filo time { margin-right: 0.4rem; }
+.pod-crediti { margin: 1.4rem 0 0; font-size: 0.95rem; color: var(--ink-soft); }
+.pod-lista { list-style: none; padding: 0; margin: 2rem 0 0; }
+.pod-ep { padding: 1.4rem 0; border-top: 1px solid var(--rule); }
+.pod-ep .data { margin: 0; font-size: 0.95rem; color: var(--ink-soft); }
+.pod-ep h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 3.2vw, 2rem); line-height: 1.15; margin: 0.35rem 0 0.5rem; }
+.pod-ep h2 a { color: var(--ink); text-decoration: none; }
+.pod-ep h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.pod-ep > p:not(.data) { margin: 0; }
+@media (max-width: 760px) {
+  .pod-home { grid-template-columns: 6.5rem minmax(0, 1fr); grid-template-areas: 'cop testo' 'player player' 'link link'; grid-template-rows: auto; gap: 0 1rem; }
+  .pod-home > .pod-player { margin-top: 1rem; }
+  .pod-testa { grid-template-columns: 9rem minmax(0, 1fr); gap: 1.1rem; }
+  .pod-testa .intro { font-size: 1.02rem; }
+}
+@media (max-width: 480px) {
+  .pod-testa { grid-template-columns: 1fr; }
+  .pod-cop { max-width: 13rem; }
+}

@@ -262,7 +262,7 @@ def nav(lang, home, switch):
     """Testata: ritratto, nome, motto (solo in home) e menu tra due filetti. In home il nome è l'H1."""
     pre = '' if home else '/'
     if lang == 'it':
-        voci = [('filo', 'Il filo del giorno'), ('libri', 'Libri'), ('scritti', 'Scritti e interventi'),
+        voci = [('filo', 'Il filo del giorno'), ('podcast', 'Podcast'), ('libri', 'Libri'), ('scritti', 'Scritti e interventi'),
                 ('ricerca', 'Ricerca'), ('profilo', 'Profilo'), ('contatti', 'Contatti')]
         base, aria, sw_lab, sw_title = '/', 'Sezioni', 'EN', 'English version'
         motto = 'Seguo il Papa e la Chiesa per il SIR.<br>Studio come l’intelligenza artificiale cambia il giornalismo.'
@@ -281,7 +281,7 @@ def nav(lang, home, switch):
         motto = 'I follow the Pope and the Church for SIR.<br>I study how artificial intelligence is changing journalism.'
         alt_r, menu_lab, salta = 'Portrait of Riccardo Benotti', 'Menu', 'Skip to content'
         pre = '' if home else '/en/'
-    li = ''.join(f'\n        <li><a class="link{" filo-link" if a == "filo" else ""}" href="{"/filo/" if (a == "filo" and not home and lang == "it") else "/en/filo/" if (a == "filo" and not home and lang == "en" and EN_MAP) else "/es/filo/" if (a == "filo" and not home and lang == "es") else pre + "#" + a}">{t}</a></li>' for a, t in voci)
+    li = ''.join(f'\n        <li><a class="link{" filo-link" if a == "filo" else ""}" href="{"/filo/" if (a == "filo" and not home and lang == "it") else "/en/filo/" if (a == "filo" and not home and lang == "en" and EN_MAP) else "/es/filo/" if (a == "filo" and not home and lang == "es") else "/podcast/" if a == "podcast" else pre + "#" + a}">{t}</a></li>' for a, t in voci)
     # lingue: le altre versioni della stessa pagina (dagli hreflang di head), altrimenti il solo rimando indicato
     altre = [(hl, hp) for hl, hp in LAST_ALT if hl in LINGUE and hl != lang]
     if not altre:
@@ -508,7 +508,7 @@ def main():
     ES_ALT.clear(); ES_ALT.update(calcola_es_alt(puntate, ES_MAP))
 
     # Home IT
-    body = (SRC / 'body_it.html').read_text().replace('{{FILO}}', home_items(puntate)).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('it')).replace('{{N_PUNTATE}}', str(len(puntate)))
+    body = (SRC / 'body_it.html').read_text().replace('{{FILO}}', home_items(puntate) + podcast_box_home()).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('it')).replace('{{N_PUNTATE}}', str(len(puntate)))
     page = head('it', 'Riccardo Benotti – Giornalista e autore',
                 'Riccardo Benotti, giornalista professionista e autore, caposervizio del SIR. Segue il Papa e la Santa Sede e studia l’intelligenza artificiale nel giornalismo.',
                 '/', alt=[('it', '/'), ('en', '/en/'), ('x-default', '/')], og_type='profile', jsonld=ld_home())
@@ -569,6 +569,7 @@ def main():
     en_coppie.update(MESE_EN)
     es_coppie.update(MESE_ES)
     urls += libri()
+    urls += podcast()
 
     # crediti delle immagini (licenza e acquisizione per i metadati immagine)
     body = '''<div class="wrap"><main id="contenuto" class="pagina"><span class="label gold">Note</span>
@@ -664,6 +665,7 @@ exec((SRC / 'cardinali.py').read_text())
 exec((SRC / 'riferimento.py').read_text())
 exec((SRC / 'temi_en.py').read_text())
 exec((SRC / 'libri.py').read_text())
+exec((SRC / 'podcast.py').read_text())
 
 
 if __name__ == '__main__':
