@@ -98,17 +98,32 @@ CUFFIE = ('<svg class="pod-cuffie" viewBox="0 0 24 24" aria-hidden="true"><path 
           '<rect x="2.5" y="14" width="4.5" height="7" rx="1.6"/><rect x="17" y="14" width="4.5" height="7" rx="1.6"/></svg>')
 
 MINI_JS = ('<script>document.addEventListener("DOMContentLoaded",function(){'
-    'var M=document.querySelector(".pod-mini");if(!M)return;var a=M.querySelector("audio"),u=M.querySelector(".pod-mini-ui"),'
+    'var T=[].slice.call(document.querySelectorAll(".pod-mini"));T.forEach(function(M){var a=M.querySelector("audio"),u=M.querySelector(".pod-mini-ui"),'
     'b=M.querySelector(".pod-mini-play"),r=M.querySelector(".pod-barra"),o=M.querySelector(".pod-ora"),D=+M.dataset.durata;'
     'a.removeAttribute("controls");a.hidden=true;u.hidden=false;'
     'function f(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}'
     'function ag(){var c=a.currentTime||0;r.value=c;o.textContent=f(c);r.setAttribute("aria-valuetext",f(c)+" di "+f(D));r.style.setProperty("--p",Math.min(100,c/D*100)+"%");}'
     'function st(){var p=!a.paused;M.classList.toggle("in-corso",p);b.setAttribute("aria-label",p?"Metti in pausa":"Ascolta la puntata");'
     'M.querySelector(".pod-mini-lab").textContent=p?"In ascolto":"Ascolta";}'
-    'b.addEventListener("click",function(){if(a.paused)a.play();else a.pause();});'
+    'b.addEventListener("click",function(){if(a.paused){T.forEach(function(x){if(x!==M)x.querySelector("audio").pause();});a.play();}else a.pause();});'
     'r.addEventListener("input",function(){if(a.readyState>0){a.currentTime=+r.value;}else{var t=+r.value;a.addEventListener("loadedmetadata",function(){a.currentTime=t;},{once:true});a.load();}ag();});'
     'a.addEventListener("timeupdate",ag);["play","pause","ended"].forEach(function(e){a.addEventListener(e,st);});'
-    '});</script>')
+    '});});</script>')
+
+
+def _mini(ep):
+    """Lettore compatto: riquadro in home ed elenco delle puntate."""
+    d = ep['durata']
+    return (f'<div class="pod-mini" data-durata="{d}">'
+            f'<audio controls preload="none" src="/audio/{ep["audio"]}"><a href="/audio/{ep["audio"]}">Scarica l’audio della puntata (MP3)</a></audio>'
+            f'<div class="pod-mini-ui" hidden>'
+            f'<button class="pod-mini-play" type="button" aria-label="Ascolta la puntata">'
+            f'<svg class="pod-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
+            f'<svg class="pod-ic-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>'
+            f'<span class="pod-mini-lab">Ascolta</span></button>'
+            f'<div class="pod-mini-corsa"><input class="pod-barra" type="range" min="0" max="{d}" step="1" value="0" aria-label="Avanzamento della puntata">'
+            f'<p class="pod-tempi"><span class="pod-ora">0:00</span><span>{_mmss(d)}</span></p></div>'
+            f'</div></div>')
 
 
 def podcast_box_home():
@@ -124,16 +139,7 @@ def podcast_box_home():
             f'<p class="pod-home-testa">{CUFFIE}<span class="pod-home-nome">Il podcast</span><span class="pod-home-serie">{html.escape(s["titolo"])}</span></p>'
             f'<h3 class="pod-home-tit" id="pod-home-t"><a href="{u}">{html.escape(ep["titolo"])}</a></h3>'
             f'<p class="pod-home-info">Puntata {ep["numero"]}, {data_it(ep["data"])}</p>'
-            f'<div class="pod-mini" data-durata="{d}">'
-            f'<audio controls preload="none" src="/audio/{ep["audio"]}"><a href="/audio/{ep["audio"]}">Scarica l’audio della puntata (MP3)</a></audio>'
-            f'<div class="pod-mini-ui" hidden>'
-            f'<button class="pod-mini-play" type="button" aria-label="Ascolta la puntata">'
-            f'<svg class="pod-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
-            f'<svg class="pod-ic-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>'
-            f'<span class="pod-mini-lab">Ascolta</span></button>'
-            f'<div class="pod-mini-corsa"><input class="pod-barra" type="range" min="0" max="{d}" step="1" value="0" aria-label="Avanzamento della puntata">'
-            f'<p class="pod-tempi"><span class="pod-ora">0:00</span><span>{_mmss(d)}</span></p></div>'
-            f'</div></div>'
+            f'{_mini(ep)}'
             f'<p class="pod-home-link"><a href="{u}">Il testo e le fonti</a><a href="/podcast/">Tutte le puntate</a></p>'
             f'</div></aside>{MINI_JS}\n    ')
 
@@ -242,8 +248,11 @@ def podcast():
     lista = ''
     for ep in eps:
         u = _url_ep(ep)
-        lista += (f'\n      <li class="pod-ep"><a class="pod-ep-cop" href="{u}" tabindex="-1" aria-hidden="true">{_cop(s, 600, "(max-width: 760px) 5.5rem, 10rem", ep)}</a><p class="data"><span class="label">Puntata {ep["numero"]}</span> · <time datetime="{ep["data"]}">{data_it(ep["data"])}</time> · {_durata_txt(ep["durata"])}</p>'
-                  f'<h2><a href="{u}">{html.escape(ep["titolo"])}</a></h2><p>{html.escape(typo(ep["sommario"]), quote=False)}</p>{_player(ep)}</li>')
+        lista += (f'\n      <li class="pod-ep"><a class="pod-ep-cop" href="{u}" tabindex="-1" aria-hidden="true">{_cop(s, 600, "(max-width: 760px) 5.5rem, 10rem", ep)}</a><div class="pod-ep-t"><p class="pod-ep-n">Puntata {ep["numero"]}</p>'
+                  f'<h2><a href="{u}">{html.escape(ep["titolo"])}</a></h2>'
+                  f'<p class="pod-ep-d"><time datetime="{ep["data"]}">{data_it(ep["data"])}</time><span>{_durata_txt(ep["durata"])}</span></p></div>'
+                  f'<div class="pod-ep-c"><p>{html.escape(typo(ep["sommario"]), quote=False)}</p>{_mini(ep)}'
+                  f'<p class="pod-ep-l"><a href="{u}">Il testo e le fonti</a></p></div></li>')
     bric, bld = _briciole([('Home', '/'), ('Podcast', None)])
     body = f'''<div class="wrap">
   <main id="contenuto" class="pagina pagina-pod">
@@ -259,8 +268,14 @@ def podcast():
       </div>
     </div>
     <ol class="pod-lista" reversed>{lista}
-    </ol>
-    <p class="ultima-p">Ogni giorno, per iscritto: <a href="/filo/">Leone, il filo del giorno</a> · <a href="/filo/mese/">Il filo del mese</a></p>
+    </ol>{MINI_JS}
+    <section class="pod-leggi" aria-labelledby="pod-leggi-t">
+      <h2 class="label" id="pod-leggi-t">Anche da leggere</h2>
+      <ul>
+        <li><a href="/filo/">Leone, il filo del giorno</a><span>Ogni giorno</span></li>
+        <li><a href="/filo/mese/">Leone, il filo del mese</a><span>Ogni mese</span></li>
+      </ul>
+    </section>
   </main>
 </div>
 '''
