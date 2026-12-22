@@ -551,7 +551,7 @@ p.big { font-family: var(--display); font-weight: 600; font-size: clamp(1.4rem, 
 .libro-primo .dati { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; font-size: 0.88rem; color: var(--ink-soft); }
 .libro-primo .dati a { color: var(--link); font-weight: 600; }
 .libro-primo .compra { margin: 1.1rem 0 0; float: none; }
-#libri .arrivo { margin: 2.2rem 0 0; }
+:is(#libri, #books, #libros) .arrivo { margin: 2.2rem 0 0; }
 /* gli altri libri, a scaffale */
 .libri.scaffale { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 2rem 2rem; }
 .libri.scaffale .libro, .libri.scaffale .libro:first-child { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) !important; gap: 0 1rem !important; padding: 0; border: 0; align-items: start; }
@@ -602,7 +602,7 @@ p.big { font-family: var(--display); font-weight: 600; font-size: clamp(1.4rem, 
   .libri.scaffale { grid-template-columns: minmax(0, 1fr); }
   .libri.scaffale .libro, .libri.scaffale .libro:first-child { grid-template-columns: 5rem minmax(0, 1fr) !important; }
 }
-.libro-primo .uscita, #libri .arrivo > .label { color: var(--oro); }
+.libro-primo .uscita, :is(#libri, #books, #libros) .arrivo > .label { color: var(--oro); }
 .filo-title > span { min-width: 0; }
 .arrivo .label { line-height: 1.5; }
 @media (max-width: 760px) {
@@ -980,3 +980,4 @@ details.altri-card summary { cursor: pointer; font-weight: 600; padding: 0.7rem 
 }
 .filo-sec + section { padding-top: clamp(2.2rem, 4vw, 2.8rem); }
 @media (max-width: 760px) { .pod-home-serie { flex-basis: 100%; padding-left: 0; border-left: 0; margin-top: 0.15rem; } }
+.libro-primo + .libro-primo { margin-top: 2.6rem; padding-top: 2.6rem; border-top: 1px solid var(--rule); }

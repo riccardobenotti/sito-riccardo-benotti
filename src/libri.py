@@ -77,6 +77,7 @@ def libri():
       <dl class="lp-dl"><div><dt>Autore</dt><dd><a href="/">Riccardo Benotti</a></dd></div>{pref}<div><dt>Editore</dt><dd>{e(l["editore"])}</dd></div><div><dt>Anno</dt><dd>{l["anno"]}</dd></div><div><dt>Pagine</dt><dd>{l["pagine"]}</dd></div>{isbn_ed}</dl></section>'''
         altri = [x for x in cfg['libri'] if x['slug'] != l['slug']]
         al = ''.join(f'<li><a href="{url_libro(x)}">{e(x["titolo"])}</a> <span class="label">{e(x["editore"])}, {x["anno"]}</span></li>' for x in altri)
+        al += '<li><a href="https://www.ildisegnodileone.it/">Il disegno di Leone</a> <span class="label">Marcianum Press, in libreria dal 29 gennaio 2027</span></li>'
         al += '<li><a href="https://www.governareilpatrimonio.it/">Governare il patrimonio ecclesiale nell’era dell’IA</a> <span class="label">Marcianum Press, 2026</span></li>'
         sez += f'\n    <section class="lp-sez"><h2 class="label">Altri libri di Riccardo Benotti</h2><ul class="lp-link">{al}</ul>\n      <p class="ultima-p"><a href="/#libri">Tutti i libri</a> · <a href="/">Profilo</a></p></section>'
         body = f'''<main id="contenuto" class="lp lp-{l["tema"]}">

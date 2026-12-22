@@ -357,6 +357,7 @@ def person_ld():
 
 
 BOOKS = [
+    ("Il disegno di Leone. Il Papa che sta cambiando la Chiesa senza alzare la voce", "Marcianum Press", "2027-01-29", "9791256272631", 280, None),
     ("Governare il patrimonio ecclesiale nell'era dell'IA. Discernimento, governance e asset management per enti religiosi", "Marcianum Press", "2026-12-04", "9791256272440", 320, "Q142019603"),
     ("Covid-19: preti in prima linea. Storie stra-ordinarie di chi ha dato la vita e di chi non si è arreso", "San Paolo", "2021", "9788892223813", 464, "Q141757041"),
     ("Viaggio nella vita religiosa. Interviste e incontri", "Libreria Editrice Vaticana", "2016", "9788820997304", 232, "Q141757042"),
@@ -388,6 +389,12 @@ def ld_home():
             libro["image"] = SITE + "/img/cover-governare-patrimonio.webp"
             libro["bookFormat"] = "https://schema.org/Paperback"
             libro["url"] = "https://www.governareilpatrimonio.it/"
+        if isbn == "9791256272631":
+            libro["about"] = {"@type": "Person", "name": "Leone XIV"}
+            libro["contributor"] = [{"@type": "Person", "name": "Joseph L. Farrell", "roleName": "Prefazione"}, {"@type": "Person", "name": "Carlos Castillo Mattasoglio", "roleName": "Postfazione"}]
+            libro["image"] = SITE + "/img/cover-disegno-leone-600.webp"
+            libro["bookFormat"] = "https://schema.org/Paperback"
+            libro["url"] = "https://www.ildisegnodileone.it/"
         if isbn in URL_LIBRI:
             libro["url"] = URL_LIBRI[isbn]
         g.append(libro)
