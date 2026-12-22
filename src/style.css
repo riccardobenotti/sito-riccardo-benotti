@@ -981,3 +981,15 @@ details.altri-card summary { cursor: pointer; font-weight: 600; padding: 0.7rem 
 .filo-sec + section { padding-top: clamp(2.2rem, 4vw, 2.8rem); }
 @media (max-width: 760px) { .pod-home-serie { flex-basis: 100%; padding-left: 0; border-left: 0; margin-top: 0.15rem; } }
 .libro-primo + .libro-primo { margin-top: 2.6rem; padding-top: 2.6rem; border-top: 1px solid var(--rule); }
+.pod-ep { display: grid; grid-template-columns: 10rem minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 1.6rem; }
+.pod-ep > * { grid-column: 2; }
+.pod-ep > .pod-ep-cop { grid-column: 1; grid-row: 1 / span 4; }
+.pod-ep-cop img { display: block; width: 100%; height: auto; border-radius: 4px; }
+@media (max-width: 760px) {
+  .pod-ep { grid-template-columns: 5.5rem minmax(0, 1fr); grid-template-rows: auto; column-gap: 1rem; }
+  .pod-ep > * { grid-column: 1 / -1; }
+  .pod-ep > .pod-ep-cop { grid-row: 1 / span 2; }
+  .pod-ep > .data, .pod-ep > h2 { grid-column: 2; }
+  .pod-ep > h2 { align-self: start; }
+  .pod-ep > p:not(.data) { margin-top: 0.9rem; }
+}

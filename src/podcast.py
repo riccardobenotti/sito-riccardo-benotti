@@ -17,10 +17,16 @@ def _durata_iso(s):
     return f'PT{m}M{s}S'
 
 
-def _cop(serie, w, sizes):
-    c = serie['copertina']
+def _cop_ep(serie, ep):
+    """Copertina della puntata, se c'è (campo «copertina»); altrimenti quella della serie."""
+    return ep.get('copertina') or serie['copertina']
+
+
+def _cop(serie, w, sizes, ep=None):
+    c = _cop_ep(serie, ep or {})
+    alt = f'Copertina della puntata «{ep["titolo"]}»' if ep and ep.get('copertina') else f'Copertina del podcast «{serie["titolo"]}»'
     return (f'<img src="/img/podcast/{c}-600.webp" srcset="/img/podcast/{c}-300.webp 300w, /img/podcast/{c}-600.webp 600w, /img/podcast/{c}-1200.webp 1200w" '
-            f'sizes="{sizes}" width="{w}" height="{w}" alt="Copertina del podcast «{html.escape(serie["titolo"])}»" decoding="async">')
+            f'sizes="{sizes}" width="{w}" height="{w}" alt="{html.escape(alt)}" decoding="async">')
 
 
 def _player(ep, cls='pod-player', ident=''):
@@ -113,7 +119,7 @@ def podcast_box_home():
     u = _url_ep(ep)
     d = ep['durata']
     return (f'\n    <aside class="pod-home" aria-labelledby="pod-home-t">'
-            f'<a class="pod-home-cop" href="{u}" tabindex="-1" aria-hidden="true">{_cop(s, 600, "(max-width: 760px) 5.5rem, 14rem")}</a>'
+            f'<a class="pod-home-cop" href="{u}" tabindex="-1" aria-hidden="true">{_cop(s, 600, "(max-width: 760px) 5.5rem, 14rem", ep)}</a>'
             f'<div class="pod-home-corpo">'
             f'<p class="pod-home-testa">{CUFFIE}<span class="pod-home-nome">Il podcast</span><span class="pod-home-serie">{html.escape(s["titolo"])}</span></p>'
             f'<h3 class="pod-home-tit" id="pod-home-t"><a href="{u}">{html.escape(ep["titolo"])}</a></h3>'
@@ -175,7 +181,7 @@ def podcast():
   <main id="contenuto" class="pagina pagina-pod pagina-ep">
     {bric}
     <header class="pod-testata">
-      <figure class="pod-cop">{_cop(s, 600, "(max-width: 760px) 7.5rem, 15rem")}</figure>
+      <figure class="pod-cop">{_cop(s, 600, "(max-width: 760px) 7.5rem, 15rem", ep)}</figure>
       <div class="pod-tit">
         <span class="label gold"><a href="/podcast/">{html.escape(s["titolo"])}</a> · puntata {ep["numero"]}</span>
         <h1>{html.escape(ep["titolo"])}</h1>
@@ -215,7 +221,7 @@ def podcast():
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "PodcastEpisode", "@id": SITE + u + "#puntata", "url": SITE + u, "name": ep['titolo'], "episodeNumber": ep['numero'],
              "description": ep['sommario'], "datePublished": ep['pubblicato'], "inLanguage": "it", "timeRequired": _durata_iso(ep['durata']),
-             "image": f"{SITE}/img/podcast/{s['copertina']}-1400.jpg",
+             "image": f"{SITE}/img/podcast/{_cop_ep(s, ep)}-1400.jpg",
              "associatedMedia": {"@type": "MediaObject", "contentUrl": f"{SITE}/audio/{ep['audio']}", "encodingFormat": "audio/mpeg",
                                  "duration": _durata_iso(ep['durata']), "contentSize": str(ep['byte'])},
              "author": {"@id": SITE + "/#riccardo-benotti"}, "partOfSeries": serie_ld,
@@ -226,17 +232,17 @@ def podcast():
         extra = (f'<link rel="alternate" type="application/rss+xml" title="{html.escape(s["titolo"])}" href="{SITE}/podcast/feed.xml">\n'
                  f'<meta property="og:audio" content="{SITE}/audio/{ep["audio"]}">\n<meta property="og:audio:type" content="audio/mpeg">\n')
         page = head('it', title, desc, u, og_type='article', jsonld=ld, extra=extra)
-        page = (page.replace(f'{SITE}/img/og-2.jpg', f'{SITE}/img/podcast/{s["copertina"]}-1400.jpg')
+        page = (page.replace(f'{SITE}/img/og-2.jpg', f'{SITE}/img/podcast/{_cop_ep(s, ep)}-1400.jpg')
                     .replace('<meta property="og:image:width" content="1200">', '<meta property="og:image:width" content="1400">')
                     .replace('<meta property="og:image:height" content="630">', '<meta property="og:image:height" content="1400">'))
         write(u, page + nav('it', False, '/en/') + body + footer('it') + '</body>\n</html>\n')
-        urls.append((u, ep['data'], f'podcast/{s["copertina"]}-1400.jpg'))
+        urls.append((u, ep['data'], f'podcast/{_cop_ep(s, ep)}-1400.jpg'))
 
     # pagina della serie
     lista = ''
     for ep in eps:
         u = _url_ep(ep)
-        lista += (f'\n      <li class="pod-ep"><p class="data"><span class="label">Puntata {ep["numero"]}</span> · <time datetime="{ep["data"]}">{data_it(ep["data"])}</time> · {_durata_txt(ep["durata"])}</p>'
+        lista += (f'\n      <li class="pod-ep"><a class="pod-ep-cop" href="{u}" tabindex="-1" aria-hidden="true">{_cop(s, 600, "(max-width: 760px) 5.5rem, 10rem", ep)}</a><p class="data"><span class="label">Puntata {ep["numero"]}</span> · <time datetime="{ep["data"]}">{data_it(ep["data"])}</time> · {_durata_txt(ep["durata"])}</p>'
                   f'<h2><a href="{u}">{html.escape(ep["titolo"])}</a></h2><p>{html.escape(typo(ep["sommario"]), quote=False)}</p>{_player(ep)}</li>')
     bric, bld = _briciole([('Home', '/'), ('Podcast', None)])
     body = f'''<div class="wrap">
@@ -289,7 +295,7 @@ def podcast():
    <itunes:summary>{x(typo(ep["sommario"]))}</itunes:summary>
    <enclosure url="{SITE}/audio/{ep["audio"]}" length="{ep["byte"]}" type="audio/mpeg"/>
    <itunes:duration>{ep["durata"]}</itunes:duration>
-   <itunes:image href="{SITE}/img/podcast/{s["copertina"]}-3000.jpg"/>
+   <itunes:image href="{SITE}/img/podcast/{_cop_ep(s, ep)}-{ep.get("copertina_max", 3000)}.jpg"/>
    <itunes:explicit>false</itunes:explicit>
   </item>'''
     feed = f'''<?xml version="1.0" encoding="UTF-8"?>

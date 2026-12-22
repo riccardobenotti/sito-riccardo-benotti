@@ -11,7 +11,7 @@
    "data": "2026-12-20",
    "pubblicato": "2026-12-20T21:50:00+01:00",
    "audio": "leone-01-quaranta-secondi.mp3",
-   "byte": 10609839,
+   "byte": 10002603,
    "durata": 306,
    "settimana": "dal 14 al 20 dicembre 2026",
    "sommario": "Novanta messaggi d’odio all’ora, uno ogni quaranta secondi. Dalla testimonianza di Maria Ressa al messaggio di Leone XIV per la pace, dal gesto di Gesù che si china a scrivere per terra ai morti di Cala Maluk e alla tregua di Natale tra Russia e Ucraina: il tempo che resta all’uomo per decidere.",
@@ -203,7 +203,9 @@
     "2026-12-14",
     "2026-12-15",
     "2026-12-20"
-   ]
+   ],
+   "copertina": "leone-01-quaranta-secondi",
+   "copertina_max": 2576
   }
  ]
 }
