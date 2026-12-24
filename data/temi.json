@@ -75,7 +75,7 @@
   "slug": "medio-oriente",
   "nome": "Medio Oriente",
   "tipo": "luogo",
-  "rx": "Medio Oriente|Gaza|Israele|Terra Santa|Palestin|Gerusalemme|\\bIran\\b|Siria|palestines",
+  "rx": "Medio Oriente|Gaza|Israele|Terra Santa|Palestin|(?<!ricostruì )(?<!Nuova )(?<!Babele e )(?<!turbamento di )Gerusalemme(?! mentre)|\\bIran\\b|Siria|palestines",
   "qid": "Q7204",
   "slug_en": "middle-east",
   "nome_en": "Middle East"
@@ -354,7 +354,7 @@
   "slug": "sport",
   "nome": "Sport",
   "tipo": "tema",
-  "rx": "\\bsport\\b|atlet|Olimpiad|basket|Milano-Cortina|calciator|\\bderby\\b|\\bcalcio\\b",
+  "rx": "\\bsport\\b|atlet|(?<!prima )Olimpiad|basket|Milano-Cortina|calciator|\\bderby\\b|\\bcalcio\\b",
   "qid": "Q349",
   "slug_en": "sport",
   "nome_en": "Sport"
