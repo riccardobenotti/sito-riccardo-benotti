@@ -1005,3 +1005,47 @@ details.altri-card summary { cursor: pointer; font-weight: 600; padding: 0.7rem 
   .pod-ep-c { grid-column: 1 / -1; }
   .pod-ep-d { flex-direction: column; }
 }
+
+/* Il nuovo libro: pannello nel blu della copertina e striscia sotto il menu */
+.novita, .nov-striscia { --nb: #3899BF; --nb-ink: #0D1A27; --nb-bianco: #FFFFFF; background: var(--nb); color: var(--nb-ink); }
+.novita { position: relative; display: grid; grid-template-columns: min(24rem, 38%) minmax(0, 1fr); gap: 0 clamp(2rem, 4.5vw, 3.6rem); align-items: center; margin: 0 0 3rem; padding: 0 clamp(1.6rem, 4vw, 3.2rem) 0 clamp(1.6rem, 3.5vw, 2.8rem); border-radius: 6px; }
+.nov-cop { margin: 2.6rem 0; }
+.nov-cop a { display: block; }
+.nov-cop img { display: block; width: 100%; height: auto; border-radius: 2px 4px 4px 2px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), -1px 0 0 #2B7C9D, 0 2px 4px rgba(6,24,38,.3), 0 26px 44px -14px rgba(6,24,38,.7); }
+.nov-testo { padding: 2.6rem 0 2.8rem; }
+.nov-uscita { display: inline-block; padding: 0.42rem 0.8rem; background: var(--nb-ink); color: #fff; border-radius: 3px; font-size: 0.95rem; font-weight: 700; line-height: 1.3; }
+.nov-testo h3 { margin: 1.1rem 0 0; font-family: var(--display); font-weight: 700; font-size: clamp(2.5rem, 5.4vw, 4.1rem); line-height: 1; letter-spacing: -0.02em; color: var(--nb-bianco); text-wrap: balance; }
+.nov-testo h3 a { color: inherit; text-decoration: none; }
+.nov-testo h3 .sub { display: block; margin-top: 0.8rem; font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 600; line-height: 1.3; letter-spacing: 0; color: var(--nb-ink); }
+.nov-testo .ed.label { margin: 0.9rem 0 0; color: var(--nb-ink); }
+.nov-domanda { margin: 1.3rem 0 0.8rem; font-family: var(--display); font-style: italic; font-size: clamp(1.15rem, 1.7vw, 1.3rem); line-height: 1.4; }
+.nov-testo > p:not(.nov-domanda) { margin: 0 0 1rem; text-wrap: pretty; }
+.nov-testo .dati { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; font-size: 0.92rem; color: var(--nb-ink); }
+.nov-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.6rem; margin-top: 1.5rem; }
+.nov-azioni .btn-compra { background: #fff; color: var(--nb-ink); padding: 0.85rem 1.6rem; font-size: 1.08rem; border-radius: 3px; }
+.nov-azioni .nov-sito { color: var(--nb-ink); font-weight: 700; text-underline-offset: 0.2em; padding-block: 0.3em; }
+.novita a:focus-visible, .nov-striscia a:focus-visible { outline: 3px solid var(--nb-ink); outline-offset: 3px; }
+.nov-striscia { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.3rem 0 0; padding: 0.5rem 0.9rem 0.5rem 1rem; border-radius: 4px; }
+.nov-striscia > a:first-child { display: flex; align-items: center; gap: 1rem; min-width: 0; color: inherit; text-decoration: none; }
+.nov-striscia img { flex: none; width: 2.6rem; height: auto; margin: -0.95rem 0 -0.15rem; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 6px 12px -3px rgba(6,24,38,.6); }
+.nov-s-testo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; line-height: 1.3; }
+.nov-s-lab, .nov-s-data { font-size: 0.95rem; }
+.nov-s-testo strong { font-family: var(--display); font-weight: 700; font-size: 1.4rem; }
+.nov-striscia > a:first-child:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.nov-s-btn { flex: none; padding: 0.5rem 1rem; background: var(--nb-ink); color: #fff; border-radius: 3px; font-weight: 700; font-size: 0.92rem; text-decoration: none; }
+.nov-s-btn:hover { background: #1D3550; }
+@media (max-width: 760px) {
+  .novita { grid-template-columns: minmax(0, 1fr); margin: 4rem -1rem 2.4rem; padding: 0 1.25rem; border-radius: 0; }
+  .nov-cop { width: min(62%, 16rem); margin: -3rem auto 0; }
+  .nov-testo { padding: 1.7rem 0 2.2rem; }
+  .nov-azioni .btn-compra { flex: 1 0 100%; text-align: center; }
+  .nov-striscia { margin-top: 1.1rem; padding: 0.55rem 0.7rem; gap: 0.7rem; }
+  .nov-striscia > a:first-child { gap: 0.75rem; }
+  .nov-s-lab { display: none; }
+  .nov-s-testo { flex-direction: column; }
+  .nov-s-testo strong { font-size: 1.12rem; line-height: 1.2; }
+  .nov-s-data { font-size: 0.82rem; }
+  .nov-s-btn { padding: 0.55rem 0.8rem; font-size: 0.88rem; }
+  .nov-striscia .piu { display: none; }
+}
+@media print { .nov-striscia { display: none; } }

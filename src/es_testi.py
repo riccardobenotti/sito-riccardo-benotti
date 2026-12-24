@@ -1,4 +1,9 @@
 ES = [
+'aria-label="El nuevo libro"',
+'nov-s-lab">El nuevo libro<',
+'Sale el 29 de enero<span class="piu"> de 2027</span>',
+'Reservar<span class="piu"> el libro</span>',
+'<a href="#libros"><img',
 '<h3 class="titoletto">Otros libros</h3>',
 '<h3 class="titoletto">La tesis doctoral</h3>',
 '<p class="vl-domanda">¿Quién decide cómo invertir los bienes de una diócesis cuando también los análisis financieros pasan por la inteligencia artificial?</p>',
@@ -31,7 +36,7 @@ ES = [
 'alt="Portada de Il disegno di Leone"',
 'En librerías desde el 29 de enero de 2027',
 '<span class="sub">El Papa que está cambiando la Iglesia sin alzar la voz (en italiano)</span>',
-'<p class="vl-domanda">Cuatro viajes internacionales y ninguno a las Américas, donde sin embargo se concentran 142 de los 332 nombramientos episcopales.</p>',
+'<p class="nov-domanda">Cuatro viajes internacionales y ninguno a las Américas, donde sin embargo se concentran 142 de los 332 nombramientos episcopales.</p>',
 '<p>Los primeros quinientos días de León XIV leídos en los textos oficiales de la Santa Sede, en los nombramientos, las audiencias, los viajes y las celebraciones. De las decisiones del Papa surge un diseño. Prefacio del padre Joseph L. Farrell, prior general de la Orden de San Agustín, epílogo del cardenal Carlos Castillo Mattasoglio, arzobispo de Lima.</p>',
 '<span>280 páginas</span><span>23 euros</span>',
 '>Reservar el libro</a>',

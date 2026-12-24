@@ -18,6 +18,11 @@ FILO_EN = '''  <section id="filo" class="filo-sec">
 en = it[:a] + FILO_EN + it[b:]
 
 PAIRS = [
+    ('aria-label="Il nuovo libro"', 'aria-label="The new book"'),
+    ('nov-s-lab">Il nuovo libro<', 'nov-s-lab">The new book<'),
+    ('In libreria dal 29 gennaio<span class="piu"> 2027</span>', 'Out on 29 January<span class="piu"> 2027</span>'),
+    ('Prenota<span class="piu"> il libro</span>', 'Pre-order<span class="piu"> the book</span>'),
+    ('<a href="#libri"><img', '<a href="#books"><img'),
     ('<h3 class="titoletto">Gli altri libri</h3>', '<h3 class="titoletto">More books</h3>'),
     ('<h3 class="titoletto">La tesi di dottorato</h3>', '<h3 class="titoletto">The doctoral thesis</h3>'),
     ('<p class="vl-domanda">Chi decide come investire i beni di una diocesi quando anche le analisi finanziarie passano per l’intelligenza artificiale?</p>', '<p class="vl-domanda">Who decides how a diocese invests its assets when even the financial analysis runs through artificial intelligence?</p>'),
@@ -58,7 +63,7 @@ PAIRS = [
     ('alt="Copertina di Il disegno di Leone"', 'alt="Cover of Il disegno di Leone"'),
     ('In libreria dal 29 gennaio 2027', 'In bookshops from 29 January 2027'),
     ('<span class="sub">Il Papa che sta cambiando la Chiesa senza alzare la voce</span>', '<span class="sub">The Pope who is changing the Church without raising his voice (in Italian)</span>'),
-    ('<p class="vl-domanda">Quattro viaggi internazionali e nessuno nelle Americhe, dove però si concentrano 142 delle 332 nomine episcopali.</p>', '<p class="vl-domanda">Four international journeys and none to the Americas, yet that is where 142 of the 332 episcopal appointments are concentrated.</p>'),
+    ('<p class="nov-domanda">Quattro viaggi internazionali e nessuno nelle Americhe, dove però si concentrano 142 delle 332 nomine episcopali.</p>', '<p class="nov-domanda">Four international journeys and none to the Americas, yet that is where 142 of the 332 episcopal appointments are concentrated.</p>'),
     ('<p>I primi cinquecento giorni di Leone XIV letti nei testi ufficiali della Santa Sede, nelle nomine, nelle udienze, nei viaggi e nelle celebrazioni. Dalle scelte del Papa emerge un disegno. Prefazione di padre Joseph L. Farrell, priore generale dell’Ordine di sant’Agostino, postfazione del cardinale Carlos Castillo Mattasoglio, arcivescovo di Lima.</p>', '<p>Leo XIV’s first five hundred days, read through the official texts of the Holy See, the appointments, audiences, journeys and celebrations. From the Pope’s choices a design emerges. Preface by Fr Joseph L. Farrell, Prior General of the Order of Saint Augustine, afterword by Cardinal Carlos Castillo Mattasoglio, Archbishop of Lima.</p>'),
     ('<span>280 pagine</span><span>23 euro</span>', '<span>280 pages</span><span>€23</span>'),
     ('>Prenota il libro</a>', '>Pre-order the book</a>'),
