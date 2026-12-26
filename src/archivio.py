@@ -136,6 +136,20 @@ def _riga_mese(k=None, home=False):
             f'<a href="/filo/mese/{v["slug"]}/" style="font-weight:600">Leggi l’editoriale</a>' + (' · <a href="/filo/mese/">Tutti i riepiloghi mensili</a>' if home else '') + '</div></aside>' + ('\n    ' if k is None else ''))
 
 
+def mese_home():
+    """L'editoriale del mese in home: foto e testo sulla pagina, senza riquadro."""
+    voci = json.loads((ROOT / 'data' / 'mese.json').read_text())
+    if not voci:
+        return ''
+    v = voci[0]
+    u = f'/filo/mese/{v["slug"]}/'
+    img = f'{v["hero"]}-800.webp' if v.get('hero') else v.get('foto')
+    fig = (f'<a class="mese-foto" href="{u}" tabindex="-1" aria-hidden="true"><img src="/img/filo/{img}" alt="" loading="lazy" width="800" height="533"></a>') if img else ''
+    return (f'\n    <article class="mese-home"><div class="mese-testo"><h3><a href="{u}">{html.escape(v["titolo"])}</a></h3>'
+            f'<p>{html.escape(typo(v["sommario"]), quote=False)}</p>'
+            f'<p class="mese-link"><a class="leggi" href="{u}">Leggi l’editoriale <span aria-hidden="true">→</span></a><a href="/filo/mese/">Tutti gli editoriali</a></p></div>{fig}</article>\n  ')
+
+
 def archivio(puntate):
     urls = []
     mesi = {}

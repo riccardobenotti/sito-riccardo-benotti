@@ -195,8 +195,26 @@ def home_items(puntate):
     p = puntate[0]
     return (apertura_html(p, data_it, 'Leggi la puntata', nome_paese, figura(p, lazy=False, grande=True))
             + precedenti_html(puntate[1:3], lambda d: data_it(d).rsplit(' ', 1)[0], 'Le puntate precedenti',
-                              f'Tutte le {len(puntate)} puntate', '/filo/')
-            + numeri_home('it') + _riga_mese(home=True).strip())
+                              f'Tutte le {len(puntate)} puntate', '/filo/'))
+
+
+def _sez_filo(ident, cosa, href, corpo):
+    """Sezione della home italiana con il titolo della serie: il filo della settimana, il filo del mese."""
+    if not corpo.strip():
+        return ''
+    nodo = re.search(r'<svg class="filo-nodo".*?</svg>', (SRC / 'body_it.html').read_text(), flags=re.S).group(0)
+    return (f'\n\n  <section id="{ident}" class="filo-sec filo-altra">\n    <h2 class="filo-title">{nodo}'
+            f'<a class="filo-tit-link" href="{href}">Leone, <em>{cosa}</em></a></h2>{corpo}</section>')
+
+
+def home_settimana():
+    """Il podcast e la lettera della domenica affiancati, poi i numeri della settimana."""
+    return _sez_filo('settimana', 'il filo della settimana', '/podcast/',
+                     f'\n    <div class="sett-due">{podcast_box_home()}{newsletter_home()}</div>{numeri_home("it")}')
+
+
+def home_mese():
+    return _sez_filo('mese', 'il filo del mese', '/filo/mese/', mese_home())
 
 
 CSS_VER = None
@@ -517,7 +535,7 @@ def main():
     ES_ALT.clear(); ES_ALT.update(calcola_es_alt(puntate, ES_MAP))
 
     # Home IT
-    body = (SRC / 'body_it.html').read_text().replace('{{FILO}}', home_items(puntate) + podcast_box_home() + newsletter_box('home')).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('it')).replace('{{N_PUNTATE}}', str(len(puntate)))
+    body = (SRC / 'body_it.html').read_text().replace('{{FILO}}</section>', home_items(puntate) + '</section>' + home_settimana() + home_mese()).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('it')).replace('{{N_PUNTATE}}', str(len(puntate)))
     page = head('it', 'Riccardo Benotti – Giornalista e autore',
                 'Riccardo Benotti, giornalista professionista e autore, caposervizio del SIR. Segue il Papa e la Santa Sede e studia l’intelligenza artificiale nel giornalismo.',
                 '/', alt=[('it', '/'), ('en', '/en/'), ('x-default', '/')], og_type='profile', jsonld=ld_home())

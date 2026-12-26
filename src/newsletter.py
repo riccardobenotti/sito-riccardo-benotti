@@ -26,6 +26,16 @@ def newsletter_box(dove, tag='h3'):
             f'<p class="nl-piu"><a href="/newsletter/">Com’è fatta la newsletter</a></p></div>{newsletter_iscriviti()}</aside>\n    ')
 
 
+def newsletter_home():
+    """In home, accanto al podcast: senza riquadro, con il solo pulsante."""
+    if not NL_ON:
+        return ''
+    return (f'<div class="nl-home"><h3>{NL_TIT}</h3>'
+            f'<p>La domenica vi scrivo una lettera sulla settimana del Papa, con le date da segnare e le puntate da rileggere.</p>'
+            f'<a class="nl-btn" href="mailto:{NL_SI}">Iscrivetevi con una mail</a>'
+            f'<p class="nl-nota">Inviate il messaggio, poi rispondete alla conferma. <a href="/newsletter/">Com’è fatta la newsletter</a></p></div>')
+
+
 NL_PRIVACY = f'''<h2 id="newsletter">Newsletter</h2>
     <p>Titolare del trattamento è Riccardo Benotti, Roma, <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>. Per iscriversi alla newsletter «{NL_NOME}» si manda una mail: l’indirizzo da cui parte entra nell’elenco degli iscritti e serve soltanto a spedire la newsletter. Dell’iscrizione si conserva traccia, per poter dimostrare il consenso.</p>
     <p>La base giuridica è il consenso (articolo 6, paragrafo 1, lettera a, del Regolamento UE 2016/679), dato con la mail di iscrizione e ripetuto rispondendo alla richiesta di conferma.</p>
