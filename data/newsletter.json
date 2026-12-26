@@ -1,6 +1,6 @@
 {
  "_nota": "Newsletter «Leone, il filo della settimana», su una mailing list della posta Aruba. Finché «attiva» è false il sito non mostra niente. «lista» è il nome della mailing list: l’iscrizione passa da <lista>-subscribe@riccardobenotti.it, la cancellazione da <lista>-unsubscribe@riccardobenotti.it. Per vederla in locale senza attivarla: NL_PROVA=1 python3 src/build.py",
- "attiva": false,
+ "attiva": true,
  "lista": "filo",
  "aggiornata": "2026-12-26"
 }

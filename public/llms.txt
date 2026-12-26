@@ -48,6 +48,7 @@ Rubrica quotidiana di Riccardo Benotti sulle notizie e gli appuntamenti di Papa 
 - Feed RSS: https://riccardobenotti.it/filo/feed.xml
 - Leone, il filo del mese (editoriale mensile che rilegge il mese del Papa, da dicembre 2026): https://riccardobenotti.it/filo/mese/
 - Leone, il filo della settimana (podcast settimanale di cinque minuti, con il testo integrale di ogni puntata, da dicembre 2026): https://riccardobenotti.it/podcast/ (feed: https://riccardobenotti.it/podcast/feed.xml)
+- [Newsletter «Leone, il filo della settimana»](https://riccardobenotti.it/newsletter/): la lettera della domenica di Riccardo Benotti sulla settimana di papa Leone XIV, gratuita, in italiano.
 - Papa Leone XIV oggi (l'ultima puntata, l'agenda annunciata, l'ultimo Angelus e l'ultima udienza generale, aggiornata a ogni puntata): https://riccardobenotti.it/filo/oggi/
 - Leone XIV in numeri (viaggi, Paesi, udienze generali, Angelus, documenti, santi, cardinali, contati sui documenti ufficiali e aggiornati ogni domenica): https://riccardobenotti.it/filo/leone-xiv-in-numeri/
 - I viaggi di Papa Leone XIV, con una pagina per ogni viaggio apostolico (programma ufficiale giorno per giorno, testi del Papa, puntate): https://riccardobenotti.it/filo/viaggi/
