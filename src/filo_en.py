@@ -135,7 +135,7 @@ def filo_en(puntate_it, EN):
     <p class="intro">{html.escape(INTRO_EN)} <a href="{LINKEDIN}">Follow it on LinkedIn</a> or with the <a href="/en/filo/feed.xml">RSS feed</a>.</p>
     <p class="nota-trad">{ORIGINALE}</p>
     <nav class="mesi" aria-label="Archive by month"><span class="label">Archive by month</span><ul>{indice_mesi}</ul></nav>
-    {_riga_mese_t('en')}<p class="ultima-p"><span class="label">By subject</span> <a href="/en/filo/topics/">People, places and topics of the instalments</a> · <a href="/en/filo/journeys/">The Pope’s journeys</a></p>
+    {_riga_mese_t('en')}<p class="ultima-p"><span class="label">By subject</span> <a href="/en/filo/topics/">People, places and topics of the instalments</a> · <a href="/en/filo/journeys/">The Pope’s journeys</a> · <a href="/en/filo/pope-leo-xiv-in-numbers/">Pope Leo XIV in numbers</a></p>
     <p class="ultima-p"><span class="label">In Italian</span> <a href="/filo/" hreflang="it" lang="it">The complete archive: {n_it} instalments</a></p>
     <p class="ultima-p"><span class="label">Latest instalment</span> <a href="{punt[0]["url"]}">{punt[0]["titolo_html"]}</a> <time datetime="{punt[0]["data"]}">({data_en(punt[0]["data"])})</time></p>
     {blocchi}
@@ -321,4 +321,4 @@ def home_items_en(punt):
     q = {**punt[0], 'alt': 'Photo of the instalment of ' + data_en(punt[0]['data']) + ': ' + punt[0]['titolo_txt'][:150]}
     return (apertura_html(q, data_en, 'Read the instalment', _nome_paese_en, figura(q, lazy=False, grande=True))
             + precedenti_html(punt[1:3], lambda d: data_en(d).rsplit(' ', 1)[0], 'Previous instalments',
-                              f'All {len(punt)} instalments in English', '/en/filo/'))
+                              f'All {len(punt)} instalments in English', '/en/filo/') + numeri_home('en'))

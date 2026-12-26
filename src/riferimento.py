@@ -364,7 +364,7 @@ def pagina_oggi(puntate, lang='it'):
     <h2 class="viaggi-gruppo">The previous days</h2>
     <ol class="viaggio-puntate">{recenti}
     </ol>
-    <p class="ultima-p"><span class="label">In depth</span> <a href="/en/filo/journeys/">The Pope’s journeys</a> · <a href="/en/filo/college-of-cardinals/">The College of Cardinals today</a> · <a href="/en/filo/topics/the-popes-health/">The Pope’s health</a> · <a href="/en/filo/topics/">Topics</a> · <a href="/en/filo/">All instalments</a> · <a href="/filo/oggi/" hreflang="it" lang="it">In Italian</a></p>
+    <p class="ultima-p"><span class="label">In depth</span> <a href="/en/filo/pope-leo-xiv-in-numbers/">Pope Leo XIV in numbers</a> · <a href="/en/filo/journeys/">The Pope’s journeys</a> · <a href="/en/filo/college-of-cardinals/">The College of Cardinals today</a> · <a href="/en/filo/topics/the-popes-health/">The Pope’s health</a> · <a href="/en/filo/topics/">Topics</a> · <a href="/en/filo/">All instalments</a> · <a href="/filo/oggi/" hreflang="it" lang="it">In Italian</a></p>
   </main>
 </div>
 '''
@@ -386,7 +386,7 @@ def pagina_oggi(puntate, lang='it'):
     <h2 class="viaggi-gruppo">I giorni precedenti</h2>
     <ol class="viaggio-puntate">{recenti}
     </ol>
-    <p class="ultima-p"><span class="label">Approfondimenti</span> <a href="/filo/viaggi/">I viaggi del Papa</a> · <a href="/filo/collegio-cardinalizio/">Il Collegio cardinalizio oggi</a> · <a href="/filo/concistori/">I concistori</a> · <a href="/filo/temi/salute-del-papa/">La salute del Papa</a> · <a href="/filo/temi/">Temi</a> · <a href="/filo/">Tutte le puntate</a> · <a href="/en/filo/today/" hreflang="en" lang="en">In English</a></p>
+    <p class="ultima-p"><span class="label">Approfondimenti</span> <a href="/filo/leone-xiv-in-numeri/">Leone XIV in numeri</a> · <a href="/filo/viaggi/">I viaggi del Papa</a> · <a href="/filo/collegio-cardinalizio/">Il Collegio cardinalizio oggi</a> · <a href="/filo/concistori/">I concistori</a> · <a href="/filo/temi/salute-del-papa/">La salute del Papa</a> · <a href="/filo/temi/">Temi</a> · <a href="/filo/">Tutte le puntate</a> · <a href="/en/filo/today/" hreflang="en" lang="en">In English</a></p>
   </main>
 </div>
 '''
@@ -553,7 +553,7 @@ def collegio(puntate=None, lang='it'):
     leone_creati = sum(1 for x in vivi if x['creato_da'] == 'Leone XIV')
     oggi_s = D(oggi.isoformat())
     if en:
-        nota_morti = f' Since then {usciti} cardinals have died and are no longer counted.' if usciti else ''
+        nota_morti = (f' Since then {usciti} cardinals have died and are no longer counted.' if usciti > 1 else ' Since then one cardinal has died and is no longer counted.' if usciti else '')
         if giovani_ne:
             nota_morti += (' ' + _elenco([('Cardinal ' if len(giovani_ne) == 1 else '') + _nome_card(x) for x in giovani_ne], 'en')
                            + (' is' if len(giovani_ne) == 1 else ' are') + ' under 80 but listed among the non-electors in the Press Office statistics.')
@@ -596,14 +596,14 @@ def collegio(puntate=None, lang='it'):
     <h2 class="viaggi-gruppo">The data</h2>
     <p>Names, dates of birth, countries and consistories of creation come from the Holy See Press Office statistics, updated on {data_en(agg)}.{nota_morti} The change from elector to non-elector is calculated from the date of birth each time the site is updated.</p>
     <div class="fonti"><span class="label">Sources</span><ul>{fonti}</ul></div>
-    <p class="ultima-p"><a href="/en/filo/topics/consistory/">Instalments on consistories</a> · <a href="/en/filo/today/">Pope Leo XIV today</a> · <a href="/en/filo/">All instalments</a> · <a href="{path_it}" hreflang="it" lang="it">In Italian</a></p>
+    <p class="ultima-p"><a href="/en/filo/topics/consistory/">Instalments on consistories</a> · <a href="/en/filo/pope-leo-xiv-in-numbers/">Pope Leo XIV in numbers</a> · <a href="/en/filo/today/">Pope Leo XIV today</a> · <a href="/en/filo/">All instalments</a> · <a href="{path_it}" hreflang="it" lang="it">In Italian</a></p>
   </main>
 </div>
 '''
         title = f'How many cardinals are there today: {len(el)} electors and {len(ne)} non-electors'
         desc = taglia(f'The College of Cardinals as of {oggi_s}: {len(vivi)} cardinals, {len(el)} electors. Who turns 80, the consistory of 22 February 2027, the full list.', 158)
     else:
-        nota_morti = f' Rispetto a quei dati, {usciti} cardinali sono morti nel frattempo e non sono più contati.' if usciti else ''
+        nota_morti = (f' Rispetto a quei dati, {usciti} cardinali sono morti nel frattempo e non sono più contati.' if usciti > 1 else ' Rispetto a quei dati, un cardinale è morto nel frattempo e non è più contato.' if usciti else '')
         if giovani_ne:
             nota_morti += (' ' + _elenco([('il cardinale ' if len(giovani_ne) == 1 else '') + _nome_card(x) for x in giovani_ne])
                            + (' ha' if len(giovani_ne) == 1 else ' hanno') + ' meno di 80 anni ma nelle statistiche della Sala Stampa'
@@ -648,7 +648,7 @@ def collegio(puntate=None, lang='it'):
     <h2 class="viaggi-gruppo">I dati</h2>
     <p>I nomi, le date di nascita, i Paesi e i concistori di creazione sono quelli delle statistiche della Sala Stampa della Santa Sede, aggiornate al {data_it(agg)}.{nota_morti} Il passaggio da elettore a non elettore è calcolato a ogni aggiornamento del sito dalla data di nascita.</p>
     <div class="fonti"><span class="label">Fonti</span><ul>{fonti}</ul></div>
-    <p class="ultima-p"><a href="/filo/concistori/">I concistori di Leone XIV</a> · <a href="/filo/cardinali-morti-2026/">Cardinali morti nel 2026</a> · <a href="/filo/temi/concistoro/">Le puntate sul concistoro</a> · <a href="/filo/oggi/">Papa Leone XIV oggi</a> · <a href="/en/filo/college-of-cardinals/" hreflang="en" lang="en">In English</a></p>
+    <p class="ultima-p"><a href="/filo/concistori/">I concistori di Leone XIV</a> · <a href="/filo/cardinali-morti-2026/">Cardinali morti nel 2026</a> · <a href="/filo/leone-xiv-in-numeri/">Leone XIV in numeri</a> · <a href="/filo/temi/concistoro/">Le puntate sul concistoro</a> · <a href="/filo/oggi/">Papa Leone XIV oggi</a> · <a href="/en/filo/college-of-cardinals/" hreflang="en" lang="en">In English</a></p>
   </main>
 </div>
 '''

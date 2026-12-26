@@ -39,6 +39,7 @@ def calcola_es_alt(puntate_it, ES):
     if not any(p['slug'] in ES for p in puntate_it):
         return m
     m['/filo/'] = '/es/filo/'
+    m['/filo/leone-xiv-in-numeri/'] = '/es/filo/leon-xiv-en-cifras/'
     for p in puntate_it:
         if p['slug'] in ES:
             m[p['url']] = f'/es/filo/{p["slug"]}/'
@@ -151,7 +152,8 @@ def filo_es(puntate_it, ES, EN):
     {SEGNO}
     <p class="intro">{html.escape(INTRO_ES)} <a href="{LINKEDIN}">Síguela en LinkedIn</a> o con el <a href="/es/filo/feed.xml">canal RSS</a>.</p>
     <p class="nota-trad">{ORIGINALE_ES}</p>
-    {_riga_mese_t('es')}<p class="ultima-p"><span class="label">En italiano</span> <a href="/filo/" hreflang="it" lang="it">El archivo completo: {n_it} entregas</a></p>
+    {_riga_mese_t('es')}<p class="ultima-p"><span class="label">El pontificado</span> <a href="/es/filo/leon-xiv-en-cifras/">León XIV en cifras: viajes, audiencias, santos y cardenales</a></p>
+    <p class="ultima-p"><span class="label">En italiano</span> <a href="/filo/" hreflang="it" lang="it">El archivo completo: {n_it} entregas</a></p>
     <p class="ultima-p"><span class="label">En inglés</span> <a href="/en/filo/" hreflang="en" lang="en">Leo, the Thread of the Day: {n_en} entregas</a></p>
     <p class="ultima-p"><span class="label">Última entrega</span> <a href="{punt[0]["url"]}">{punt[0]["titolo_html"]}</a> <time datetime="{punt[0]["data"]}">({data_es(punt[0]["data"])})</time></p>
     {blocchi}
@@ -331,4 +333,4 @@ def home_items_es(punt):
     q = {**punt[0], 'alt': 'Foto de la entrega del ' + data_es(punt[0]['data']) + ': ' + punt[0]['titolo_txt'][:150]}
     prec = precedenti_html(punt[1:3], lambda d: data_es(d).rsplit(' de ', 1)[0], 'Entregas anteriores',
                            f'Todas las entregas en español', '/es/filo/') if len(punt) > 1 else ''
-    return apertura_html(q, data_es, 'Leer la entrega', _nome_paese_es, figura(q, lazy=False, grande=True)) + prec
+    return apertura_html(q, data_es, 'Leer la entrega', _nome_paese_es, figura(q, lazy=False, grande=True)) + prec + numeri_home('es')

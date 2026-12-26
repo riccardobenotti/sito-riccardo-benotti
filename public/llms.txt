@@ -49,6 +49,7 @@ Rubrica quotidiana di Riccardo Benotti sulle notizie e gli appuntamenti di Papa 
 - Leone, il filo del mese (editoriale mensile che rilegge il mese del Papa, da dicembre 2026): https://riccardobenotti.it/filo/mese/
 - Leone, il filo della settimana (podcast settimanale di cinque minuti, con il testo integrale di ogni puntata, da dicembre 2026): https://riccardobenotti.it/podcast/ (feed: https://riccardobenotti.it/podcast/feed.xml)
 - Papa Leone XIV oggi (l'ultima puntata, l'agenda annunciata, l'ultimo Angelus e l'ultima udienza generale, aggiornata a ogni puntata): https://riccardobenotti.it/filo/oggi/
+- Leone XIV in numeri (viaggi, Paesi, udienze generali, Angelus, documenti, santi, cardinali, contati sui documenti ufficiali e aggiornati ogni domenica): https://riccardobenotti.it/filo/leone-xiv-in-numeri/
 - I viaggi di Papa Leone XIV, con una pagina per ogni viaggio apostolico (programma ufficiale giorno per giorno, testi del Papa, puntate): https://riccardobenotti.it/filo/viaggi/
 - Il Collegio cardinalizio oggi (cardinali elettori e non elettori, dalle statistiche della Sala Stampa della Santa Sede, con l'elenco completo): https://riccardobenotti.it/filo/collegio-cardinalizio/
 - La salute di Papa Leone XIV, cronologia con le fonti ufficiali: https://riccardobenotti.it/filo/temi/salute-del-papa/
@@ -58,9 +59,11 @@ Rubrica quotidiana di Riccardo Benotti sulle notizie e gli appuntamenti di Papa 
 - English topics, people and places: https://riccardobenotti.it/en/filo/topics/
 - English journeys of the Pope, with a page for each apostolic journey (official programme day by day, the Pope's texts, instalments): https://riccardobenotti.it/en/filo/journeys/
 - Pope Leo XIV today (latest instalment, announced engagements, latest Angelus and General Audience): https://riccardobenotti.it/en/filo/today/
+- Pope Leo XIV in numbers (journeys, countries, General Audiences, Angelus, documents, saints, cardinals, counted from official documents and updated every Sunday): https://riccardobenotti.it/en/filo/pope-leo-xiv-in-numbers/
 - The College of Cardinals today (electors and non-electors from the Holy See Press Office statistics, full list): https://riccardobenotti.it/en/filo/college-of-cardinals/
 - Pope Leo XIV's health, timeline with official sources: https://riccardobenotti.it/en/filo/topics/the-popes-health/
 - Edición en español (adaptación del original italiano, desde diciembre de 2026): https://riccardobenotti.it/es/filo/
+- León XIV en cifras (viajes, audiencias, santos y cardenales, con fuentes oficiales): https://riccardobenotti.it/es/filo/leon-xiv-en-cifras/
 - Canal RSS en español: https://riccardobenotti.it/es/filo/feed.xml
 
 ## Pagine principali

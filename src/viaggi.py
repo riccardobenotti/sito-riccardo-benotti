@@ -43,7 +43,7 @@ def viaggi(puntate, forza=False, percorso='/filo/viaggi/'):
     <h1>I viaggi di <em>papa Leone XIV</em></h1>
     {SEGNO}
     <p class="intro">{html.escape(cfg["intro"])}</p>{prossimo_html}{sezioni}
-    <p class="ultima-p"><a href="/filo/temi/">Temi, persone e luoghi</a> · <a href="/filo/">Tutte le puntate</a></p>
+    <p class="ultima-p"><a href="/filo/leone-xiv-in-numeri/">Leone XIV in numeri</a> · <a href="/filo/temi/">Temi, persone e luoghi</a> · <a href="/filo/">Tutte le puntate</a></p>
   </main>
 </div>
 '''

@@ -196,7 +196,7 @@ def home_items(puntate):
     return (apertura_html(p, data_it, 'Leggi la puntata', nome_paese, figura(p, lazy=False, grande=True))
             + precedenti_html(puntate[1:3], lambda d: data_it(d).rsplit(' ', 1)[0], 'Le puntate precedenti',
                               f'Tutte le {len(puntate)} puntate', '/filo/')
-            + _riga_mese(home=True).strip())
+            + numeri_home('it') + _riga_mese(home=True).strip())
 
 
 CSS_VER = None
@@ -561,14 +561,16 @@ def main():
     urls += temi(puntate, TEMI)
     urls += viaggi(puntate)
     urls += cardinali(puntate)
-    urls += viaggi_pagine(puntate) + pagina_oggi(puntate) + collegio(puntate)
+    urls += viaggi_pagine(puntate) + pagina_oggi(puntate) + collegio(puntate) + numeri('it', {p['slug'] for p in puntate})
     u_te = temi_en(punt_en, TEMI) + viaggi_en(punt_en)
     if punt_en:
-        u_te += viaggi_pagine(punt_en, 'en') + pagina_oggi(punt_en, 'en') + collegio(None, 'en')
+        u_te += viaggi_pagine(punt_en, 'en') + pagina_oggi(punt_en, 'en') + collegio(None, 'en') + numeri('en', set(EN_MAP))
     urls += u_te
     fatte_en = {u for u, *_ in u_en + u_te}
     en_coppie.update({k: v for k, v in EN_COPPIE.items() if v in fatte_en})
     u_es, punt_es = filo_es(puntate, ES_MAP, EN_MAP)
+    if punt_es:
+        u_es += numeri('es', set(ES_MAP))
     urls += u_es
     fatte_es = {u for u, *_ in u_es} | ({'/es/'} if punt_es else set())
     es_coppie = {k: v for k, v in ES_ALT.items() if v in fatte_es}
@@ -670,6 +672,7 @@ exec((SRC / 'temi.py').read_text())
 exec((SRC / 'viaggi.py').read_text())
 exec((SRC / 'cardinali.py').read_text())
 exec((SRC / 'riferimento.py').read_text())
+exec((SRC / 'numeri.py').read_text())
 exec((SRC / 'temi_en.py').read_text())
 exec((SRC / 'libri.py').read_text())
 exec((SRC / 'podcast.py').read_text())

@@ -1,0 +1,238 @@
+{
+ "_nota": "Pagina «Leone XIV in numeri» (src/numeri.py). Ogni domenica: aggiornare «aggiornato» e «totali», mettere la settimana nuova in cima a «settimane». I cardinali e i giorni sono calcolati da soli (collegio.json, cardinali.json, data «aggiornato»). I totali vanno ricontrollati sul Bollettino e su vatican.va.",
+ "aggiornato": "2026-12-26",
+ "totali": {
+  "viaggi": 6,
+  "paesi": 12,
+  "parrocchie": 10,
+  "udienze": 67,
+  "angelus": 93,
+  "encicliche": 1,
+  "esortazioni": 1,
+  "santi": 9
+ },
+ "settimane": [
+  {
+   "inizio": "2026-12-21",
+   "fine": "2026-12-26",
+   "numeri": [
+    {
+     "n": "5",
+     "puntata": "2026-12-22",
+     "it": [
+      "Anni di mandato per un accademico pontificio",
+      "Li fissa il nuovo Statuto dell’Accademia delle Scienze e delle Scienze Sociali. L’incarico si può rinnovare e finisce comunque a 70 anni. Alle Scienze, finora, si restava a vita.",
+      "Le due Accademie pontificie diventano una"
+     ],
+     "en": [
+      "Years in a pontifical academician’s term",
+      "Set by the new Statutes of the Pontifical Academy of Sciences and Social Sciences. The term is renewable and ends in any case at the age of 70. At the Academy of Sciences, until now, members were appointed for life.",
+      "The two Pontifical Academies become one"
+     ],
+     "es": [
+      "Años de mandato para un académico pontificio",
+      "Los fija el nuevo Estatuto de la Academia de las Ciencias y de las Ciencias Sociales. El cargo es renovable y termina en todo caso a los 70 años. En la de las Ciencias, hasta ahora, era vitalicio.",
+      "Las dos Academias pontificias se convierten en una"
+     ]
+    },
+    {
+     "n": "11",
+     "puntata": "2026-12-25",
+     "it": [
+      "Volte la parola «buio» nell’Urbi et Orbi",
+      "«Luce» torna 7 volte. Otto frasi cominciano allo stesso modo, «È il buio», e le prime tre sono per i bambini: quelli dell’Ucraina, di Gaza e del Sudan.",
+      "Il Papa all’Urbi et Orbi"
+     ],
+     "en": [
+      "Times the word “buio”, darkness, appears in the Urbi et Orbi",
+      "“Luce”, light, appears 7 times. In the Italian text eight sentences open in the same way, “È il buio”, and the first three are for children: those of Ukraine, Gaza and Sudan.",
+      "The Pope at the Urbi et Orbi"
+     ],
+     "es": [
+      "Veces que aparece «buio», oscuridad, en el Urbi et Orbi",
+      "«Luce», luz, aparece 7 veces. En el texto italiano ocho frases empiezan igual, «È il buio», y las tres primeras son para los niños: los de Ucrania, Gaza y Sudán.",
+      "El Papa en el Urbi et Orbi"
+     ]
+    },
+    {
+     "n": "{cardinali}",
+     "puntata": "2026-12-26",
+     "it": [
+      "Cardinali nel Collegio",
+      "Uno in meno dopo la morte di Justin Rigali, arcivescovo emerito di Philadelphia, il giorno di Natale. Aveva 91 anni, quindi gli elettori restano {elettori}.",
+      "Santo Stefano, l’Angelus e il telegramma"
+     ],
+     "en": [
+      "Cardinals in the College",
+      "One fewer after the death of Justin Rigali, Archbishop emeritus of Philadelphia, on Christmas Day. He was 91, so the number of electors remains {elettori}.",
+      "Saint Stephen’s Day, the Angelus and the telegram"
+     ],
+     "es": [
+      "Cardenales en el Colegio",
+      "Uno menos tras la muerte de Justin Rigali, arzobispo emérito de Filadelfia, el día de Navidad. Tenía 91 años, por lo que los electores siguen siendo {elettori}.",
+      "San Esteban, el Ángelus y el telegrama"
+     ]
+    }
+   ]
+  },
+  {
+   "inizio": "2026-12-14",
+   "fine": "2026-12-20",
+   "numeri": [
+    {
+     "n": "16",
+     "puntata": "2026-12-15",
+     "it": [
+      "dollari e più spesi in armamenti nel 2025 per ogni dollaro di aiuto pubblico allo sviluppo. Lo ricorda suor Alessandra Smerilli in Sala Stampa."
+     ],
+     "en": [
+      "dollars and more spent on armaments in 2025 for every dollar of public development aid, as Sister Alessandra Smerilli points out at the Press Office."
+     ],
+     "es": [
+      "dólares y más gastados en armamento en 2025 por cada dólar de ayuda pública al desarrollo. Lo recuerda la hermana Alessandra Smerilli en la Sala de Prensa."
+     ]
+    },
+    {
+     "n": "90",
+     "puntata": "2026-12-15",
+     "it": [
+      "messaggi d’odio all’ora, almeno, contro la giornalista Maria Ressa, nel suo racconto."
+     ],
+     "en": [
+      "hate messages an hour, at least, against the journalist Maria Ressa, in her own account."
+     ],
+     "es": [
+      "mensajes de odio por hora, al menos, contra la periodista Maria Ressa, según su relato."
+     ]
+    },
+    {
+     "n": "1",
+     "puntata": "2026-12-16",
+     "it": [
+      "data unica per la Pasqua, l’auspicio della catechesi del 16 dicembre."
+     ],
+     "en": [
+      "single date for Easter, the hope expressed in the catechesis of 16 December."
+     ],
+     "es": [
+      "fecha única para la Pascua, el deseo de la catequesis del 16 de diciembre."
+     ]
+    }
+   ]
+  }
+ ],
+ "fonti": [
+  {
+   "it": [
+    "Sala Stampa della Santa Sede, Bollettino",
+    "https://press.vatican.va/content/salastampa/it/bollettino.html"
+   ],
+   "en": [
+    "Holy See Press Office, Bulletin",
+    "https://press.vatican.va/content/salastampa/en/bollettino.html"
+   ],
+   "es": [
+    "Oficina de Prensa de la Santa Sede, Boletín",
+    "https://press.vatican.va/content/salastampa/es/bollettino.html"
+   ]
+  },
+  {
+   "it": [
+    "Santa Sede, Udienze di Leone XIV",
+    "https://www.vatican.va/content/leo-xiv/it/audiences.html"
+   ],
+   "en": [
+    "Holy See, General Audiences of Leo XIV",
+    "https://www.vatican.va/content/leo-xiv/en/audiences.html"
+   ],
+   "es": [
+    "Santa Sede, Audiencias de León XIV",
+    "https://www.vatican.va/content/leo-xiv/es/audiences.html"
+   ]
+  },
+  {
+   "it": [
+    "Santa Sede, Angelus e Regina Caeli di Leone XIV",
+    "https://www.vatican.va/content/leo-xiv/it/angelus.html"
+   ],
+   "en": [
+    "Holy See, Angelus and Regina Caeli of Leo XIV",
+    "https://www.vatican.va/content/leo-xiv/en/angelus.html"
+   ],
+   "es": [
+    "Santa Sede, Ángelus y Regina Caeli de León XIV",
+    "https://www.vatican.va/content/leo-xiv/es/angelus.html"
+   ]
+  },
+  {
+   "it": [
+    "Santa Sede, Omelie di Leone XIV: canonizzazioni e parrocchie",
+    "https://www.vatican.va/content/leo-xiv/it/homilies.html"
+   ],
+   "en": [
+    "Holy See, Homilies of Leo XIV: canonisations and parishes",
+    "https://www.vatican.va/content/leo-xiv/en/homilies.html"
+   ],
+   "es": [
+    "Santa Sede, Homilías de León XIV: canonizaciones y parroquias",
+    "https://www.vatican.va/content/leo-xiv/es/homilies.html"
+   ]
+  },
+  {
+   "it": [
+    "Sala Stampa della Santa Sede, Cardinali – Statistiche",
+    "https://press.vatican.va/content/salastampa/it/documentation/cardinali---statistiche.html"
+   ],
+   "en": [
+    "Holy See Press Office, Cardinals: statistics",
+    "https://press.vatican.va/content/salastampa/en/documentation/cardinali---statistiche.html"
+   ],
+   "es": [
+    "Oficina de Prensa de la Santa Sede, Cardenales: estadísticas (en italiano)",
+    "https://press.vatican.va/content/salastampa/it/documentation/cardinali---statistiche.html"
+   ]
+  },
+  {
+   "it": [
+    "Sala Stampa della Santa Sede, Bollettino n. 1039: Chirografo e nuovo Statuto dell’Accademia",
+    "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/22/1039/01931.html"
+   ],
+   "en": [
+    "Holy See Press Office, Bulletin no. 1039: Chirograph and new Statutes of the Academy (in Italian)",
+    "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/22/1039/01931.html"
+   ],
+   "es": [
+    "Oficina de Prensa de la Santa Sede, Boletín n.º 1039: Quirógrafo y nuevo Estatuto de la Academia (en italiano)",
+    "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/22/1039/01931.html"
+   ]
+  },
+  {
+   "it": [
+    "Santa Sede, Messaggio Urbi et Orbi, Natale 2026",
+    "https://www.vatican.va/content/leo-xiv/it/messages/urbi/documents/20261225-urbi-et-orbi-natale.html"
+   ],
+   "en": [
+    "Holy See, Urbi et Orbi Message, Christmas 2026 (Italian text)",
+    "https://www.vatican.va/content/leo-xiv/it/messages/urbi/documents/20261225-urbi-et-orbi-natale.html"
+   ],
+   "es": [
+    "Santa Sede, Mensaje Urbi et Orbi, Navidad 2026 (texto italiano)",
+    "https://www.vatican.va/content/leo-xiv/it/messages/urbi/documents/20261225-urbi-et-orbi-natale.html"
+   ]
+  },
+  {
+   "it": [
+    "Sala Stampa della Santa Sede, Bollettino n. 1050: Telegramma per la morte del cardinale Justin Rigali",
+    "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/26/1050/01941.html"
+   ],
+   "en": [
+    "Holy See Press Office, Bulletin no. 1050: Telegram on the death of Cardinal Justin Rigali",
+    "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/26/1050/01941.html"
+   ],
+   "es": [
+    "Oficina de Prensa de la Santa Sede, Boletín n.º 1050: Telegrama por la muerte del cardenal Justin Rigali (en inglés)",
+    "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/26/1050/01941.html"
+   ]
+  }
+ ]
+}

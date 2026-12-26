@@ -20,6 +20,7 @@ def coppie_en(EN):
             c[f'/filo/temi/{t["slug"]}/'] = f'/en/filo/topics/{t["slug_en"]}/'
     # pagine di riferimento (riferimento.py)
     c['/filo/oggi/'] = '/en/filo/today/'
+    c['/filo/leone-xiv-in-numeri/'] = '/en/filo/pope-leo-xiv-in-numbers/'
     c['/filo/collegio-cardinalizio/'] = '/en/filo/college-of-cardinals/'
     for v in json.loads((ROOT / 'data' / 'viaggi.json').read_text())['viaggi']:
         if v.get('pagina') and v.get('pagina_en'):
@@ -208,7 +209,7 @@ def viaggi_en(punt):
     <h1>The journeys of <em>Pope Leo XIV</em></h1>
     {SEGNO}
     <p class="intro">{html.escape(cfg.get("intro_en", ""))}</p>{prossimo_html}{sezioni}
-    <p class="ultima-p"><a href="/en/filo/topics/">Topics, people and places</a> · <a href="/en/filo/">All instalments</a> · <a href="/filo/viaggi/" hreflang="it" lang="it">In Italian</a></p>
+    <p class="ultima-p"><a href="/en/filo/pope-leo-xiv-in-numbers/">Pope Leo XIV in numbers</a> · <a href="/en/filo/topics/">Topics, people and places</a> · <a href="/en/filo/">All instalments</a> · <a href="/filo/viaggi/" hreflang="it" lang="it">In Italian</a></p>
   </main>
 </div>
 '''
