@@ -1119,42 +1119,47 @@ details.altri-card summary { cursor: pointer; font-weight: 600; padding: 0.7rem 
   .nu-home li a { display: block; }
   .nu-home li span { margin-top: 0.4rem; font-size: 1rem; font-size: min(1.05rem, 4.3cqi); }
 }
-/* Newsletter: un foglio al rovescio del tema (blu notte sulla carta chiara, carta sul blu notte), con il filo che si riavvolge sotto il titolo */
-.nl-box { --nl-oro: #D2AE5C; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem clamp(1.5rem, 4vw, 3.2rem); align-items: center; margin: 1.6rem 0 0; padding: 1.7rem clamp(1.2rem, 3vw, 2rem); background: var(--ink); color: var(--paper); border-radius: 6px; }
+/* Newsletter: un foglio al rovescio del tema (blu notte sulla carta chiara, carta sul blu notte). La pagina riprende la testata della lettera */
+.nl-box { --nl-oro: #D2AE5C; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.3rem clamp(1.5rem, 4vw, 3.2rem); align-items: center; margin: 1.6rem 0 0; padding: 1.7rem clamp(1.2rem, 3vw, 2rem); background: var(--ink); color: var(--paper); border-radius: 6px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nl-box { --nl-oro: #7E6119; } }
 :root[data-theme="dark"] .nl-box { --nl-oro: #7E6119; }
 .nl-box .nl-tit { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1.1; color: var(--paper); }
 .nl-box .filo-segno { display: block; width: 9rem; height: auto; margin: 0.1rem 0 0.5rem; }
 .nl-box .filo-segno path { stroke: var(--nl-oro); }
-.nl-testo p { margin: 0; text-wrap: pretty; line-height: 1.55; }
-.nl-form { margin: 0; min-width: 0; }
-.nl-form label { display: block; margin: 0 0 0.4rem; font-weight: 600; font-size: 0.98rem; }
-.nl-riga { display: flex; gap: 0.6rem; }
-.nl-riga input { flex: 1 1 auto; min-width: 0; padding: 0.72rem 0.9rem; border: 1px solid #7B858D; border-radius: 4px; background: #FFF; color: #17283A; font: 400 1.05rem/1.4 var(--body); }
-.nl-riga button { flex: none; padding: 0.72rem 1.5rem; border: 0; border-radius: 4px; background: var(--paper); color: var(--ink); font: 700 1.05rem/1.4 var(--body); cursor: pointer; }
-.nl-riga button:hover { background: color-mix(in srgb, var(--paper) 86%, var(--nl-oro)); }
-.nl-riga input:focus-visible, .nl-riga button:focus-visible, .nl-box a:focus-visible { outline: 3px solid var(--nl-oro); outline-offset: 2px; }
-.nl-vuoto { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.nl-nota { margin: 0.65rem 0 0; font-size: 0.92rem; line-height: 1.5; color: color-mix(in srgb, var(--paper) 82%, var(--ink)); }
-.nl-nota a, .nl-nota span { display: inline-block; }
-.nl-nota a, .nl-nota a:hover { color: inherit; text-decoration-color: currentColor; }
+.nl-testo p { margin: 0; line-height: 1.55; text-wrap: pretty; }
+.nl-testo .nl-piu { margin-top: 0.6rem; font-weight: 600; }
+.nl-box a:not(.nl-btn), .nl-box a:not(.nl-btn):hover { color: inherit; text-decoration-color: currentColor; }
+.nl-azione { min-width: 0; }
+.nl-btn { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 4px; background: var(--paper); color: var(--ink); font-weight: 700; font-size: 1.08rem; line-height: 1.35; text-decoration: none; }
+.nl-btn:hover { background: color-mix(in srgb, var(--paper) 86%, var(--nl-oro)); color: var(--ink); }
+.nl-box a:focus-visible { outline: 3px solid var(--nl-oro); outline-offset: 3px; }
+.nl-passi { margin: 1rem 0 0; padding-left: 1.25rem; line-height: 1.5; }
+.nl-passi li { margin: 0.2rem 0; padding-left: 0.2rem; }
+.nl-passi li::marker { color: var(--nl-oro); font-weight: 700; }
+.nl-nota { margin: 0.8rem 0 0; font-size: 0.92rem; line-height: 1.5; color: color-mix(in srgb, var(--paper) 82%, var(--ink)); }
+.nl-ind { display: inline-block; white-space: nowrap; }
 .nl-puntata { margin: 1.6rem 0 1.8rem; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
 .pagina .nl-puntata h2.nl-tit { margin: 0 0 0.5rem; }
-.nl-solo { display: block; max-width: 40rem; margin: 1.6rem 0 0; }
-.nl-testata { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0 1.8rem; align-items: center; }
-.nl-testata img { width: 100%; height: auto; border-radius: 50%; }
-.nl-testata h1 { margin: 0.35rem 0 0.6rem; }
-.nl-testata .intro { margin: 0; }
-.pagina .nl-parte { text-wrap: balance; margin: 0.9rem 0 0; color: var(--ink-soft); }
+.pagina .nl-solo { display: block; margin: 1.6rem 0 0; }
+.nl-testata { text-align: center; }
+.nl-testata .nl-autore { margin: 0; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--oro); }
+.pagina .nl-testata h1 { margin: 0.3rem 0 0; font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(2.1rem, 6.6vw, 3.9rem); line-height: 1.12; text-wrap: balance; }
+.nl-filo { display: flex; align-items: center; gap: 0; margin: 0.4rem 0 0; }
+.nl-filo::before, .nl-filo::after { content: ""; flex: 1; height: 1px; background: var(--oro); transform: translateY(3px); }
+.nl-nodo { flex: none; width: 7rem; height: auto; }
+.nl-nodo path { fill: none; stroke: var(--oro); stroke-width: 0.9; stroke-linecap: round; }
+.pagina .nl-sotto { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; margin: 0.35rem 0 0; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.pagina-nl > .intro { margin: 1.7rem 0 0; }
 .nl-voci { margin: 0; }
-.nl-voci div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 1.4rem; align-items: baseline; padding: 0.85rem 0; border-top: 1px solid var(--rule); }
-.nl-voci dt { font-family: var(--display); font-weight: 600; font-size: 1.25rem; line-height: 1.3; }
+.nl-voci div { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 0 1.4rem; align-items: baseline; padding: 0.85rem 0; border-top: 1px solid var(--rule); }
+.nl-voci dt { font-family: var(--display); font-style: italic; font-size: 1.45rem; line-height: 1.25; color: var(--oro); }
 .nl-voci dd { margin: 0; }
+.pagina .nl-riccardo { display: flex; align-items: center; justify-content: flex-end; gap: 0.8rem; margin: 1.4rem 0 0; font-family: var(--display); font-style: italic; font-size: 1.9rem; }
+.nl-riccardo img { width: 3rem; height: 3rem; border-radius: 50%; }
 @media (max-width: 760px) {
   .nl-box { grid-template-columns: minmax(0, 1fr); padding: 1.4rem 1.1rem 1.2rem; }
-  .nl-testata { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
-  .nl-testata img { width: 6.5rem; }
+  .nl-btn { display: block; text-align: center; }
   .nl-voci div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  .pagina .nl-sotto { justify-content: center; }
 }
-@media (max-width: 420px) { .nl-riga { flex-direction: column; } }
 @media print { .nl-box { display: none; } }

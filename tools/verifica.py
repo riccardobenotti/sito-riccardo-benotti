@@ -92,7 +92,7 @@ for url, p in lette.items():  # hreflang: ogni versione deve rimandare all'altra
 ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
 in_sitemap = {e.find('s:loc', ns).text[len(SITE):] for e in ET.parse(PUB / 'sitemap.xml').getroot().findall('s:url', ns)}
 for u in in_sitemap - set(pagine): err['sitemap: pagina inesistente'].append(u)
-for u in set(pagine) - in_sitemap - {'/404.html', '/newsletter/controlla-la-posta/', '/newsletter/benvenuto/'}: err['pagina fuori dalla sitemap'].append(u)
+for u in set(pagine) - in_sitemap - {'/404.html'}: err['pagina fuori dalla sitemap'].append(u)
 for feed in ('filo/feed.xml', 'en/filo/feed.xml', 'sitemap-news.xml'):
     try: ET.parse(PUB / feed)
     except ET.ParseError as e: err['XML non valido'].append((feed, str(e)))

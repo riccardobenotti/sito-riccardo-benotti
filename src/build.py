@@ -483,7 +483,7 @@ def csp(content):
     regola = ("default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cloud.umami.is " + impronte + "; "
               "style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; "
               "connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; "
-              "base-uri 'self'; form-action " + (f"'self' {NL_ORIGINE}" if 'class="nl-form"' in content and NL_ORIGINE else "'none'") + "; object-src 'none'")
+              "base-uri 'self'; form-action 'none'; object-src 'none'")
     return content.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="' + regola + '">', 1)
 
 
