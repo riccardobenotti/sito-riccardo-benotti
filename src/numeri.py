@@ -35,7 +35,7 @@ NUM_T = {
                fonti='Fonti', titolo='Papa Leone XIV in numeri: viaggi, udienze, santi e cardinali',
                desc='Quanti viaggi ha fatto papa Leone XIV? {viaggi}, in {paesi} Paesi. E poi {udienze} udienze generali, {santi} santi e {cardinali} cardinali. Dati ufficiali al {d}.',
                fine='<a href="/filo/viaggi/">I viaggi di Leone XIV</a> · <a href="/filo/collegio-cardinalizio/">Il Collegio cardinalizio oggi</a> · <a href="/filo/concistori/">I concistori</a> · <a href="/filo/cardinali-morti-2026/">Cardinali morti nel 2026</a> · <a href="/filo/oggi/">Papa Leone XIV oggi</a> · <a href="/filo/">Tutte le puntate</a>',
-               casa=('Leone XIV in numeri', 'viaggi apostolici', 'udienze generali', 'cardinali')),
+               casa='Tutti i numeri del pontificato'),
     'en': dict(home='Home', serie=SERIE_EN, serie_u='/en/filo/', aria='Breadcrumb', nome='Pope Leo XIV in numbers', h1='Pope Leo XIV <em>in numbers</em>',
                agg='updated', intro='Every Sunday, three numbers from the Pope’s week, chosen for the story they tell. Below, the figures of the pontificate, each with its date and its criterion.',
                tre='Three numbers of the week', dal='From {a} to {b}', prec='The previous week, from {a} to {b}', punt='The instalment',
@@ -63,7 +63,7 @@ NUM_T = {
                fonti='Sources', titolo='Pope Leo XIV in numbers: journeys, audiences, saints, cardinals',
                desc='How many journeys has Pope Leo XIV made? {viaggi}, to {paesi} countries. Plus {udienze} General Audiences, {santi} saints and {cardinali} cardinals. Official data as of {d}.',
                fine='<a href="/en/filo/journeys/">The Pope’s journeys</a> · <a href="/en/filo/college-of-cardinals/">The College of Cardinals today</a> · <a href="/en/filo/today/">Pope Leo XIV today</a> · <a href="/en/filo/">All instalments</a> · <a href="/filo/leone-xiv-in-numeri/" hreflang="it" lang="it">In Italian</a>',
-               casa=('Pope Leo XIV in numbers', 'apostolic journeys', 'General Audiences', 'cardinals')),
+               casa='All the figures of the pontificate'),
     'es': dict(home='Inicio', serie=SERIE_ES, serie_u='/es/filo/', aria='Ruta de navegación', nome='León XIV en cifras', h1='León XIV <em>en cifras</em>',
                agg='actualizado al', intro='Cada domingo, tres números de la semana del Papa, elegidos por lo que cuentan. Más abajo, las cifras del pontificado, con su fecha y su criterio.',
                tre='Tres números de la semana', dal='Del {a} al {b}', prec='La semana anterior, del {a} al {b}', punt='La entrega',
@@ -91,7 +91,7 @@ NUM_T = {
                fonti='Fuentes', titolo='León XIV en cifras: viajes, audiencias, santos y cardenales',
                desc='¿Cuántos viajes ha hecho el papa León XIV? {viaggi}, a {paesi} países. Y {udienze} audiencias generales, {santi} santos y {cardinali} cardenales. Datos oficiales al {d}.',
                fine='<a href="/es/filo/">Todas las entregas</a> · <a href="/filo/leone-xiv-in-numeri/" hreflang="it" lang="it">En italiano</a> · <a href="/en/filo/pope-leo-xiv-in-numbers/" hreflang="en" lang="en">En inglés</a>',
-               casa=('León XIV en cifras', 'viajes apostólicos', 'audiencias generales', 'cardenales')),
+               casa='Todas las cifras del pontificado'),
 }
 
 
@@ -119,11 +119,13 @@ def _num_periodo(a, b, lang, schema):
 
 
 def numeri_home(lang='it'):
-    """Riga di richiamo in home, sotto le puntate precedenti."""
-    _, n, _ = _num_dati()
-    c = NUM_T[lang]['casa']
-    voci = ''.join(f'<li><b>{x}</b> {t}</li>' for x, t in ((n['viaggi'], c[1]), (n['udienze'], c[2]), (n['cardinali'], c[3])))
-    return (f'\n    <aside class="nu-home" aria-label="{c[0]}"><a href="{NUM_URL[lang]}">{c[0]} <span aria-hidden="true">→</span></a><ul>{voci}</ul></aside>\n  ')
+    """Riquadro in home, sotto le puntate precedenti: i tre numeri della settimana, grandi, e il rimando alla pagina."""
+    cfg, n, _ = _num_dati()
+    T, sett = NUM_T[lang], cfg['settimane'][0]
+    periodo = _num_periodo(sett['inizio'], sett['fine'], lang, T['dal'])
+    li = ''.join(f'\n        <li><a href="{NUM_URL[lang]}"><b>{x["n"].format(**n)}</b> <span>{html.escape(x[lang][0], quote=False)}</span></a></li>' for x in sett['numeri'])
+    return (f'\n    <aside class="nu-home" aria-labelledby="nu-home-t">\n      <div class="prec-testa"><h3 id="nu-home-t">{T["nome"]} <span class="nu-home-q">{periodo}</span></h3>'
+            f'<a class="leggi" href="{NUM_URL[lang]}">{T["casa"]} <span aria-hidden="true">→</span></a></div>\n      <ul>{li}\n      </ul>\n    </aside>\n  ')
 
 
 def _num_ld_foto(base, credito, w, h, didascalia):
