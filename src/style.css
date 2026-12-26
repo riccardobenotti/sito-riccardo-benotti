@@ -1144,6 +1144,37 @@ details.altri-card summary { cursor: pointer; font-weight: 600; padding: 0.7rem 
 .nl-puntata { margin: 1.6rem 0 1.8rem; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
 .pagina .nl-puntata h2.nl-tit { margin: 0 0 0.5rem; }
 .pagina .nl-solo { display: block; margin: 1.6rem 0 0; }
+#iscrizione, #cancellazione { scroll-margin-top: 6rem; }
+.nl-form[hidden], .nl-esito-t[hidden] { display: none; }
+.nl-modulo .nl-form p { margin: 0; }
+.nl-modulo .nl-form .nl-prima { max-width: none; margin: 0.8rem 0 0; font-size: 1rem; line-height: 1.5; text-wrap: balance; }
+.nl-form label { display: block; margin: 0 0 0.4rem; font-weight: 700; }
+.nl-riga { display: flex; gap: 0.6rem; }
+.nl-riga input { flex: 1 1 auto; min-width: 0; min-height: 3.1rem; padding: 0.6rem 0.9rem; border: 1px solid #6B757D; border-radius: 4px; background: #FFF; color: #17283A; font: 400 1.08rem/1.4 var(--body); }
+.nl-riga .nl-btn, .nl-esito .nl-ancora { border: 0; font-family: var(--body); cursor: pointer; }
+.nl-riga .nl-btn { flex: none; min-height: 3.1rem; }
+.nl-riga .nl-btn[aria-disabled="true"] { opacity: 0.7; cursor: progress; }
+.nl-riga input:focus-visible, .nl-riga .nl-btn:focus-visible, .nl-ancora:focus-visible { outline: 3px solid var(--nl-oro); outline-offset: 2px; }
+.nl-riga input[aria-invalid="true"] { border-color: #B3261E; box-shadow: inset 0 0 0 1px #B3261E; }
+.nl-modulo .nl-form .nl-errore { font-weight: 700; line-height: 1.45; }
+.nl-modulo .nl-form .nl-errore:not(:empty) { margin: 0.6rem 0 0; padding-left: 0.7rem; border-left: 3px solid var(--nl-oro); }
+.nl-modulo .nl-form .nl-nota { margin-top: 0.35rem; font-size: 0.95rem; }
+.nl-vuoto { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.nl-esito:focus, .nl-stato:focus { outline: none; }
+.nl-intera { white-space: nowrap; }
+.nl-modulo .nl-esito p { margin: 0; font-size: 1.12rem; line-height: 1.6; text-wrap: pretty; }
+.nl-modulo .nl-esito p + p { margin-top: 1rem; }
+.nl-esito strong { display: block; margin-bottom: 0.3rem; font-family: var(--display); font-weight: 600; font-size: 1.6rem; line-height: 1.2; }
+.nl-ancora { padding: 0.3rem 0; background: none; color: inherit; font-size: 1rem; text-decoration: underline; text-underline-offset: 0.2em; }
+.nl-testata .nl-autore a, .nl-testata .nl-serie a { color: inherit; text-decoration: none; }
+.pagina .nl-altra { margin: 0.9rem 0 0; font-size: 0.95rem; line-height: 1.5; color: var(--ink-soft); }
+.nl-altra .nl-ind { color: inherit; }
+#via-mail { scroll-margin-top: 8rem; }
+.pagina .nl-azioni { margin: 1.6rem 0 0; }
+.nl-azioni .nl-btn { border: 0; min-height: 3.1rem; background: var(--ink); color: var(--paper); font-family: var(--body); cursor: pointer; }
+.nl-azioni .nl-btn:hover { background: color-mix(in srgb, var(--ink) 88%, var(--oro)); color: var(--paper); }
+.nl-azioni .nl-btn:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+@media (max-width: 520px) { .nl-riga { flex-direction: column; } .nl-riga input, .nl-riga .nl-btn { width: 100%; flex: none; } }
 .nl-testata { text-align: center; }
 .nl-testata .nl-autore { margin: 0; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--oro); }
 .pagina .nl-testata h1 { margin: 0.3rem 0 0; font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(2.1rem, 6.6vw, 3.9rem); line-height: 1.12; text-wrap: balance; }
@@ -1153,6 +1184,8 @@ details.altri-card summary { cursor: pointer; font-weight: 600; padding: 0.7rem 
 .nl-nodo path { fill: none; stroke: var(--oro); stroke-width: 0.9; stroke-linecap: round; }
 .pagina .nl-sotto { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; margin: 0.35rem 0 0; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .pagina-nl > .intro { margin: 1.7rem 0 0; }
+.pagina-nl section { padding-top: 0; margin-top: 2.4rem; }
+.pagina-nl section h2 { margin-top: 0; margin-bottom: 0.9rem; }
 .nl-voci { margin: 0; }
 .nl-voci div { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 0 1.4rem; align-items: baseline; padding: 0.85rem 0; border-top: 1px solid var(--rule); }
 .nl-voci dt { font-family: var(--display); font-style: italic; font-size: 1.45rem; line-height: 1.25; color: var(--oro); }
@@ -1177,6 +1210,18 @@ details.altri-card summary { cursor: pointer; font-weight: 600; padding: 0.7rem 
 .nl-home .nl-btn:hover { background: color-mix(in srgb, var(--ink) 88%, var(--oro)); color: var(--paper); }
 .nl-home .nl-nota { margin-top: 0.8rem; color: var(--ink-soft); }
 .nl-home .nl-nota a { white-space: nowrap; }
+.nl-home { --nl-oro: var(--oro); min-width: 0; }
+@media (max-width: 1159px) { .sett-due.sett-modulo { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1160px) {
+  .sett-modulo { align-items: stretch; }
+  .sett-modulo .pod-mini { margin-top: 0; padding-top: 1.5rem; }
+  .sett-modulo .pod-home { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); }
+  .sett-modulo .pod-home-cop img { object-position: center; }
+  .sett-modulo .pod-home-corpo { justify-content: center; }
+}
+.nl-home .nl-modulo { margin-top: 0.9rem; }
+.nl-home .nl-riga .nl-btn { margin-top: 0; padding-inline: 1.25rem; }
+.nl-home .nl-modulo .nl-form .nl-nota { color: var(--ink-soft); }
 .filo-altra .nu-home { margin-top: 1.7rem; border-top: 1px solid var(--rule); padding-top: 1.1rem; }
 .mese-home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem clamp(1.8rem, 4vw, 3.4rem); align-items: center; }
 .mese-foto { display: block; }

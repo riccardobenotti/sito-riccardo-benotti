@@ -210,7 +210,7 @@ def _sez_filo(ident, cosa, href, corpo):
 def home_settimana():
     """Il podcast e la lettera della domenica affiancati, poi i numeri della settimana."""
     return _sez_filo('settimana', 'il filo della settimana', '/podcast/',
-                     f'\n    <div class="sett-due">{podcast_box_home()}{newsletter_home()}</div>{numeri_home("it")}')
+                     f'\n    <div class="sett-due{' sett-modulo' if NL_ON and NL_MODULO else ''}">{podcast_box_home()}{newsletter_home()}</div>{numeri_home("it")}')
 
 
 def home_mese():
@@ -470,7 +470,7 @@ def contatto(lang):
 def footer(lang):
     f = (SRC / f'footer_{lang}.html').read_text()
     if lang == 'it' and NL_ON:
-        f = f.replace('<p class="crediti">', '<p class="crediti"><a href="/newsletter/">Newsletter</a>', 1)
+        f = f.replace('<p class="crediti">', '<p class="crediti"><a href="/newsletter/">Newsletter</a>' + ('<a href="/newsletter/cancellazione/">Cancellazione newsletter</a>' if NL_MODULO else ''), 1)
     return f.replace('{{CONTATTO}}', contatto(lang))
 
 
@@ -498,10 +498,12 @@ def csp(content):
     import base64, hashlib
     inline = re.findall(r'<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>(.*?)</script>', content, flags=re.S)
     impronte = ' '.join(sorted({"'sha256-" + base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in inline}))
-    regola = ("default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cloud.umami.is " + impronte + "; "
+    modulo, conferma = 'class="nl-form"' in content, 'class="nl-conferma"' in content  # newsletter: il servizio si raggiunge solo da queste pagine
+    stat_s, stat_c = ('', '') if conferma else (' https://static.cloudflareinsights.com https://cloud.umami.is', ' https://cloudflareinsights.com https://gateway.umami.is')
+    regola = (f"default-src 'self'; script-src 'self'{stat_s} " + impronte + "; "
               "style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; "
-              "connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; "
-              "base-uri 'self'; form-action 'none'; object-src 'none'")
+              f"connect-src 'self'{stat_c}{' ' + NL_SRV if modulo or conferma else ''}; manifest-src 'self'; "
+              f"base-uri 'self'; form-action {NL_SRV + chr(32) + SITE if modulo else chr(39) + 'none' + chr(39)}; object-src 'none'")
     return content.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="' + regola + '">', 1)
 
 
@@ -539,7 +541,7 @@ def main():
     page = head('it', 'Riccardo Benotti – Giornalista e autore',
                 'Riccardo Benotti, giornalista professionista e autore, caposervizio del SIR. Segue il Papa e la Santa Sede e studia l’intelligenza artificiale nel giornalismo.',
                 '/', alt=[('it', '/'), ('en', '/en/'), ('x-default', '/')], og_type='profile', jsonld=ld_home())
-    page += nav('it', True, '/en/') + '<main id="contenuto">' + body + '</main>' + footer('it') + COPY_JS + '</body>\n</html>\n'
+    page += nav('it', True, '/en/') + '<main id="contenuto">' + body + '</main>' + footer('it') + COPY_JS + newsletter_js() + '</body>\n</html>\n'
     write('/', page); urls.append(('/', oggi))
 
     # Home EN

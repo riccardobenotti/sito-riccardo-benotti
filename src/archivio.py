@@ -287,7 +287,7 @@ def archivio(puntate):
     {vic}
   </main>
 </div>
-'''
+{newsletter_js()}'''
         art = {"@type": "NewsArticle", "@id": SITE + p['url'] + '#articolo', "headline": p['titolo_txt'][:110],
                "description": p['descrizione'], "datePublished": p['pubblicato'], "dateModified": modificato,
                **({"abstract": typo(p['sintesi'])} if p.get('sintesi') else {}),

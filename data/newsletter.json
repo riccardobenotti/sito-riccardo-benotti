@@ -1,6 +1,8 @@
 {
- "_nota": "Newsletter «Leone, il filo della settimana», su una mailing list della posta Aruba. Finché «attiva» è false il sito non mostra niente. «lista» è il nome della mailing list: l’iscrizione passa da <lista>-subscribe@riccardobenotti.it, la cancellazione da <lista>-unsubscribe@riccardobenotti.it. Per vederla in locale senza attivarla: NL_PROVA=1 python3 src/build.py",
+ "_nota": "Newsletter «Leone, il filo della settimana», su una mailing list della posta Aruba («lista»). «attiva»: false toglie la newsletter dal sito. «servizio»: indirizzo del servizio di iscrizione, senza barra finale. «modo» è l'unica opzione da cambiare e vale per tutto il sito: mail = iscrizione via mail, come sempre. sito = modulo in home, nelle puntate e in /newsletter/, con cancellazione e conferme. ripristino = si torna alle mail, ma le pagine di conferma restano aperte per i link già spediti. Prova in locale: NL_PROVA=1 NL_MODO=sito python3 src/build.py (aggiungere NL_LETTERE=1 per vedere anche le lettere non ancora pubblicate).",
  "attiva": true,
+ "servizio": "https://filo-newsletter.riccardobenotti.workers.dev",
+ "modo": "ripristino",
  "lista": "filo",
  "aggiornata": "2026-12-26"
 }
