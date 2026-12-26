@@ -102,7 +102,7 @@
   "slug": "stati-uniti",
   "nome": "Stati Uniti",
   "tipo": "luogo",
-  "rx": "Stati Uniti|\\bUsa\\b|Trump|Vance|statunitens|Chicago",
+  "rx": "Stati Uniti|\\bUsa\\b|Trump|Vance|statunitens|Chicago|Philadelphia",
   "qid": "Q30",
   "slug_en": "united-states",
   "nome_en": "United States"
