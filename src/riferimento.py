@@ -460,7 +460,11 @@ def collegio(puntate=None, lang='it'):
     PP = (lambda k: PAPI_EN.get(k, k)) if en else (lambda k: k)
     BIO = (lambda u: u.replace('/salastampa/it/', '/salastampa/en/')) if en else (lambda u: u)
     # i cardinali morti dopo l'aggiornamento della Sala Stampa (data/cardinali.json, morti_2026) escono dal conto
-    morti = {m['nome'].lower(): m['data'] for m in car['morti_2026'] if m['data'] > agg}
+    # «nome_collegio» serve quando il Bollettino usa un nome più breve di quello delle statistiche (Justin Rigali, Justin Francis Rigali)
+    morti = {m.get('nome_collegio', m['nome']).lower(): m['data'] for m in car['morti_2026'] if m['data'] > agg}
+    ignoti = set(morti) - {_nome_card(x).split(',')[0].lower() for x in cfg['cardinali']}
+    if ignoti:
+        raise SystemExit(f'Cardinali morti non trovati nel Collegio, controlla nome_collegio: {ignoti}')
     vivi = [x for x in cfg['cardinali'] if _nome_card(x).split(',')[0].lower() not in morti]
     usciti = len(cfg['cardinali']) - len(vivi)
     # elettore: così indicato dalla Sala Stampa e senza aver compiuto 80 anni alla data della build

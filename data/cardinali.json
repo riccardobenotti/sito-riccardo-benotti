@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-13",
+ "aggiornato": "2026-12-26",
  "morti_2026": [
   {
    "nome": "Polycarp Pengo",
@@ -101,6 +101,22 @@
     [
      "Sala Stampa della Santa Sede, Bollettino n. 841: telegramma del Papa per la morte del cardinale Paolo Romeo",
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/26/0841/01558.html"
+    ]
+   ]
+  },
+  {
+   "nome": "Justin Rigali",
+   "nome_collegio": "Justin Francis Rigali",
+   "data": "2026-12-25",
+   "eta": 91,
+   "ruolo": "arcivescovo emerito di Philadelphia (Stati Uniti d’America)",
+   "puntate": [
+    "2026-12-26"
+   ],
+   "fonti": [
+    [
+     "Sala Stampa della Santa Sede, Bollettino n. 1050: telegramma del Papa per la morte del cardinale Justin Rigali",
+     "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/26/1050/01941.html"
     ]
    ]
   }
