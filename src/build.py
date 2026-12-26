@@ -451,6 +451,8 @@ def contatto(lang):
 
 def footer(lang):
     f = (SRC / f'footer_{lang}.html').read_text()
+    if lang == 'it' and NL_ON:
+        f = f.replace('<p class="crediti">', '<p class="crediti"><a href="/newsletter/">Newsletter</a>', 1)
     return f.replace('{{CONTATTO}}', contatto(lang))
 
 
@@ -481,7 +483,7 @@ def csp(content):
     regola = ("default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cloud.umami.is " + impronte + "; "
               "style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; "
               "connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; "
-              "base-uri 'self'; form-action 'none'; object-src 'none'")
+              "base-uri 'self'; form-action " + (f"'self' {NL_ORIGINE}" if 'class="nl-form"' in content and NL_ORIGINE else "'none'") + "; object-src 'none'")
     return content.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="' + regola + '">', 1)
 
 
@@ -515,7 +517,7 @@ def main():
     ES_ALT.clear(); ES_ALT.update(calcola_es_alt(puntate, ES_MAP))
 
     # Home IT
-    body = (SRC / 'body_it.html').read_text().replace('{{FILO}}', home_items(puntate) + podcast_box_home()).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('it')).replace('{{N_PUNTATE}}', str(len(puntate)))
+    body = (SRC / 'body_it.html').read_text().replace('{{FILO}}', home_items(puntate) + podcast_box_home() + newsletter_box('home')).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('it')).replace('{{N_PUNTATE}}', str(len(puntate)))
     page = head('it', 'Riccardo Benotti – Giornalista e autore',
                 'Riccardo Benotti, giornalista professionista e autore, caposervizio del SIR. Segue il Papa e la Santa Sede e studia l’intelligenza artificiale nel giornalismo.',
                 '/', alt=[('it', '/'), ('en', '/en/'), ('x-default', '/')], og_type='profile', jsonld=ld_home())
@@ -579,6 +581,7 @@ def main():
     es_coppie.update(MESE_ES)
     urls += libri()
     urls += podcast()
+    urls += newsletter()
 
     # crediti delle immagini (licenza e acquisizione per i metadati immagine)
     body = '''<div class="wrap"><main id="contenuto" class="pagina"><span class="label gold">Note</span>
@@ -596,6 +599,7 @@ def main():
     <p lang="en">Privacy: this site uses no cookies, has no forms and asks for no personal data. Visit statistics are aggregate and anonymous (Cloudflare Web Analytics and Umami, with data kept in the European Union: neither stores anything in the browser). The site is hosted on GitHub Pages, which logs visitors’ IP addresses for security purposes. Video thumbnails on the home page and in the monthly editorials are loaded from YouTube.</p></main></div>
 '''
     page = head('it', 'Crediti e privacy | Riccardo Benotti', 'Crediti delle immagini pubblicate su riccardobenotti.it (ritratto, fotografie del Filo del giorno, copertine) e informazioni su dati e privacy: nessun cookie.', '/crediti/')
+    body = newsletter_privacy(body)
     write('/crediti/', page + nav('it', False, '/en/') + body + footer('it') + '</body>\n</html>\n')
     urls.append(('/crediti/', '2026-12-14'))  # data dell'ultima modifica vera del testo: aggiornarla quando cambia
 
@@ -676,6 +680,7 @@ exec((SRC / 'numeri.py').read_text())
 exec((SRC / 'temi_en.py').read_text())
 exec((SRC / 'libri.py').read_text())
 exec((SRC / 'podcast.py').read_text())
+exec((SRC / 'newsletter.py').read_text())
 
 
 if __name__ == '__main__':

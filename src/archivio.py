@@ -265,7 +265,7 @@ def archivio(puntate):
       </header>
       {fig}
       <div class="testo">{linka(p)}</div>
-      <div class="filo-chiusa">{CHIUSA}</div>{profili_html(p.get("profili"))}
+      <div class="filo-chiusa">{CHIUSA}</div>{profili_html(p.get("profili"))}{newsletter_box('puntata', 'h2')}
       {fonti_html(p)}
       {temi_html(p)}
       <div class="meta puntata-meta"><a href="{p["linkedin"]}">La puntata su LinkedIn</a><a href="{_mese_url(p["data"])}">Tutte le puntate di {nome_mese}</a></div>

@@ -1,0 +1,7 @@
+{
+ "_nota": "Newsletter «Leone, il filo della settimana». Finché «attiva» è false il sito non mostra niente. «azione» è l’indirizzo del modulo creato su Brevo (https://….sibforms.com/serve/…). Per vederla in locale senza attivarla: NL_PROVA=1 python3 src/build.py",
+ "attiva": false,
+ "azione": "",
+ "partenza": "2027-01-03",
+ "aggiornata": "2026-12-26"
+}
