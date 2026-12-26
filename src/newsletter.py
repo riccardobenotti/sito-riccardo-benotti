@@ -23,11 +23,19 @@ NL_TIT = 'Per non perdere il filo'
 NL_NODO = '<svg class="nl-nodo" viewBox="0 0 56 16" aria-hidden="true" focusable="false"><path d="M1 9.5 H19 C 23 9.5 25.5 7.6 26.6 5.2 C 27.8 2.6 31.4 2.8 31.6 5.6 C 31.8 8.4 28.2 9.9 25.2 9.2 C 23 8.7 22.5 10.4 24.6 10.7 C 29 11.3 34 9.5 37 9.5 H55"/></svg>'
 
 
-def _nl_vecchia():
-    """La via tradizionale: il lettore scrive alla lista e risponde alla richiesta di conferma."""
-    return (f'<div class="nl-azione"><a class="nl-btn" href="mailto:{NL_SI}">Iscriviti con una mail</a>'
-            f'<ol class="nl-passi"><li>Si apre un messaggio già indirizzato. Invialo anche vuoto.</li><li>Ti arriva una richiesta di conferma. Rispondi e l’iscrizione è fatta.</li></ol>'
-            f'<p class="nl-nota">Il pulsante non apre la posta? Scrivi a <a class="nl-ind" href="mailto:{NL_SI}">{NL_SI}</a> <button class="nl-copia" type="button" data-testo="{NL_SI}" hidden>Copia l’indirizzo</button></p></div>')
+def _nl_vecchia(tipo='iscrizione'):
+    """La conferma avviene rispondendo dalla stessa casella."""
+    if tipo == 'iscrizione':
+        ind, azione = NL_SI, 'Iscriviti con una mail'
+        primo = 'Invia il messaggio, anche vuoto, dall’indirizzo a cui vuoi ricevere la lettera.'
+        secondo = 'Rispondi alla mail di conferma per completare l’iscrizione.'
+    else:
+        ind, azione = NL_NO, 'Chiedi la cancellazione'
+        primo = 'Invia il messaggio, anche vuoto, dall’indirizzo a cui ricevi la lettera.'
+        secondo = 'Rispondi alla mail di conferma per completare la cancellazione.'
+    return (f'<div class="nl-azione"><a class="nl-btn" href="mailto:{ind}">{azione}</a>'
+            f'<ol class="nl-passi"><li>{primo}</li><li>{secondo}</li></ol>'
+            f'<p class="nl-nota">Il pulsante non apre la posta? Scrivi a <a class="nl-ind" style="display:inline;white-space:normal;overflow-wrap:anywhere" href="mailto:{ind}">{ind}</a> <button class="nl-copia" type="button" data-testo="{ind}" aria-live="polite" hidden>Copia l’indirizzo</button></p></div>')
 
 
 # Chi legge la posta dal browser non ha un programma che si apra con il pulsante: può copiare l'indirizzo.
@@ -190,12 +198,13 @@ def _nl_lettera(v, prima, dopo):
     return (path, v.get('modificata', v['data']), *([img] if img else []))
 
 
+NL_LINK_USCITA = ' In fondo alla lettera trovi il link alla pagina <a href="/newsletter/cancellazione/">Cancella l’iscrizione</a>.' if NL_CONFERME else ''
 NL_PRIVACY_MAIL = f'''<h2 id="newsletter">Newsletter</h2>
-    <p>Titolare del trattamento è Riccardo Benotti, Roma, <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>. Per iscriversi alla newsletter «{NL_NOME}» si manda una mail: l’indirizzo da cui parte entra nell’elenco degli iscritti e serve soltanto a spedire la newsletter. Dell’iscrizione si conserva traccia, per poter dimostrare il consenso.</p>
+    <p>Titolare del trattamento è Riccardo Benotti, Roma, <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>. Per ricevere «{NL_NOME}» invia una mail e rispondi alla richiesta di conferma. Solo dopo la conferma il tuo indirizzo entra nella lista. Lo uso per inviarti la lettera e gestire l’iscrizione. Conservo traccia della conferma per documentare il consenso.</p>
     <p>La base giuridica è il consenso (articolo 6, paragrafo 1, lettera a, del Regolamento UE 2016/679), dato con la mail di iscrizione e ripetuto rispondendo alla richiesta di conferma.</p>
     <p>L’elenco e gli invii stanno nella posta di questo sito, fornita da Aruba S.p.A., via San Clemente 53, Ponte San Pietro (Bergamo), che tratta i dati per conto del titolare. Gli indirizzi non vengono ceduti ad altri.</p>
     <p>La newsletter non contiene strumenti per registrare chi la apre. Le immagini si caricano da questo sito, ospitato su GitHub Pages.</p>
-    <p>Per cancellarsi basta una mail a <a href="mailto:{NL_NO}">{NL_NO}</a>, indirizzo che si trova in fondo a ogni numero, e una risposta alla richiesta di conferma. La cancellazione ha effetto al più tardi entro 48 ore. Per sapere quali dati sono conservati, per correggerli o per farli eliminare si scrive a <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>. Resta il diritto di presentare un reclamo al <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>.</p>
+    <p>Per cancellarti, scrivi a <a style="overflow-wrap:anywhere" href="mailto:{NL_NO}">{NL_NO}</a> dall’indirizzo a cui ricevi la lettera e rispondi alla richiesta di conferma.{NL_LINK_USCITA} La cancellazione ha effetto al più tardi entro 48 ore. Per sapere quali dati sono conservati, per correggerli o per farli eliminare si scrive a <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>. Resta il diritto di presentare un reclamo al <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>.</p>
     '''
 
 
@@ -220,8 +229,8 @@ def newsletter_privacy(body):
         it = 'Questo sito non usa cookie. L’unico dato personale che chiede è l’indirizzo email di chi si iscrive alla <a href="#newsletter">newsletter</a> o si cancella.</p>'
         en = 'this site uses no cookies. The only personal data it asks for is the email address of those who subscribe to, or unsubscribe from, the newsletter (in Italian). Requests go through a service hosted by Cloudflare, the list is kept in this site’s Aruba mail service, and addresses are used for nothing else.'
     else:
-        it = 'Questo sito non usa cookie e non ha moduli da compilare. L’unico dato personale raccolto è l’indirizzo di chi si iscrive per mail alla <a href="#newsletter">newsletter</a>.</p>'
-        en = 'this site uses no cookies and has no forms. The only personal data collected is the address of those who subscribe by email to the newsletter (in Italian), kept in this site’s Aruba mail service and used for nothing else.'
+        it = 'Questo sito non usa cookie e non ha moduli da compilare. Per la <a href="#newsletter">newsletter</a> ti chiedo solo l’indirizzo email. L’iscrizione avviene via mail.</p>'
+        en = 'this site uses no cookies and has no forms. To subscribe to the Italian newsletter, send an email and reply to the confirmation request. Your email address is stored in the Aruba mailing list to deliver the newsletter and manage your subscription. To unsubscribe, write to filo-unsubscribe@riccardobenotti.it from the same account and reply to the confirmation request.'
     for a, b in (('Questo sito non usa cookie, non ha moduli da compilare e non chiede dati personali.</p>', it),
                  ('this site uses no cookies, has no forms and asks for no personal data.', en),
                  ('    <p>Per qualsiasi domanda: <a', '    ' + (NL_PRIVACY_SITO if NL_MODULO else NL_PRIVACY_MAIL) + '<h2>Contatti</h2>\n    <p>Per qualsiasi domanda: <a')):
@@ -239,7 +248,7 @@ def _nl_servizio(path, h1, contenuto, conferma=False):
         assert n == 2, 'statistiche ancora presenti nella pagina di conferma'
         pag = pag.replace('<meta name="robots"', '<meta name="referrer" content="no-referrer">\n<meta name="robots"', 1)
     write(path, pag + nav('it', False, '/en/') + f'<div class="wrap"><main id="contenuto" class="pagina pagina-nl"><span class="label gold"><a href="/newsletter/">Newsletter</a></span>\n    <h1>{h1}</h1>\n    {contenuto}</main></div>\n'
-          + footer('it') + (NL_JS_CONFERMA if conferma else NL_JS if 'class="nl-form"' in contenuto else '') + '</body>\n</html>\n')
+          + footer('it') + (NL_JS_CONFERMA if conferma else NL_JS if 'class="nl-form"' in contenuto else NL_JS_COPIA if 'class="nl-copia"' in contenuto else '') + '</body>\n</html>\n')
 
 
 def _nl_conferma(tipo):
@@ -274,7 +283,7 @@ def newsletter():
     bric, bld = _briciole([('Home', '/'), ('Newsletter', path)])
     ultima = _nl_ultima()
     ultima = ultima and '\n    ' + ultima
-    addio = 'Puoi <a href="/newsletter/cancellazione/">cancellare l’iscrizione</a> in ogni momento.' if NL_MODULO else 'Per cancellarti c’è un link in fondo a ogni numero.'
+    addio = 'Puoi <a href="/newsletter/cancellazione/">cancellarti</a> in ogni momento.' if NL_CONFERME else 'Per cancellarti c’è un link in fondo a ogni numero.'
     altra = f'\n    <p class="nl-altra" id="via-mail">{_nl_via_mail("iscrizione", "Il modulo non funziona? Puoi iscriverti via mail.")}</p>' if NL_MODULO else ''
     body = f'''<div class="wrap">
   <main id="contenuto" class="pagina pagina-nl">
@@ -285,7 +294,7 @@ def newsletter():
     <section><h2>Che cosa trovi</h2>
     <dl class="nl-voci">{''.join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in voci)}</dl></section>
     <section class="nl-firma"><h2>Il tuo indirizzo</h2>
-    <p>Mi serve solo per scriverti la domenica. Non lo passo ad altri e non registro chi apre la lettera. {addio} <a class="nl-intera" href="/crediti/#newsletter">L’informativa completa</a></p>
+    <p>Uso il tuo indirizzo per inviarti la lettera e gestire l’iscrizione. Non registro chi apre la lettera. {addio} <a class="nl-intera" href="/crediti/#newsletter">L’informativa completa</a></p>
     <p class="nl-riccardo"><img src="/img/ritratto-2026b-180.webp" width="180" height="180" alt=""><span>Riccardo</span></p></section>
   </main>
 </div>
@@ -305,7 +314,7 @@ def newsletter():
             addio = (f'<p class="intro">Scrivi l’indirizzo a cui ricevi la lettera. La sola richiesta non cancella nulla: serve la conferma sul sito.</p>\n    '
                      f'<div class="nl-box nl-solo" id="cancellazione">{newsletter_modulo("cancellazione")}</div>\n    <p class="nl-altra" id="via-mail">{_nl_via_mail("cancellazione", "Il modulo non funziona? Puoi cancellarti via mail.")}</p>')
         else:
-            addio = f'<p class="intro" id="via-mail">{_nl_via_mail("cancellazione", "La cancellazione si chiede con una mail.")}</p>'
+            addio = f'<div class="nl-box nl-solo" id="via-mail">{_nl_vecchia("cancellazione")}</div>'
         _nl_servizio('/newsletter/cancellazione/', 'Cancella l’iscrizione', addio)
         _nl_servizio('/newsletter/controllate-la-posta/', 'Controlla la posta', '<p class="intro">Apri il link che riceverai e conferma sul sito. Il link vale 24 ore.</p>\n    <p>Se non trovi la mail, guarda anche nello spam.</p>')
     return urls

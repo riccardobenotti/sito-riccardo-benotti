@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cloud.umami.is 'sha256-g6lyS2F/Iy3FZ2HjhGoNe6nuOU8gjbjZlMfrHeE9JzI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cloud.umami.is 'sha256-g6lyS2F/Iy3FZ2HjhGoNe6nuOU8gjbjZlMfrHeE9JzI=' 'sha256-oGAX5yXsijsYUTiUN0ezpR7bT7aoG7f7N2Hle9ZW4Xo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="msvalidate.01" content="30EC3B24ACA589BA91D97B8485001137">
 <title>Cancella l’iscrizione | Riccardo Benotti</title>
@@ -62,7 +62,7 @@
 <script>(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');if(!b||!m)return;m.classList.add('js');function imposta(o){b.setAttribute('aria-expanded',String(o));m.classList.toggle('aperto',o);}b.addEventListener('click',function(){imposta(b.getAttribute('aria-expanded')!=='true');});m.addEventListener('click',function(e){if(e.target.closest('a'))imposta(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){imposta(false);b.focus();}});})();</script>
 <div class="wrap"><main id="contenuto" class="pagina pagina-nl"><span class="label gold"><a href="/newsletter/">Newsletter</a></span>
     <h1>Cancella l’iscrizione</h1>
-    <p class="intro" id="via-mail">La cancellazione si chiede con una mail. Scrivi a <a class="nl-ind" href="mailto:filo-unsubscribe@riccardobenotti.it">filo-unsubscribe@riccardobenotti.it</a>, anche senza testo, e rispondi al messaggio che riceverai.</p></main></div>
+    <div class="nl-box nl-solo" id="via-mail"><div class="nl-azione"><a class="nl-btn" href="mailto:filo-unsubscribe@riccardobenotti.it">Chiedi la cancellazione</a><ol class="nl-passi"><li>Invia il messaggio, anche vuoto, dall’indirizzo a cui ricevi la lettera.</li><li>Rispondi alla mail di conferma per completare la cancellazione.</li></ol><p class="nl-nota">Il pulsante non apre la posta? Scrivi a <a class="nl-ind" style="display:inline;white-space:normal;overflow-wrap:anywhere" href="mailto:filo-unsubscribe@riccardobenotti.it">filo-unsubscribe@riccardobenotti.it</a> <button class="nl-copia" type="button" data-testo="filo-unsubscribe@riccardobenotti.it" aria-live="polite" hidden>Copia l’indirizzo</button></p></div></div></main></div>
 <footer>
   <div class="wrap">
     <div>
@@ -87,5 +87,6 @@
     </div>
   </div>
 </footer>
+<script>(function(){var b=document.querySelector('.nl-copia');if(!b||!navigator.clipboard)return;b.hidden=false;var t=b.textContent,z;b.addEventListener('click',function(){navigator.clipboard.writeText(b.dataset.testo).then(function(){b.textContent='Copiato';clearTimeout(z);z=setTimeout(function(){b.textContent=t;},2500);},function(){b.textContent='Seleziona e copia l’indirizzo';});});})();</script>
 </body>
 </html>

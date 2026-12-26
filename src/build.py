@@ -621,7 +621,7 @@ def main():
     page = head('it', 'Crediti e privacy | Riccardo Benotti', 'Crediti delle immagini pubblicate su riccardobenotti.it (ritratto, fotografie del Filo del giorno, copertine) e informazioni su dati e privacy: nessun cookie.', '/crediti/')
     body = newsletter_privacy(body)
     write('/crediti/', page + nav('it', False, '/en/') + body + footer('it') + '</body>\n</html>\n')
-    urls.append(('/crediti/', '2026-12-14'))  # data dell'ultima modifica vera del testo: aggiornarla quando cambia
+    urls.append(('/crediti/', '2026-12-27'))  # data dell'ultima modifica vera del testo: aggiornarla quando cambia
 
     # 404
     body = '''<div class="wrap"><main id="contenuto" class="pagina"><span class="label gold">Errore 404</span>
