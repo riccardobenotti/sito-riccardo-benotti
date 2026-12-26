@@ -1,5 +1,5 @@
 {
- "_nota": "Pagina «Leone XIV in numeri» (src/numeri.py). Ogni domenica: aggiornare «aggiornato» e «totali», mettere la settimana nuova in cima a «settimane». I cardinali e i giorni sono calcolati da soli (collegio.json, cardinali.json, data «aggiornato»). I totali vanno ricontrollati sul Bollettino e su vatican.va.",
+ "_nota": "Pagina «Leone XIV in numeri» (src/numeri.py). Ogni domenica: aggiornare «aggiornato» e «totali», mettere la settimana nuova in cima a «settimane». I cardinali e i giorni sono calcolati da soli (collegio.json, cardinali.json, data «aggiornato»). I totali vanno ricontrollati sul Bollettino e su vatican.va. In home ogni descrizione sta su una riga: massimo 46 caratteri, altrimenti la build si ferma. Se il titolo della pagina è più lungo, mettere la versione breve in «casa».",
  "aggiornato": "2026-12-26",
  "totali": {
   "viaggi": 6,
@@ -20,18 +20,18 @@
      "n": "5",
      "puntata": "2026-12-22",
      "it": [
-      "Anni di mandato per un accademico pontificio",
-      "Li fissa il nuovo Statuto dell’Accademia delle Scienze e delle Scienze Sociali. L’incarico si può rinnovare e finisce comunque a 70 anni. Alle Scienze, finora, si restava a vita.",
+      "Anni di mandato all’Accademia delle Scienze",
+      "Li fissa il nuovo Statuto della Pontificia Accademia delle Scienze e delle Scienze Sociali. Per gli accademici ordinari il mandato si può rinnovare e finisce comunque a 70 anni. Alle Scienze, finora, la nomina era a vita.",
       "Le due Accademie pontificie diventano una"
      ],
      "en": [
-      "Years in a pontifical academician’s term",
-      "Set by the new Statutes of the Pontifical Academy of Sciences and Social Sciences. The term is renewable and ends in any case at the age of 70. At the Academy of Sciences, until now, members were appointed for life.",
+      "Years in a term at the Academy of Sciences",
+      "Set by the new Statutes of the Pontifical Academy of Sciences and Social Sciences. For ordinary academicians the term is renewable and ends in any case at the age of 70. At the Academy of Sciences, until now, members were appointed for life.",
       "The two Pontifical Academies become one"
      ],
      "es": [
-      "Años de mandato para un académico pontificio",
-      "Los fija el nuevo Estatuto de la Academia de las Ciencias y de las Ciencias Sociales. El cargo es renovable y termina en todo caso a los 70 años. En la de las Ciencias, hasta ahora, era vitalicio.",
+      "Años de mandato en la Academia de las Ciencias",
+      "Los fija el nuevo Estatuto de la Pontificia Academia de las Ciencias y de las Ciencias Sociales. Para los académicos ordinarios el mandato es renovable y termina en todo caso a los 70 años. En la de las Ciencias, hasta ahora, el nombramiento era vitalicio.",
       "Las dos Academias pontificias se convierten en una"
      ]
     },
@@ -52,7 +52,12 @@
       "Veces que aparece «buio», oscuridad, en el Urbi et Orbi",
       "«Luce», luz, aparece 7 veces. En el texto italiano ocho frases empiezan igual, «È il buio», y las tres primeras son para los niños: los de Ucrania, Gaza y Sudán.",
       "El Papa en el Urbi et Orbi"
-     ]
+     ],
+     "casa": {
+      "it": "Volte la parola «buio» nell’Urbi et Orbi",
+      "en": "Times “buio” (darkness) in the Urbi et Orbi",
+      "es": "Veces «buio» (oscuridad) en el Urbi et Orbi"
+     }
     },
     {
      "n": "{cardinali}",

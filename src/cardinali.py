@@ -58,7 +58,7 @@ def cardinali(puntate):
     {SEGNO}
     <p class="intro">Nel 2026 sono morti {n} cardinali: {html.escape(elenco)}. {"Uno solo, il cardinale " + html.escape(elettori[0]["nome"]) + ", era elettore." if len(elettori) == 1 else ""} Per ciascuno, la data e l’età, il ruolo, il telegramma di cordoglio di papa Leone XIV pubblicato dalla Sala Stampa della Santa Sede e le puntate di «{SERIE}» che ne hanno parlato.</p>{sezioni}
     <h2 class="viaggi-gruppo">Fonti</h2>
-    <p>Date, ruoli ed esequie sono tratti dal Bollettino della Sala Stampa della Santa Sede, citato sotto ogni nome. L’età alla morte è quella indicata da <a href="{html.escape(cfg["fonti_eta"][0][1])}">GCatholic</a>. Per il cardinale Justin Rigali è calcolata sulla data di nascita riportata nelle <a href="https://press.vatican.va/content/salastampa/it/documentation/cardinali---statistiche/elenco_per_eta.html">statistiche della Sala Stampa</a>.</p>
+    <p>Date, ruoli ed esequie sono tratti dal Bollettino della Sala Stampa della Santa Sede, citato sotto ogni nome. L’età alla morte è quella indicata da <a href="{html.escape(cfg["fonti_eta"][0][1])}">GCatholic</a>.</p>
     <p class="ultima-p"><a href="/filo/collegio-cardinalizio/">Il Collegio cardinalizio oggi</a> · <a href="/filo/concistori/">I concistori di Leone XIV</a> · <a href="/filo/leone-xiv-in-numeri/">Leone XIV in numeri</a> · <a href="/filo/temi/">Temi, persone e luoghi</a> · <a href="/filo/">Tutte le puntate</a></p>
   </main>
 </div>

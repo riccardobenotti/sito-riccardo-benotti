@@ -123,7 +123,10 @@ def numeri_home(lang='it'):
     cfg, n, _ = _num_dati()
     T, sett = NUM_T[lang], cfg['settimane'][0]
     periodo = _num_periodo(sett['inizio'], sett['fine'], lang, T['dal'])
-    li = ''.join(f'\n        <li><a href="{NUM_URL[lang]}"><b>{x["n"].format(**n)}</b> <span>{html.escape(x[lang][0], quote=False)}</span></a></li>' for x in sett['numeri'])
+    voci = [(x['n'].format(**n), x.get('casa', {}).get(lang) or x[lang][0]) for x in sett['numeri']]
+    for _, t in voci:  # una riga sola anche su telefono
+        assert len(t) <= 46, f'numeri.json: descrizione troppo lunga per la home ({len(t)} caratteri), aggiungere «casa»: {t}'
+    li = ''.join(f'\n        <li><a href="{NUM_URL[lang]}"><b>{k}</b> <span>{html.escape(t, quote=False)}</span></a></li>' for k, t in voci)
     return (f'\n    <aside class="nu-home" aria-labelledby="nu-home-t">\n      <div class="prec-testa"><h3 id="nu-home-t">{T["nome"]} <span class="nu-home-q">{periodo}</span></h3>'
             f'<a class="leggi" href="{NUM_URL[lang]}">{T["casa"]} <span aria-hidden="true">→</span></a></div>\n      <ul>{li}\n      </ul>\n    </aside>\n  ')
 

@@ -1098,20 +1098,24 @@ details.altri-card summary { cursor: pointer; font-weight: 600; padding: 0.7rem 
 .nu-home { margin: clamp(1.6rem, 3vw, 2.4rem) 0 0; padding: 1rem 0 0; border-top: 2px solid var(--oro); }
 .nu-home .prec-testa h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(1.45rem, 2.6vw, 1.85rem); line-height: 1.2; }
 .nu-home-q { display: inline-block; margin-left: 0.5rem; font-family: var(--body); font-weight: 400; font-size: 0.95rem; color: var(--ink-soft); }
-.nu-home ul { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nu-home ul { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); container-type: inline-size; }
 .nu-home li { min-width: 0; }
-.nu-home li + li { border-left: 1px solid var(--rule); padding-left: clamp(1.25rem, 3vw, 2.25rem); }
-.nu-home li:not(:last-child) { padding-right: clamp(1.25rem, 3vw, 2.25rem); }
+.nu-home li + li { border-left: 1px solid var(--rule); padding-left: clamp(1rem, 2.2vw, 1.75rem); }
+.nu-home li:not(:last-child) { padding-right: 0.5rem; }
 .nu-home li a { display: block; color: var(--ink); text-decoration: none; }
 .nu-home li b { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(4rem, 8vw, 6.2rem); line-height: 0.95; letter-spacing: -0.02em; color: var(--oro); font-variant-numeric: lining-nums; }
-.nu-home li span { display: block; margin-top: 0.55rem; font-size: 1.05rem; line-height: 1.4; text-wrap: balance; }
+.nu-home li span { display: block; margin-top: 0.55rem; font-size: 1.05rem; font-size: min(1.05rem, 1.42cqi); line-height: 1.4; white-space: nowrap; }
 .nu-home li a:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-@media (max-width: 760px) {
-  .nu-home-q { display: block; margin: 0.2rem 0 0; }
+@media (max-width: 1080px) {
   .nu-home ul { grid-template-columns: minmax(0, 1fr); margin-top: 0.8rem; }
-  .nu-home li, .nu-home li + li { padding: 0.85rem 0; border-left: 0; }
+  .nu-home li, .nu-home li + li, .nu-home li:not(:last-child) { padding: 0.85rem 0; border-left: 0; }
   .nu-home li + li { border-top: 1px solid var(--rule); }
   .nu-home li a { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); align-items: center; gap: 0 1rem; }
   .nu-home li b { font-size: 3.6rem; }
-  .nu-home li span { margin: 0; }
+  .nu-home li span { margin: 0; font-size: 1.05rem; }
+}
+@media (max-width: 560px) {
+  .nu-home-q { display: block; margin: 0.2rem 0 0; }
+  .nu-home li a { display: block; }
+  .nu-home li span { margin-top: 0.4rem; font-size: 1rem; font-size: min(1.05rem, 4.3cqi); }
 }
