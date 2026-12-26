@@ -1,6 +1,6 @@
 # Newsletter «Leone, il filo della settimana»: riquadro di iscrizione, pagina /newsletter/ e informativa.
-# L'elenco è una mailing list della posta Aruba del dominio. Ci si iscrive con una mail: il pulsante apre un messaggio già indirizzato a
-# <lista>-subscribe@, Aruba chiede conferma e chi risponde è iscritto. Nel sito non ci sono moduli, script o servizi esterni.
+# L'elenco è una mailing list della posta Aruba del dominio. Ci si iscrive con una mail: il pulsante della pagina apre un messaggio già indirizzato a
+# <lista>-subscribe@, Aruba chiede conferma e chi risponde è iscritto. Nel sito non ci sono moduli o servizi esterni.
 import os
 
 NL = json.loads((ROOT / 'data' / 'newsletter.json').read_text())
@@ -15,7 +15,15 @@ NL_NODO = '<svg class="nl-nodo" viewBox="0 0 56 16" aria-hidden="true" focusable
 def newsletter_iscriviti():
     return (f'<div class="nl-azione"><a class="nl-btn" href="mailto:{NL_SI}">Iscrivetevi con una mail</a>'
             f'<ol class="nl-passi"><li>Si apre un messaggio già indirizzato. Inviatelo anche vuoto.</li><li>Vi arriva una richiesta di conferma. Rispondete e siete iscritti.</li></ol>'
-            f'<p class="nl-nota">Il pulsante non apre la posta? Scrivete a <a class="nl-ind" href="mailto:{NL_SI}">{NL["lista"]}-subscribe@riccardobenotti.it</a></p></div>')
+            f'<p class="nl-nota">Il pulsante non apre la posta? Scrivete a <a class="nl-ind" href="mailto:{NL_SI}">{NL_SI}</a> <button class="nl-copia" type="button" data-testo="{NL_SI}" hidden>Copiate l’indirizzo</button></p></div>')
+
+
+# Chi legge la posta dal browser non ha un programma che si apra con il pulsante: può copiare l'indirizzo.
+NL_JS = """<script>(function(){var b=document.querySelector('.nl-copia');if(!b||!navigator.clipboard)return;b.hidden=false;var t=b.textContent,z;b.addEventListener('click',function(){navigator.clipboard.writeText(b.dataset.testo).then(function(){b.textContent='Copiato';clearTimeout(z);z=setTimeout(function(){b.textContent=t;},2500);},function(){b.textContent='Selezionate e copiate l’indirizzo';});});})();</script>
+"""
+
+# In home e in fondo alle puntate il pulsante porta alla pagina: un collegamento diretto alla posta, senza un programma impostato, non fa nulla.
+NL_VAI = '<a class="nl-btn" href="/newsletter/#iscrizione">Iscrivetevi</a>'
 
 
 def newsletter_box(dove, tag='h3'):
@@ -23,7 +31,7 @@ def newsletter_box(dove, tag='h3'):
         return ''
     return (f'\n    <aside class="nl-box nl-{dove}" aria-labelledby="nl-t-{dove}"><div class="nl-testo"><{tag} class="nl-tit" id="nl-t-{dove}">{NL_TIT}</{tag}>{CHIUSA if dove == "home" else ""}'
             f'<p>La domenica vi scrivo una lettera sulla settimana del Papa. Dentro ci sono anche il podcast, le date da segnare e le puntate da rileggere.</p>'
-            f'<p class="nl-piu"><a href="/newsletter/">Com’è fatta la newsletter</a></p></div>{newsletter_iscriviti()}</aside>\n    ')
+            f'<p class="nl-piu"><a href="/newsletter/">Com’è fatta la newsletter</a></p></div><div class="nl-azione">{NL_VAI}<p class="nl-nota">Bastano due mail: vi spiego come.</p></div></aside>\n    ')
 
 
 def newsletter_home():
@@ -32,8 +40,7 @@ def newsletter_home():
         return ''
     return (f'<div class="nl-home"><h3>{NL_TIT}</h3>'
             f'<p>La domenica vi scrivo una lettera sulla settimana del Papa, con le date da segnare e le puntate da rileggere.</p>'
-            f'<a class="nl-btn" href="mailto:{NL_SI}">Iscrivetevi con una mail</a>'
-            f'<p class="nl-nota">Inviate il messaggio, poi rispondete alla conferma. <a href="/newsletter/">Com’è fatta la newsletter</a></p></div>')
+            f'{NL_VAI}<p class="nl-nota">Bastano due mail: vi spiego come.</p></div>')
 
 
 NL_PRIVACY = f'''<h2 id="newsletter">Newsletter</h2>
@@ -78,7 +85,7 @@ def newsletter():
       <p class="nl-sotto"><span>La lettera della domenica</span><span>Newsletter gratuita</span></p>
     </header>
     <p class="intro">La domenica vi scrivo. È una lettera su papa Leone XIV, su quello che ha detto in settimana e su quello che, scrivendone ogni giorno, mi era passato davanti troppo in fretta.</p>
-    <div class="nl-box nl-solo">{newsletter_iscriviti()}</div>
+    <div class="nl-box nl-solo" id="iscrizione">{newsletter_iscriviti()}</div>
     <section><h2>Che cosa trovate</h2>
     <dl class="nl-voci">{''.join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in voci)}</dl></section>
     <section class="nl-firma"><h2>Il vostro indirizzo</h2>
@@ -89,5 +96,5 @@ def newsletter():
 '''
     graph = [{"@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": title, "description": desc, "inLanguage": "it", "dateModified": NL['aggiornata'],
               "author": {"@id": SITE + "/#riccardo-benotti"}, "publisher": {"@id": SITE + "/#riccardo-benotti"}, "about": LEONE_LD}, bld]
-    _pagina(title, desc, path, body, graph)
+    _pagina(title, desc, path, body + NL_JS, graph)
     return [(path, NL['aggiornata'])]
