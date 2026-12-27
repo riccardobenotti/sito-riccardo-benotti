@@ -43,6 +43,10 @@ CSS_SPOTIFY_HOME = _SPOTIFY_BASE + '''.pod-home .pod-spotify {
   .sett-due .pod-home-cop { align-self:center; }
   .sett-due .pod-home-cop img { min-height:0; height:auto; }
 }
+@media (min-width:1160px) {
+  .sett-due .pod-home-cop { align-self:stretch; }
+  .sett-due .pod-home-cop img { height:100%; object-position:left center; }
+}
 @media (max-width:480px) { .pod-home .pod-spotify { width:100%; } }
 </style>
 '''
@@ -219,6 +223,8 @@ def podcast():
     serie_ld = {"@type": "PodcastSeries", "@id": SITE + "/podcast/#serie", "name": s['titolo'], "description": s['descrizione'],
                 "url": SITE + "/podcast/", "inLanguage": "it", "image": f"{SITE}/img/podcast/{s['copertina']}-1400.jpg",
                 "webFeed": SITE + "/podcast/feed.xml", "author": {"@id": SITE + "/#riccardo-benotti"}}
+    if rss.get('spotify_id'):
+        serie_ld["sameAs"] = "https://open.spotify.com/show/" + rss['spotify_id']
 
     # pagine delle puntate
     for i, ep in enumerate(eps):
@@ -303,6 +309,9 @@ def podcast():
              "author": {"@id": SITE + "/#riccardo-benotti"}, "partOfSeries": serie_ld,
              "mentions": [LEONE_LD]},
             {**bld}]}
+        su_spotify = rss['puntate'].get(ep['slug'], {}).get('spotify_id')
+        if su_spotify:
+            ld["@graph"][0]["sameAs"] = "https://open.spotify.com/episode/" + su_spotify
         title = f'{ep["titolo"]} | {s["titolo"]}, il podcast di Riccardo Benotti'
         desc = taglia(f'Puntata {ep["numero"]} del podcast sulla settimana di papa Leone XIV. {ep["sommario"]}', 158)
         extra = (f'<link rel="alternate" type="application/rss+xml" title="{html.escape(s["titolo"])}" href="{SITE}/podcast/feed.xml">\n'
