@@ -5,17 +5,19 @@
 import email.utils
 
 PODCAST = json.loads((ROOT / 'data' / 'podcast.json').read_text()) if (ROOT / 'data' / 'podcast.json').exists() else None
+PODCAST_RSS = json.loads((ROOT / 'data' / 'podcast_rss.json').read_text()) if PODCAST else {}
 
 
 # Icona nera ufficiale di Spotify, servita dal sito senza incorporare un lettore esterno.
-CSS_SPOTIFY = '''<style>
+_SPOTIFY_BASE = '''<style>
 .pod-spotify { display:inline-flex; align-items:center; justify-content:center; gap:0.75rem;
   min-height:3rem; max-width:100%; padding:0.75rem 1.25rem; border-radius:999px;
   background:#1ed760; color:#000; font:700 0.96rem/1.3 var(--body); text-decoration:none; text-align:center; }
 .pod-spotify img { width:1.55rem; height:auto; flex:none; }
 .pod-spotify:hover { background:#3be477; color:#000; }
 .pod-spotify:focus-visible { outline:3px solid var(--link); outline-offset:4px; }
-.pod-testa .pod-spotify { margin-bottom:0.65rem; }
+'''
+CSS_SPOTIFY = _SPOTIFY_BASE + '''.pod-testa .pod-spotify { margin-bottom:0.65rem; }
 .pod-piattaforma { grid-area:cop; display:flex; flex-direction:column; gap:1.1rem; }
 @media (max-width:760px) {
   .pod-piattaforma { display:contents; }
@@ -25,6 +27,29 @@ CSS_SPOTIFY = '''<style>
 @media (max-width:480px) {
   .pod-spotify { width:100%; }
 }
+</style>
+'''
+
+
+CSS_SPOTIFY_HOME = _SPOTIFY_BASE + '''.pod-home .pod-spotify {
+  grid-column:1 / -1; align-self:flex-start; justify-self:start; margin-top:1rem;
+}
+.pod-home .pod-spotify:focus-visible { outline-color:#f2d27a; }
+@media (min-width:761px) and (max-width:1159px) {
+  .sett-due.sett-modulo .pod-home { grid-template-columns:18rem minmax(0, 1fr); }
+  .pod-home-corpo { justify-content:center; }
+}
+@media (min-width:761px) {
+  .sett-due .pod-home-cop { align-self:center; }
+  .sett-due .pod-home-cop img { min-height:0; height:auto; }
+}
+@media (max-width:480px) { .pod-home .pod-spotify { width:100%; } }
+</style>
+'''
+
+CSS_SPOTIFY_LISTA = '''<style>
+.pod-ep .pod-ep-l { display:flex; align-items:center; flex-wrap:wrap; gap:0.8rem 1.4rem; }
+.pod-ep-l a.pod-spotify { color:#000; font-weight:700; }
 </style>
 '''
 
@@ -40,6 +65,11 @@ def _spotify(meta, titolo, tipo):
             f'aria-label="Ascolta su Spotify «{html.escape(titolo)}»">'
             '<img src="/img/podcast/spotify.svg" width="26" height="25" alt="">'
             'Ascolta su Spotify</a>')
+
+
+def _spotify_puntata(ep):
+    meta = PODCAST_RSS['puntate'].get(ep['slug'], {})
+    return _spotify(meta, ep['titolo'], 'episode')
 
 
 def _durata_txt(s):
@@ -169,12 +199,12 @@ def podcast_box_home():
     u = _url_ep(ep)
     d = ep['durata']
     return (f'\n    <aside class="pod-home" aria-labelledby="pod-home-t">'
-            f'<a class="pod-home-cop" href="{u}" tabindex="-1" aria-hidden="true">{_cop(s, 600, "(max-width: 760px) 5.5rem, 14rem", ep)}</a>'
+            f'<a class="pod-home-cop" href="{u}" tabindex="-1" aria-hidden="true">{_cop(s, 600, "(max-width: 760px) 5.5rem, (max-width: 1159px) 18rem, 21rem", ep)}</a>'
             f'<div class="pod-home-corpo">'
             f'<p class="pod-home-testa">{CUFFIE}<span class="pod-home-nome">Il podcast</span><span class="pod-home-serie">{html.escape(s["titolo"])}</span></p>'
             f'<h3 class="pod-home-tit" id="pod-home-t"><a href="{u}">{html.escape(ep["titolo"])}</a></h3>'
             f'<p class="pod-home-info">Puntata {ep["numero"]}, {data_it(ep["data"])}</p>'
-            f'{_mini(ep)}'
+            f'{_mini(ep)}{_spotify_puntata(ep)}'
             f'<p class="pod-home-link"><a href="{u}">Il testo e le fonti</a><a href="/podcast/">Tutte le puntate</a></p>'
             f'</div></aside>{MINI_JS}\n    ')
 
@@ -183,7 +213,7 @@ def podcast():
     if not PODCAST:
         return []
     s = PODCAST
-    rss = json.loads((ROOT / 'data' / 'podcast_rss.json').read_text())
+    rss = PODCAST_RSS
     eps = s['puntate']
     urls = []
     serie_ld = {"@type": "PodcastSeries", "@id": SITE + "/podcast/#serie", "name": s['titolo'], "description": s['descrizione'],
@@ -193,7 +223,7 @@ def podcast():
     # pagine delle puntate
     for i, ep in enumerate(eps):
         u = _url_ep(ep)
-        spotify = _spotify(rss['puntate'].get(ep['slug'], {}), ep['titolo'], 'episode')
+        spotify = _spotify_puntata(ep)
         testo = ''
         for blocco in ep['testo']:
             if blocco[0] == 'h':
@@ -292,7 +322,7 @@ def podcast():
                   f'<h2><a href="{u}">{html.escape(ep["titolo"])}</a></h2>'
                   f'<p class="pod-ep-d"><time datetime="{ep["data"]}">{data_it(ep["data"])}</time><span>{_durata_txt(ep["durata"])}</span></p></div>'
                   f'<div class="pod-ep-c"><p>{html.escape(typo(ep["sommario"]), quote=False)}</p>{_mini(ep)}'
-                  f'<p class="pod-ep-l"><a href="{u}">Il testo e le fonti</a></p></div></li>')
+                  f'<p class="pod-ep-l">{_spotify_puntata(ep)}<a href="{u}">Il testo e le fonti</a></p></div></li>')
     bric, bld = _briciole([('Home', '/'), ('Podcast', None)])
     body = f'''<div class="wrap">
   <main id="contenuto" class="pagina pagina-pod">
@@ -324,7 +354,7 @@ def podcast():
     title = f'{s["titolo"]}, il podcast di Riccardo Benotti su papa Leone XIV'
     desc = taglia(s['descrizione'], 158)
     extra = f'<link rel="alternate" type="application/rss+xml" title="{html.escape(s["titolo"])}" href="{SITE}/podcast/feed.xml">\n'
-    page = head('it', title, desc, '/podcast/', jsonld=ld, extra=extra + CSS_SPOTIFY)
+    page = head('it', title, desc, '/podcast/', jsonld=ld, extra=extra + CSS_SPOTIFY + CSS_SPOTIFY_LISTA)
     page = (page.replace(f'{SITE}/img/og-2.jpg', f'{SITE}/img/podcast/{s["copertina"]}-1400.jpg')
                 .replace('<meta property="og:image:width" content="1200">', '<meta property="og:image:width" content="1400">')
                 .replace('<meta property="og:image:height" content="630">', '<meta property="og:image:height" content="1400">'))

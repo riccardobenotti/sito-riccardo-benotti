@@ -540,7 +540,7 @@ def main():
     body = (SRC / 'body_it.html').read_text().replace('{{FILO}}</section>', home_items(puntate) + '</section>' + home_settimana() + home_mese()).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('it')).replace('{{N_PUNTATE}}', str(len(puntate)))
     page = head('it', 'Riccardo Benotti – Giornalista e autore',
                 'Riccardo Benotti, giornalista professionista e autore, caposervizio del SIR. Segue il Papa e la Santa Sede e studia l’intelligenza artificiale nel giornalismo.',
-                '/', alt=[('it', '/'), ('en', '/en/'), ('x-default', '/')], og_type='profile', jsonld=ld_home())
+                '/', alt=[('it', '/'), ('en', '/en/'), ('x-default', '/')], og_type='profile', jsonld=ld_home(), extra=CSS_SPOTIFY_HOME)
     page += nav('it', True, '/en/') + '<main id="contenuto">' + body + '</main>' + footer('it') + COPY_JS + newsletter_js() + '</body>\n</html>\n'
     write('/', page); urls.append(('/', oggi))
 
