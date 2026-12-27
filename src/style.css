@@ -1204,24 +1204,33 @@ details.altri-card summary { cursor: pointer; font-weight: 600; padding: 0.7rem 
 .sett-due { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4.6fr); gap: 2rem clamp(1.8rem, 4vw, 3.4rem); align-items: center; }
 .sett-due .pod-home { margin: 0; }
 @media (min-width: 761px) { .sett-due .pod-home { grid-template-columns: 13rem minmax(0, 1fr); } .sett-due .pod-home-cop img { min-height: 13rem; } }
-.nl-home h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 2.8vw, 2rem); line-height: 1.15; }
-.nl-home p { margin: 0.6rem 0 0; line-height: 1.55; text-wrap: pretty; }
-.nl-home .nl-btn { margin-top: 1.1rem; background: var(--ink); color: var(--paper); }
+/* Riquadro avorio, con il filo e il nodo in alto: si nota accanto al podcast senza un altro blu */
+.nl-home { --nl-oro: var(--oro); --nl-fondo: #F1EBDB; position: relative; box-sizing: border-box; min-width: 0; padding: 1.75rem 1.45rem 1.2rem; border-radius: 6px; background: var(--nl-fondo); display: flex; flex-direction: column; justify-content: center; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nl-home { --nl-fondo: #1E2936; } }
+:root[data-theme="dark"] .nl-home { --nl-fondo: #1E2936; }
+.nl-home::before { content: ""; position: absolute; left: 1.45rem; top: 0.6rem; width: 2.9rem; height: 0.85rem; background: var(--oro); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 16'%3E%3Cpath d='M1 9.5 H19 C 23 9.5 25.5 7.6 26.6 5.2 C 27.8 2.6 31.4 2.8 31.6 5.6 C 31.8 8.4 28.2 9.9 25.2 9.2 C 23 8.7 22.5 10.4 24.6 10.7 C 29 11.3 34 9.5 37 9.5 H55' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 16'%3E%3Cpath d='M1 9.5 H19 C 23 9.5 25.5 7.6 26.6 5.2 C 27.8 2.6 31.4 2.8 31.6 5.6 C 31.8 8.4 28.2 9.9 25.2 9.2 C 23 8.7 22.5 10.4 24.6 10.7 C 29 11.3 34 9.5 37 9.5 H55' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.nl-home::after { content: ""; position: absolute; left: 4.3rem; right: 1.45rem; top: calc(0.6rem + 7.5px); height: 1px; background: linear-gradient(90deg, var(--oro), color-mix(in srgb, var(--oro) 25%, transparent)); }
+.nl-home h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(1.55rem, 2.4vw, 1.85rem); line-height: 1.15; }
+.nl-home p { margin: 0.4rem 0 0; line-height: 1.5; text-wrap: pretty; }
+.nl-home > p { max-width: none; font-size: 0.98rem; }
+.nl-home .nl-btn { align-self: flex-start; margin-top: 1rem; background: var(--ink); color: var(--paper); }
 .nl-home .nl-btn:hover { background: color-mix(in srgb, var(--ink) 88%, var(--oro)); color: var(--paper); }
 .nl-home .nl-nota { margin-top: 0.8rem; color: var(--ink-soft); }
 .nl-home .nl-nota a { white-space: nowrap; }
-.nl-home { --nl-oro: var(--oro); min-width: 0; }
+.sett-due.sett-modulo { gap: 1.1rem; }
 @media (max-width: 1159px) { .sett-due.sett-modulo { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 1160px) {
-  .sett-modulo { align-items: stretch; }
+  .sett-due.sett-modulo { grid-template-columns: minmax(0, 6.7fr) minmax(0, 5fr); align-items: stretch; }
   .sett-modulo .pod-mini { margin-top: 0; padding-top: 1.5rem; }
-  .sett-modulo .pod-home { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); }
-  .sett-modulo .pod-home-cop img { object-position: center; }
+  .sett-modulo .pod-home { grid-template-columns: minmax(0, 50%) minmax(0, 1fr); }
+  .sett-modulo .pod-home-cop img { object-position: left center; }
   .sett-modulo .pod-home-corpo { justify-content: center; }
 }
-.nl-home .nl-modulo { margin-top: 0.9rem; }
+.nl-home .nl-modulo { margin-top: 0.7rem; }
+.nl-home .nl-modulo .nl-form .nl-prima { margin-top: 0.6rem; font-size: 0.95rem; line-height: 1.45; }
 .nl-home .nl-riga .nl-btn { margin-top: 0; padding-inline: 1.25rem; }
-.nl-home .nl-modulo .nl-form .nl-nota { color: var(--ink-soft); }
+.nl-home .nl-modulo .nl-form .nl-nota { max-width: none; font-size: 0.88rem; line-height: 1.5; color: var(--ink-soft); }
+@media (max-width: 520px) { .nl-home { padding: 1.8rem 1.1rem 1.15rem; } .nl-home::before { left: 1.1rem; } .nl-home::after { left: 3.95rem; right: 1.1rem; } }
 .filo-altra .nu-home { margin-top: 1.7rem; border-top: 1px solid var(--rule); padding-top: 1.1rem; }
 .mese-home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem clamp(1.8rem, 4vw, 3.4rem); align-items: center; }
 .mese-foto { display: block; }
