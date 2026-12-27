@@ -203,11 +203,11 @@ def podcast_box_home():
     u = _url_ep(ep)
     d = ep['durata']
     return (f'\n    <aside class="pod-home" aria-labelledby="pod-home-t">'
-            f'<a class="pod-home-cop" href="{u}" tabindex="-1" aria-hidden="true">{_cop(s, 600, "(max-width: 600px) 100vw, (max-width: 760px) 17rem, (max-width: 1159px) 18rem, 21rem", ep)}</a>'
+            f'<a class="pod-home-cop" href="{u}" tabindex="-1" aria-hidden="true">{_cop(s, 600, "(max-width: 600px) 42vw, (max-width: 760px) 17rem, (max-width: 1159px) 18rem, 21rem", ep)}</a>'
             f'<div class="pod-home-corpo">'
             f'<p class="pod-home-testa">{CUFFIE}<span class="pod-home-nome">Il podcast</span><span class="pod-home-serie">{html.escape(s["titolo"])}</span></p>'
             f'<h3 class="pod-home-tit" id="pod-home-t"><a href="{u}">{html.escape(ep["titolo"])}</a></h3>'
-            f'<p class="pod-home-info">Puntata {ep["numero"]}, {data_it(ep["data"])}</p>'
+            f'<p class="pod-home-info">Puntata {ep["numero"]}, <span>{data_it(ep["data"])}</span></p>'
             f'{_mini(ep)}{_spotify_puntata(ep)}'
             f'<p class="pod-home-link"><a href="{u}">Il testo e le fonti</a><a href="/podcast/">Tutte le puntate</a></p>'
             f'</div></aside>{MINI_JS}\n    ')
