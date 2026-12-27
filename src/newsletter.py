@@ -18,6 +18,8 @@ NL_MODULO = NL_MODO == 'sito'
 NL_CONFERME = NL_MODO != 'mail'
 NL_SI = NL['lista'] + '-subscribe@riccardobenotti.it'
 NL_NO = NL['lista'] + '-unsubscribe@riccardobenotti.it'
+NL_USCITA_EMAIL = ('mailto:newsletter@riccardobenotti.it?subject=Cancellami%20dal%20Filo'
+                   '&amp;body=Chiedo%20di%20non%20ricevere%20pi%C3%B9%20la%20newsletter.')
 NL_NOME = 'Leone, il filo della settimana'
 NL_TIT = 'Per non perdere il filo'
 NL_NODO = '<svg class="nl-nodo" viewBox="0 0 56 16" aria-hidden="true" focusable="false"><path d="M1 9.5 H19 C 23 9.5 25.5 7.6 26.6 5.2 C 27.8 2.6 31.4 2.8 31.6 5.6 C 31.8 8.4 28.2 9.9 25.2 9.2 C 23 8.7 22.5 10.4 24.6 10.7 C 29 11.3 34 9.5 37 9.5 H55"/></svg>'
@@ -48,6 +50,8 @@ NL_VAI = '<a class="nl-btn" href="/newsletter/#iscrizione">Iscriviti</a>'
 
 def _nl_via_mail(tipo, testa):
     """La via tradizionale come alternativa, in piccolo: se il modulo non va, se manca JavaScript, se l'indirizzo non è gestito."""
+    if tipo == 'cancellazione' and NL_MODULO:
+        return (f'{testa} Scrivi a <a class="nl-ind" style="display:inline;white-space:normal;overflow-wrap:anywhere" href="{NL_USCITA_EMAIL}">newsletter@riccardobenotti.it</a> dall’indirizzo a cui ricevi la lettera. Non serve un’altra conferma.')
     ind = NL_SI if tipo == 'iscrizione' else NL_NO
     casella = 'a cui vuoi ricevere la lettera' if tipo == 'iscrizione' else 'a cui ricevi la lettera'
     return (f'{testa} Scrivi a <a class="nl-ind" style="display:inline;white-space:normal;overflow-wrap:anywhere" href="mailto:{ind}">{ind}</a> '
@@ -295,15 +299,16 @@ NL_PRIVACY_MAIL = f'''<h2 id="newsletter">Newsletter</h2>
 NL_PRIVACY_SITO = f'''<h2 id="newsletter">Newsletter</h2>
     <p>Titolare del trattamento è Riccardo Benotti, Roma, <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>. Per ricevere la newsletter «{NL_NOME}» serve un solo dato, l’indirizzo email, usato soltanto per spedire la lettera e per gestire l’iscrizione.</p>
     <p>Ricevi la lettera perché hai confermato la tua iscrizione o perché il tuo indirizzo email compare in un elenco pubblico.</p>
-    <p>Quando compili il modulo ricevi una mail con un link personale valido per 24 ore. Per completare l’iscrizione apri il link e premi il pulsante di conferma. Puoi <a href="/newsletter/cancellazione/">cancellarti</a> con la stessa procedura.</p>
+    <p>Quando compili il modulo ricevi una mail con un link personale valido per 24 ore. Per completare l’iscrizione apri il link e premi il pulsante di conferma. Puoi usare la stessa procedura per <a href="/newsletter/cancellazione/">cancellarti tramite il modulo</a>.</p>
+    <p>Per cancellarti via email, rispondi alla lettera con «Cancellami» oppure scrivi a <a style="overflow-wrap:anywhere" href="{NL_USCITA_EMAIL}">newsletter@riccardobenotti.it</a> dall’indirizzo a cui ricevi la lettera. Non serve un’altra conferma.</p>
     <p>Per chi si iscrive la base giuridica è il consenso (articolo 6, paragrafo 1, lettera a, del Regolamento UE 2016/679). Si può revocare in qualsiasi momento, cancellandosi.</p>
-    <p>L’elenco degli iscritti è uno solo e sta nella posta di questo sito, fornita da Aruba S.p.A., via San Clemente 53, Ponte San Pietro (Bergamo), da cui partono anche le lettere e le mail di conferma. Le richieste fatte dal sito passano da un servizio ospitato da Cloudflare, Inc. (Stati Uniti). Entrambe le società trattano i dati per conto del titolare. Gli indirizzi non vengono ceduti ad altri.</p>
+    <p>L’elenco degli iscritti è uno solo e sta nella posta di questo sito, fornita da Aruba S.p.A., via San Clemente 53, Ponte San Pietro (Bergamo), da cui partono anche le lettere e le mail di conferma. Le richieste inviate tramite il modulo passano da un servizio ospitato da Cloudflare, Inc. (Stati Uniti). Entrambe le società trattano i dati per conto del titolare. Gli indirizzi non vengono ceduti ad altri.</p>
     <p>Per gestire la tua richiesta il servizio conserva l’indirizzo email in forma cifrata nell’archivio attivo e ne programma la rimozione al termine dell’operazione o alla scadenza del link, 24 ore dopo la richiesta. L’impronta del link e lo stato della richiesta scadono dopo 24 ore.</p>
     <p>Per limitare gli abusi, il servizio ricava dall’IP e dall’indirizzo email codici pseudonimi (HMAC). Il codice dell’IP serve per un’ora all’avvio della richiesta e per un minuto nelle verifiche. Quello dell’indirizzo email serve per 24 ore a limitare le richieste.</p>
     <p>Per documentare l’iscrizione confermata sul sito, il servizio registra un codice distinto ricavato dall’indirizzo email e la data e l’ora della conferma. La rimozione di questa prova è programmata 12 mesi dopo che il servizio ha riscontrato la cancellazione. Se ti cancelli via mail, la cancellazione dalla lista e il riscontro del servizio possono avvenire in momenti diversi. Se il riscontro manca, il termine non decorre.</p>
     <p>Dopo la rimozione dall’archivio attivo del servizio, i dati possono restare recuperabili nelle copie di ripristino di Cloudflare fino a 30 giorni. Questi tempi riguardano il servizio del modulo. I messaggi di gestione della lista possono restare nella casella di posta su Aruba anche dopo la cancellazione dell’iscrizione.</p>
     <p>La newsletter non contiene strumenti per registrare chi la apre. Le immagini si caricano da questo sito, ospitato su GitHub Pages. Le pagine di conferma non hanno statistiche di visita.</p>
-    <p>Se il modulo non funziona, per iscriverti scrivi a <a style="overflow-wrap:anywhere" href="mailto:{NL_SI}">{NL_SI}</a> e per cancellarti a <a style="overflow-wrap:anywhere" href="mailto:{NL_NO}">{NL_NO}</a>. In entrambi i casi rispondi alla richiesta di conferma. Per sapere quali dati sono conservati, per correggerli o per farli eliminare si scrive a <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>. Resta il diritto di presentare un reclamo al <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>.</p>
+    <p>Se il modulo non funziona, per iscriverti scrivi a <a style="overflow-wrap:anywhere" href="mailto:{NL_SI}">{NL_SI}</a> e rispondi alla richiesta di conferma. Per sapere quali dati sono conservati, per correggerli o per farli eliminare si scrive a <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>. Resta il diritto di presentare un reclamo al <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>.</p>
     '''
 
 
@@ -313,7 +318,7 @@ def newsletter_privacy(body):
         return body
     if NL_MODULO:
         it = 'Questo sito non usa cookie. Per iscriverti alla <a href="#newsletter">newsletter</a> o per cancellarti ti chiedo solo l’indirizzo email.</p>'
-        en = 'this site uses no cookies. To subscribe to the Italian newsletter or unsubscribe, enter your email address and confirm on the site using the link in your email. The newsletter is also sent to email addresses that appear in public lists. The mailing list is held by Aruba. The form service runs on Cloudflare. It uses pseudonymous codes derived from the IP and email address to limit abuse and a separate code to document confirmed subscriptions. For retention periods, see the <a href="#newsletter">newsletter notice in Italian</a>.'
+        en = 'this site uses no cookies. To unsubscribe, reply to the newsletter with “Cancellami” or email newsletter@riccardobenotti.it from the address that receives it. No further confirmation is needed. If you use the online form to subscribe or unsubscribe, confirm your request using the link sent by email. The newsletter is also sent to email addresses that appear in public lists. The mailing list is held by Aruba. The form service runs on Cloudflare. It uses pseudonymous codes derived from the IP and email address to limit abuse and a separate code to document confirmed subscriptions. For retention periods, see the <a href="#newsletter">newsletter notice in Italian</a>.'
     else:
         it = 'Questo sito non usa cookie e non ha moduli da compilare. Per la <a href="#newsletter">newsletter</a> ti chiedo solo l’indirizzo email. L’iscrizione avviene via mail.</p>'
         en = 'this site uses no cookies and has no forms. To subscribe to the Italian newsletter, send an email and reply to the confirmation request. Your email address is stored in the Aruba mailing list to deliver the newsletter and manage your subscription. To unsubscribe, write to filo-unsubscribe@riccardobenotti.it from the same account and reply to the confirmation request.'
@@ -446,8 +451,12 @@ def newsletter():
         _nl_servizio('/newsletter/conferma/', 'Conferma l’iscrizione', _nl_conferma('iscrizione'), conferma=True)
         _nl_servizio('/newsletter/cancellazione/conferma/', 'Conferma la cancellazione', _nl_conferma('cancellazione'), conferma=True)
         if NL_MODULO:
-            addio = (f'<p class="intro">Scrivi l’indirizzo a cui ricevi la lettera. Per completare la cancellazione dovrai confermarla sul sito.</p>\n    '
-                     f'<div class="nl-box nl-solo" id="cancellazione">{newsletter_modulo("cancellazione")}</div>\n    <p class="nl-altra" id="via-mail">{_nl_via_mail("cancellazione", "Il modulo non funziona? Puoi cancellarti via mail.")}</p>')
+            addio = ('<p class="intro" id="via-mail">Il pulsante apre un messaggio già pronto. Controlla che il mittente sia l’indirizzo a cui ricevi la lettera e premi <strong>Invia</strong>. Non serve un’altra conferma.</p>\n    '
+                     f'<p class="nl-azioni"><a class="nl-btn nl-uscita" href="{NL_USCITA_EMAIL}">Cancellami via email</a></p>\n    '
+                     '<p class="nl-altra">Se la posta non si apre, rispondi alla lettera con «Cancellami» oppure scrivi a <span style="overflow-wrap:anywhere">newsletter@riccardobenotti.it</span>.</p>\n    '
+                     '<details class="nu-d" style="margin-top:1.6rem"><summary>In alternativa, usa il modulo con conferma via email</summary>\n    '
+                     f'<div class="nl-box nl-solo" id="cancellazione">{newsletter_modulo("cancellazione")}</div></details>\n    '
+                     '<p class="nl-altra"><a href="/crediti/#newsletter">Informativa sulla privacy</a></p>')
         else:
             addio = f'<div class="nl-box nl-solo" id="via-mail">{_nl_vecchia("cancellazione")}</div>'
         _nl_servizio('/newsletter/cancellazione/', 'Cancella l’iscrizione', addio)

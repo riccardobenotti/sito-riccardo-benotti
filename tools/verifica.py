@@ -92,7 +92,7 @@ for url, p in lette.items():  # ancore verso altre pagine del sito
         u = u.split('?')[0]
         if anc and u.startswith('/') and u in lette and anc not in lette[u].ids: err['ancora inesistente in un\'altra pagina'].append((url, a['href']))
 
-# newsletter: con il modulo sul sito la via tradizionale resta solo come alternativa, mai come pulsante
+# Newsletter: iscrizione tramite modulo, cancellazione anche con un messaggio precompilato.
 NL = json.loads((PUB.parent / 'data' / 'newsletter.json').read_text(encoding='utf-8'))
 testi = {u: f.read_text(encoding='utf-8') for u, f in pagine.items()}
 con_modulo = {u for u, t in testi.items() if 'class="nl-form"' in t}
@@ -101,6 +101,15 @@ if con_modulo:
     for u, t in testi.items():
         m = vecchi.search(t)
         if m: err['vecchio riquadro di iscrizione via mail'].append((u, m.group(0)))
+    uscita = '/newsletter/cancellazione/'
+    if uscita in lette:
+        link = [a.get('href') for a in lette[uscita].a if 'nl-uscita' in a.get('class', '').split()]
+        previsto = ('mailto:newsletter@riccardobenotti.it?subject=Cancellami%20dal%20Filo'
+                    '&body=Chiedo%20di%20non%20ricevere%20pi%C3%B9%20la%20newsletter.')
+        if link != [previsto] or 'via-mail' not in lette[uscita].ids:
+            err['cancellazione via email mancante o errata'].append(uscita)
+        if f'action="{NL["servizio"]}/cancellazione" method="post"' not in testi[uscita]:
+            err['modulo alternativo di cancellazione errato'].append(uscita)
     for u in {'/', '/newsletter/', '/newsletter/cancellazione/'} | {u for u in pagine if re.fullmatch(r'/filo/\d{4}-\d\d-\d\d(?:-\d+)?/', u)}:
         if u not in con_modulo: err['modulo della newsletter mancante'].append(u)
 voi = re.compile(r'>[^<]*\b(?:vostr[oaie]|avete|siete|potete|riceverete|scrivete|iscrivetevi|controllate|confermate|premete|cancellarvi|iscrivervi|vi scrivo|vi spiego)\b[^<]*<', re.I)
