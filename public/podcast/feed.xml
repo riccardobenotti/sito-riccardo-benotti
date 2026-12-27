@@ -18,7 +18,22 @@
   <itunes:explicit>false</itunes:explicit>
   <itunes:type>episodic</itunes:type>
   <podcast:locked>yes</podcast:locked>
-  <lastBuildDate>Sun, 20 Dec 2026 21:50:00 +0100</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 17:10:00 +0100</lastBuildDate>
+  <item>
+   <title>La nona volta</title>
+   <itunes:title>La nona volta</itunes:title>
+   <itunes:episode>2</itunes:episode>
+   <itunes:episodeType>full</itunes:episodeType>
+   <link>https://riccardobenotti.it/podcast/la-nona-volta/</link>
+   <guid isPermaLink="false">riccardobenotti.it/podcast/la-nona-volta</guid>
+   <pubDate>Sun, 27 Dec 2026 17:10:00 +0100</pubDate>
+   <description>Nel messaggio di Natale Leone XIV pronuncia undici volte la parola buio. Per trovare l’Ucraina, Gaza e il Sudan basta una carta geografica. La nona volta il Papa parla di chi ha perso la gioia di vivere. Dalla tregua scaduta a Kiev al pianto di un neonato, dai bambini da proteggere a una mappa per trovare dove scaldarsi. Testo e voce: Riccardo Benotti. Inserti audio: Leone XIV, Vatican News e Vatican Media. Musica: Tema originale «Reportage». Effetti sonori: Al suono della messa di Natale si aggiungono rintocco, brusio, carta, clic, pioggia, acqua, sirena, vento e passi, ricreati in studio. Testo e fonti: https://riccardobenotti.it/podcast/la-nona-volta/</description>
+   <itunes:summary>Nel messaggio di Natale Leone XIV pronuncia undici volte la parola buio. Per trovare l’Ucraina, Gaza e il Sudan basta una carta geografica. La nona volta il Papa parla di chi ha perso la gioia di vivere. Dalla tregua scaduta a Kiev al pianto di un neonato, dai bambini da proteggere a una mappa per trovare dove scaldarsi.</itunes:summary>
+   <enclosure url="https://riccardobenotti.it/audio/leone-02-la-nona-volta.mp3" length="11935234" type="audio/mpeg"/>
+   <itunes:duration>343</itunes:duration>
+   <itunes:image href="https://riccardobenotti.it/img/podcast/leone-02-la-nona-volta-3000.jpg"/>
+   <itunes:explicit>false</itunes:explicit>
+  </item>
   <item>
    <title>Quaranta secondi</title>
    <itunes:title>Quaranta secondi</itunes:title>
