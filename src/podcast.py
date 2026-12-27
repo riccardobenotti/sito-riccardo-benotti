@@ -7,6 +7,41 @@ import email.utils
 PODCAST = json.loads((ROOT / 'data' / 'podcast.json').read_text()) if (ROOT / 'data' / 'podcast.json').exists() else None
 
 
+# Icona nera ufficiale di Spotify, servita dal sito senza incorporare un lettore esterno.
+CSS_SPOTIFY = '''<style>
+.pod-spotify { display:inline-flex; align-items:center; justify-content:center; gap:0.75rem;
+  min-height:3rem; max-width:100%; padding:0.75rem 1.25rem; border-radius:999px;
+  background:#1ed760; color:#000; font:700 0.96rem/1.3 var(--body); text-decoration:none; text-align:center; }
+.pod-spotify img { width:1.55rem; height:auto; flex:none; }
+.pod-spotify:hover { background:#3be477; color:#000; }
+.pod-spotify:focus-visible { outline:3px solid var(--link); outline-offset:4px; }
+.pod-testa .pod-spotify { margin-bottom:0.65rem; }
+.pod-piattaforma { grid-area:cop; display:flex; flex-direction:column; gap:1.1rem; }
+@media (max-width:760px) {
+  .pod-piattaforma { display:contents; }
+  .pod-testata { grid-template-areas:'cop tit' 'spotify spotify' 'intro intro' 'dati dati'; }
+  .pod-piattaforma .pod-spotify { grid-area:spotify; margin-top:1.2rem; justify-self:start; }
+}
+@media (max-width:480px) {
+  .pod-spotify { width:100%; }
+}
+</style>
+'''
+
+
+def _spotify(meta, titolo, tipo):
+    # L'ID di puntata viene assegnato dopo l'importazione. Mai mandare alla puntata sbagliata.
+    ident = meta.get('spotify_id')
+    if not ident:
+        return ''
+    if not re.fullmatch(r'[A-Za-z0-9]{22}', ident):
+        raise ValueError(f'ID Spotify non valido per {titolo}')
+    return (f'<a class="pod-spotify" href="https://open.spotify.com/{tipo}/{ident}" '
+            f'aria-label="Ascolta su Spotify «{html.escape(titolo)}»">'
+            '<img src="/img/podcast/spotify.svg" width="26" height="25" alt="">'
+            'Ascolta su Spotify</a>')
+
+
 def _durata_txt(s):
     m, s = divmod(int(s), 60)
     return f'{m} min {s:02d} s'
@@ -148,6 +183,7 @@ def podcast():
     if not PODCAST:
         return []
     s = PODCAST
+    rss = json.loads((ROOT / 'data' / 'podcast_rss.json').read_text())
     eps = s['puntate']
     urls = []
     serie_ld = {"@type": "PodcastSeries", "@id": SITE + "/podcast/#serie", "name": s['titolo'], "description": s['descrizione'],
@@ -157,6 +193,7 @@ def podcast():
     # pagine delle puntate
     for i, ep in enumerate(eps):
         u = _url_ep(ep)
+        spotify = _spotify(rss['puntate'].get(ep['slug'], {}), ep['titolo'], 'episode')
         testo = ''
         for blocco in ep['testo']:
             if blocco[0] == 'h':
@@ -187,7 +224,10 @@ def podcast():
   <main id="contenuto" class="pagina pagina-pod pagina-ep">
     {bric}
     <header class="pod-testata">
-      <figure class="pod-cop">{_cop(s, 600, "(max-width: 760px) 7.5rem, 15rem", ep)}</figure>
+      <div class="pod-piattaforma">
+        <figure class="pod-cop">{_cop(s, 600, "(max-width: 760px) 7.5rem, 15rem", ep)}</figure>
+        {spotify}
+      </div>
       <div class="pod-tit">
         <span class="label gold"><a href="/podcast/">{html.escape(s["titolo"])}</a> · puntata {ep["numero"]}</span>
         <h1>{html.escape(ep["titolo"])}</h1>
@@ -237,7 +277,7 @@ def podcast():
         desc = taglia(f'Puntata {ep["numero"]} del podcast sulla settimana di papa Leone XIV. {ep["sommario"]}', 158)
         extra = (f'<link rel="alternate" type="application/rss+xml" title="{html.escape(s["titolo"])}" href="{SITE}/podcast/feed.xml">\n'
                  f'<meta property="og:audio" content="{SITE}/audio/{ep["audio"]}">\n<meta property="og:audio:type" content="audio/mpeg">\n')
-        page = head('it', title, desc, u, og_type='article', jsonld=ld, extra=extra)
+        page = head('it', title, desc, u, og_type='article', jsonld=ld, extra=extra + CSS_SPOTIFY)
         page = (page.replace(f'{SITE}/img/og-2.jpg', f'{SITE}/img/podcast/{_cop_ep(s, ep)}-1400.jpg')
                     .replace('<meta property="og:image:width" content="1200">', '<meta property="og:image:width" content="1400">')
                     .replace('<meta property="og:image:height" content="630">', '<meta property="og:image:height" content="1400">'))
@@ -264,6 +304,7 @@ def podcast():
       <figure class="pod-cop">{_cop(s, 600, "(max-width: 760px) 9rem, 13rem")}</figure>
       <div class="pod-testa-t">
         <p class="intro">{html.escape(typo(s["descrizione"]), quote=False)}</p>
+        {_spotify(rss, s["titolo"], "show")}
         <p class="pod-scarica"><a href="/podcast/feed.xml">Feed RSS</a> per ascoltarlo con qualsiasi app di podcast</p>
       </div>
     </div>
@@ -283,7 +324,7 @@ def podcast():
     title = f'{s["titolo"]}, il podcast di Riccardo Benotti su papa Leone XIV'
     desc = taglia(s['descrizione'], 158)
     extra = f'<link rel="alternate" type="application/rss+xml" title="{html.escape(s["titolo"])}" href="{SITE}/podcast/feed.xml">\n'
-    page = head('it', title, desc, '/podcast/', jsonld=ld, extra=extra)
+    page = head('it', title, desc, '/podcast/', jsonld=ld, extra=extra + CSS_SPOTIFY)
     page = (page.replace(f'{SITE}/img/og-2.jpg', f'{SITE}/img/podcast/{s["copertina"]}-1400.jpg')
                 .replace('<meta property="og:image:width" content="1200">', '<meta property="og:image:width" content="1400">')
                 .replace('<meta property="og:image:height" content="630">', '<meta property="og:image:height" content="1400">'))
@@ -293,8 +334,6 @@ def podcast():
     # feed RSS con i tag di Apple Podcasts (validi anche per Spotify e le altre app)
     def x(t):
         return html.escape(t, quote=False)
-    # I metadati per le app restano separati dalle pagine del sito.
-    rss = json.loads((ROOT / 'data' / 'podcast_rss.json').read_text())
     descrizione = rss.get('descrizione', s['descrizione'])
     aggiornato = max(datetime.datetime.fromisoformat(d) for d in
                      [eps[0]['pubblicato'], rss.get('aggiornamento', eps[0]['pubblicato'])])
