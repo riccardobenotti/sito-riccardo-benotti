@@ -203,7 +203,7 @@ def podcast_box_home():
     u = _url_ep(ep)
     d = ep['durata']
     return (f'\n    <aside class="pod-home" aria-labelledby="pod-home-t">'
-            f'<a class="pod-home-cop" href="{u}" tabindex="-1" aria-hidden="true">{_cop(s, 600, "(max-width: 760px) 5.5rem, (max-width: 1159px) 18rem, 21rem", ep)}</a>'
+            f'<a class="pod-home-cop" href="{u}" tabindex="-1" aria-hidden="true">{_cop(s, 600, "(max-width: 600px) 100vw, (max-width: 760px) 17rem, (max-width: 1159px) 18rem, 21rem", ep)}</a>'
             f'<div class="pod-home-corpo">'
             f'<p class="pod-home-testa">{CUFFIE}<span class="pod-home-nome">Il podcast</span><span class="pod-home-serie">{html.escape(s["titolo"])}</span></p>'
             f'<h3 class="pod-home-tit" id="pod-home-t"><a href="{u}">{html.escape(ep["titolo"])}</a></h3>'
