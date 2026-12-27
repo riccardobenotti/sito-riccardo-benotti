@@ -2,7 +2,7 @@
 # L'elenco è uno solo: la mailing list della posta Aruba. Il servizio che collega il modulo alla lista (Cloudflare) non sta in questo repository.
 # Una sola opzione, «modo» in data/newsletter.json, vale per tutto il sito:
 # - mail: ci si iscrive con una mail a <lista>-subscribe@ e si risponde alla conferma. Nessun modulo e nessuna pagina di conferma;
-# - sito: modulo su /newsletter/ e /newsletter/cancellazione/, conferme sul sito;
+# - sito: modulo in home, in fondo alle puntate e in /newsletter/, cancellazione e conferme sul sito;
 # - ripristino: si torna alle mail dappertutto, ma restano aperte le pagine di conferma, per i link già spediti (valgono 24 ore).
 # Le lettere stanno in data/lettere.json e data/lettere/<data>.html: sul sito escono solo quelle con «pubblicata»: true.
 import os
@@ -14,10 +14,7 @@ NL_SRV = NL['servizio']
 NL_MODO = (os.environ.get('NL_MODO') if NL_PROVA else None) or NL['modo']
 assert NL_MODO in ('mail', 'sito', 'ripristino'), 'newsletter.json: «modo» può essere mail, sito o ripristino'
 assert re.fullmatch(r'https://[a-z0-9.-]+\.workers\.dev', NL_SRV), 'newsletter.json: indirizzo del servizio non valido'
-# build.py controlla NL_MODULO per il layout della home e i collegamenti del footer.
-# Manteniamo il modulo sulle sole pagine dedicate, con il pulsante in home e nelle puntate.
-NL_MODULO = False
-NL_MODULO_PAGINA = NL_MODO == 'sito'
+NL_MODULO = NL_MODO == 'sito'
 NL_CONFERME = NL_MODO != 'mail'
 NL_SI = NL['lista'] + '-subscribe@riccardobenotti.it'
 NL_NO = NL['lista'] + '-unsubscribe@riccardobenotti.it'
@@ -70,7 +67,7 @@ def newsletter_modulo(tipo='iscrizione'):
             f'<div class="nl-vuoto" aria-hidden="true"><label for="nl-sito">Lascia vuoto questo campo</label><input id="nl-sito" name="sito" type="text" tabindex="-1" autocomplete="off"></div>'
             f'<p class="nl-prima" id="nl-come">Ti mando una mail con un link. Aprilo e conferma {cosa} sul sito. Non serve rispondere.</p>'
             f'<p class="nl-nota">{nota}<a href="/crediti/#newsletter">Informativa sulla privacy</a></p>'
-            f'<noscript><p class="nl-nota">Per confermare sul sito serve JavaScript. Puoi anche seguire le <a href="#via-mail">istruzioni via mail</a>.</p></noscript></form>'
+            f'<noscript><p class="nl-nota">Per confermare sul sito serve JavaScript. Puoi anche seguire le <a href="{"/newsletter/" if si else "/newsletter/cancellazione/"}#via-mail">istruzioni via mail</a>.</p></noscript></form>'
             f'<div class="nl-esito" role="status" aria-live="polite" tabindex="-1"><p class="nl-esito-t" hidden><strong>Controlla la posta.</strong> Apri il link che riceverai e conferma sul sito. Il link vale 24 ore. Se non trovi la mail, guarda anche nello spam.</p>'
             f'<p class="nl-esito-t" hidden><button class="nl-ancora" type="button">Usa un altro indirizzo</button></p></div></div>')
 
@@ -186,18 +183,13 @@ apri();
 
 
 def newsletter_iscriviti():
-    return newsletter_modulo() if NL_MODULO_PAGINA else _nl_vecchia()
-
-
-def _nl_invito():
-    testo = 'Inserisci l’indirizzo e conferma dal link che ricevi.' if NL_MODULO_PAGINA else 'Bastano due mail: ti spiego come.'
-    return f'{NL_VAI}<p class="nl-nota">{testo}</p>'
+    return newsletter_modulo() if NL_MODULO else _nl_vecchia()
 
 
 def newsletter_box(dove, tag='h3'):
     if not NL_ON:
         return ''
-    azione = f'<div class="nl-azione">{_nl_invito()}</div>'
+    azione = newsletter_modulo() if NL_MODULO else f'<div class="nl-azione">{NL_VAI}<p class="nl-nota">Bastano due mail: ti spiego come.</p></div>'
     return (f'\n    <aside class="nl-box nl-{dove}" aria-labelledby="nl-t-{dove}"><div class="nl-testo"><{tag} class="nl-tit" id="nl-t-{dove}">{NL_TIT}</{tag}>{CHIUSA if dove == "home" else ""}'
             f'<p>La domenica ti scrivo una lettera sulla settimana del Papa. Dentro ci sono anche il podcast, le date da segnare e le puntate da rileggere.</p>'
             f'<p class="nl-piu"><a href="/newsletter/">Com’è fatta la newsletter</a></p></div>{azione}</aside>\n    ')
@@ -207,14 +199,14 @@ def newsletter_home():
     """In home, accanto al podcast: senza riquadro."""
     if not NL_ON:
         return ''
-    azione = _nl_invito()
+    azione = newsletter_modulo() if NL_MODULO else f'{NL_VAI}<p class="nl-nota">Bastano due mail: ti spiego come.</p>'
     return (f'<div class="nl-home"><h3>{NL_TIT}</h3>'
             f'<p>La domenica ti scrivo una lettera sulla settimana del Papa, con le date da segnare e le puntate da rileggere.</p>{azione}</div>')
 
 
 def newsletter_js():
-    """Home e puntate rimandano alla pagina, che include direttamente NL_JS."""
-    return ""
+    """Lo script del modulo, per le pagine che lo contengono."""
+    return NL_JS if NL_ON and NL_MODULO else ''
 
 
 # ---------------------------------------------------------------- le lettere
@@ -318,7 +310,7 @@ def newsletter_privacy(body):
     """Informativa nella pagina Crediti e privacy, solo quando la newsletter è in linea."""
     if not NL_ON:
         return body
-    if NL_MODULO_PAGINA:
+    if NL_MODULO:
         it = 'Questo sito non usa cookie. Per iscriverti alla <a href="#newsletter">newsletter</a> o per cancellarti ti chiedo solo l’indirizzo email.</p>'
         en = 'this site uses no cookies. To subscribe to the Italian newsletter or unsubscribe, enter your email address and confirm on the site using the link in your email. The list is held by Aruba. The form service runs on Cloudflare. It uses pseudonymous codes derived from the IP and email address to limit abuse and a separate code to document confirmed subscriptions. For retention periods, see the <a href="#newsletter">newsletter notice in Italian</a>.'
     else:
@@ -326,7 +318,7 @@ def newsletter_privacy(body):
         en = 'this site uses no cookies and has no forms. To subscribe to the Italian newsletter, send an email and reply to the confirmation request. Your email address is stored in the Aruba mailing list to deliver the newsletter and manage your subscription. To unsubscribe, write to filo-unsubscribe@riccardobenotti.it from the same account and reply to the confirmation request.'
     for a, b in (('Questo sito non usa cookie, non ha moduli da compilare e non chiede dati personali.</p>', it),
                  ('this site uses no cookies, has no forms and asks for no personal data.', en),
-                 ('    <p>Per qualsiasi domanda: <a', '    ' + (NL_PRIVACY_SITO if NL_MODULO_PAGINA else NL_PRIVACY_MAIL) + '<h2>Contatti</h2>\n    <p>Per qualsiasi domanda: <a')):
+                 ('    <p>Per qualsiasi domanda: <a', '    ' + (NL_PRIVACY_SITO if NL_MODULO else NL_PRIVACY_MAIL) + '<h2>Contatti</h2>\n    <p>Per qualsiasi domanda: <a')):
         assert body.count(a) == 1, a
         body = body.replace(a, b)
     return body
@@ -341,10 +333,10 @@ def _nl_prova(tipo):
     if NL_MODO != 'ripristino':
         return '', NL_JS_CONFERMA
     tpl = ('<template id="nl-prova"><p class="intro">Prova riservata. Solo la casella abilitata può ricevere il link.</p>'
-           f'<div class="nl-box nl-solo">{newsletter_modulo(tipo)}</div></template>')
-    js = NL_JS.strip().removeprefix('<script>').removesuffix('</script>')
-    if tipo=='iscrizione':
-        js=js.replace("p+'#via-mail'","p+'#iscrizione'")
+           '<div class="nl-box nl-solo"><div><label for="nl-test-email">Indirizzo abilitato</label>'
+           '<div class="nl-riga"><input id="nl-test-email" type="email" required autocomplete="off" spellcheck="false">'
+           '<button class="nl-btn" id="nl-test-avvia" type="button">Invia il link di prova</button></div>'
+           '<p id="nl-test-info" role="status" aria-live="polite"></p></div></div></template>')
     prova = """if(location.hash==='#prova-modulo'){
   history.replaceState(null,'',location.pathname);
   var title=document.querySelector('h1'),view=document.getElementById('nl-prova');
@@ -357,7 +349,16 @@ def _nl_prova(tipo):
     if(finito||r.status!==204){stop();return;}
     title.textContent=location.pathname.indexOf('/cancellazione/')>=0?'Prova di cancellazione':'Prova di iscrizione';
     q.replaceWith(view.content.cloneNode(true));
-    """+js+"""
+    var email=document.getElementById('nl-test-email'),start=document.getElementById('nl-test-avvia'),info=document.getElementById('nl-test-info');
+    var tipo=location.pathname.indexOf('/cancellazione/')>=0?'cancellazione':'iscrizione';
+    start.addEventListener('click',function(){
+      if(start.disabled||!email.reportValidity())return;
+      start.disabled=true;email.readOnly=true;info.textContent='Invio in corso…';
+      post(q.dataset.servizio+'/'+tipo,{email:email.value.trim(),sito:''},false).then(function(code){
+        if(code===200){email.value='';info.textContent='Controlla la casella abilitata.';}
+        else info.textContent='Richiesta non accolta ('+code+').';
+      }).catch(function(){info.textContent='Invio non verificato. Controlla la posta.';});
+    });
   }).catch(function(){clearTimeout(attesa);stop();});
   return;
 }
@@ -381,7 +382,7 @@ def _nl_servizio(path, h1, contenuto, conferma=False):
 def _nl_conferma(tipo):
     si = tipo == 'iscrizione'
     da_capo = '/newsletter/#iscrizione' if si else '/newsletter/cancellazione/'
-    alternativa = ('/newsletter/#via-mail' if NL_MODULO_PAGINA else '/newsletter/#iscrizione') if si else '/newsletter/cancellazione/#via-mail'
+    alternativa = ('/newsletter/#via-mail' if NL_MODULO else '/newsletter/#iscrizione') if si else '/newsletter/cancellazione/#via-mail'
     dopo = 'Grazie, ci leggiamo domenica.' if si else 'Non riceverai più la lettera.'
     return (f'<div class="nl-conferma" data-servizio="{NL_SRV}">'
             f'<div class="nl-stato" role="status" aria-live="polite" tabindex="-1">'
@@ -413,7 +414,7 @@ def newsletter():
     ultima = _nl_ultima()
     ultima = ultima and '\n    ' + ultima
     addio = 'Puoi <a href="/newsletter/cancellazione/">cancellarti</a> in ogni momento.' if NL_CONFERME else 'Per cancellarti c’è un link in fondo a ogni numero.'
-    altra = f'\n    <p class="nl-altra" id="via-mail">{_nl_via_mail("iscrizione", "Il modulo non funziona? Puoi iscriverti via mail.")}</p>' if NL_MODULO_PAGINA else ''
+    altra = f'\n    <p class="nl-altra" id="via-mail">{_nl_via_mail("iscrizione", "Il modulo non funziona? Puoi iscriverti via mail.")}</p>' if NL_MODULO else ''
     body = f'''<div class="wrap">
   <main id="contenuto" class="pagina pagina-nl">
     {bric}
@@ -430,7 +431,7 @@ def newsletter():
 '''
     graph = [{"@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": title, "description": desc, "inLanguage": "it", "dateModified": NL['aggiornata'],
               "author": {"@id": SITE + "/#riccardo-benotti"}, "publisher": {"@id": SITE + "/#riccardo-benotti"}, "about": LEONE_LD}, bld]
-    body += NL_JS if NL_MODULO_PAGINA else NL_JS_COPIA
+    body += NL_JS if NL_MODULO else NL_JS_COPIA
     _pagina(title, desc, path, body, graph)
     urls = [(path, max([NL['aggiornata']] + [v['data'] for v in lettere()]))]
     ll = lettere()
@@ -439,7 +440,7 @@ def newsletter():
     if NL_CONFERME:
         _nl_servizio('/newsletter/conferma/', 'Conferma l’iscrizione', _nl_conferma('iscrizione'), conferma=True)
         _nl_servizio('/newsletter/cancellazione/conferma/', 'Conferma la cancellazione', _nl_conferma('cancellazione'), conferma=True)
-        if NL_MODULO_PAGINA:
+        if NL_MODULO:
             addio = (f'<p class="intro">Scrivi l’indirizzo a cui ricevi la lettera. Per completare la cancellazione dovrai confermarla sul sito.</p>\n    '
                      f'<div class="nl-box nl-solo" id="cancellazione">{newsletter_modulo("cancellazione")}</div>\n    <p class="nl-altra" id="via-mail">{_nl_via_mail("cancellazione", "Il modulo non funziona? Puoi cancellarti via mail.")}</p>')
         else:
