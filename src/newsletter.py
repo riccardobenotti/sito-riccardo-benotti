@@ -200,7 +200,7 @@ def newsletter_home():
     if not NL_ON:
         return ''
     azione = newsletter_modulo() if NL_MODULO else f'{NL_VAI}<p class="nl-nota">Bastano due mail: ti spiego come.</p>'
-    return (f'<div class="nl-home"><h3>{NL_TIT}</h3>'
+    return (f'<div class="nl-home"><h3><a href="/newsletter/">{NL_TIT}</a></h3>'
             f'<p>La domenica ti scrivo una lettera sulla settimana del Papa, con le date da segnare e le puntate da rileggere.</p>{azione}</div>')
 
 
