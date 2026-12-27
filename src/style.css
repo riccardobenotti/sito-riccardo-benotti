@@ -975,14 +975,14 @@ details.altri-card summary { cursor: pointer; font-weight: 600; padding: 0.7rem 
   .pod-mini { margin-top: 0; padding-top: 1.1rem; }
 }
 @media (max-width: 600px) {
-  .pod-home, .sett-due .pod-home { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; gap: 0 1rem; padding: 1rem; }
+  .pod-home, .sett-due .pod-home { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 0 1rem; padding: 1rem; }
   .pod-home-corpo { display: contents; }
-  .pod-home-cop { grid-column: 1; grid-row: 1 / 6; align-self: center; }
+  .pod-home-cop { grid-column: 1; grid-row: 1 / 4; align-self: center; }
   .pod-home-cop img { height: auto; aspect-ratio: 1; border-radius: 3px; }
   .pod-home-testa, .pod-home-tit, .pod-home-info { grid-column: 2; }
-  .pod-home-testa { grid-row: 2; }
-  .pod-home-tit { grid-row: 3; }
-  .pod-home-info { grid-row: 4; line-height: 1.4; }
+  .pod-home-testa { grid-row: 1; }
+  .pod-home-tit { grid-row: 2; align-self: center; margin: 0.4rem 0; font-size: clamp(1.7rem, 8.8vw, 2.7rem); line-height: 1.04; hyphens: auto; overflow-wrap: break-word; }
+  .pod-home-info { grid-row: 3; margin: 0; line-height: 1.4; }
   .pod-mini, .pod-home-link { grid-column: 1 / -1; }
 }
 .filo-sec + section { padding-top: clamp(2.2rem, 4vw, 2.8rem); }
