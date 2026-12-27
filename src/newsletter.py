@@ -432,7 +432,11 @@ def newsletter():
     graph = [{"@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": title, "description": desc, "inLanguage": "it", "dateModified": NL['aggiornata'],
               "author": {"@id": SITE + "/#riccardo-benotti"}, "publisher": {"@id": SITE + "/#riccardo-benotti"}, "about": LEONE_LD}, bld]
     body += NL_JS if NL_MODULO else NL_JS_COPIA
-    _pagina(title, desc, path, body, graph)
+    # Anteprima per WhatsApp e i social. Se si cambia l'immagine, va cambiato anche il nome del file: le app conservano quella vecchia.
+    alt_img = 'Leone, il filo della settimana. La settimana del Papa, ogni domenica. Newsletter di Riccardo Benotti'
+    _pagina(title, desc, path, body, graph, img='newsletter-social.jpg', extra='<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            f'<meta property="og:image:alt" content="{alt_img}">\n<meta name="twitter:image:alt" content="{alt_img}">\n',
+            og=(NL_NOME, 'La domenica ti scrivo una lettera sulla settimana di papa Leone XIV. È gratuita e ti iscrivi con la tua mail.'))
     urls = [(path, max([NL['aggiornata']] + [v['data'] for v in lettere()]))]
     ll = lettere()
     for i, v in enumerate(ll):

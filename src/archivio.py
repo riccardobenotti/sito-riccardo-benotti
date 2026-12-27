@@ -103,7 +103,7 @@ def _serie_ld():
             "inLanguage": "it", "author": {"@id": SITE + "/#riccardo-benotti"}, "about": LEONE_LD}
 
 
-def _pagina(title, desc, path, body, graph, og_type='website', img=None, extra='', body_cls='', alt=None, switch='/en/'):
+def _pagina(title, desc, path, body, graph, og_type='website', img=None, extra='', body_cls='', alt=None, switch='/en/', og=None):
     if alt is None and path in EN_COPPIE:
         alt = [('it', path), ('en', EN_COPPIE[path]), ('x-default', path)]
         switch = EN_COPPIE[path]
@@ -112,6 +112,11 @@ def _pagina(title, desc, path, body, graph, og_type='website', img=None, extra='
     if img:
         page = page.replace(f'{SITE}/img/og-2.jpg', f'{SITE}/img/{img}').replace(
             '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n', '')
+    if og:  # titolo e descrizione più brevi per le anteprime di WhatsApp e dei social
+        for nome, prima, dopo in (('title', title, og[0]), ('description', desc, og[1])):
+            a = f'<meta property="og:{nome}" content="{html.escape(prima)}">'
+            assert page.count(a) == 1, a
+            page = page.replace(a, f'<meta property="og:{nome}" content="{html.escape(dopo)}">')
     if body_cls:
         page = page.replace('<body>\n', f'<body class="{body_cls}">\n', 1)
     write(path, page + nav('it', False, switch) + body + footer('it') + '</body>\n</html>\n')
