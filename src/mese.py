@@ -222,7 +222,7 @@ def _nome_mese(k, lang):
     return mes_es(k)
 
 
-def _data(iso, lang):
+def _data_mese(iso, lang):
     return {'it': data_it, 'en': data_en}.get(lang, data_es)(iso)
 
 
@@ -372,7 +372,7 @@ def _inserto(it, video_ld, lang='it'):
         return (f'<figure class="fm-video"><div class="schermo"><button type="button" data-id="{vid}" data-titolo="{html.escape(tit)}" aria-label="{html.escape(T["video_t"].format(tit))}">'
                 f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">'
                 f'<span class="play"><i></i>{html.escape(typo(tit), quote=False)}</span></button></div>'
-                f'<figcaption>{T["video_c"].format(_data(it["data"], lang), vid)}</figcaption></figure>')
+                f'<figcaption>{T["video_c"].format(_data_mese(it["data"], lang), vid)}</figcaption></figure>')
     if t == 'grafico':
         return _grafico(lang)
     if t == 'numeri':
@@ -520,7 +520,7 @@ def _pagina_mese(lang, v, i, voci, puntate, alt_di, trad_di):
         <span class="label gold"><a href="{T["base"]}">{T["serie"]}</a> · <time datetime="{v["mese"]}">{nome}</time></span>
         <h1>{html.escape(v["titolo"])}</h1>
         <p class="fm-dek">{html.escape(typo(v["sommario"]), quote=False)}</p>
-        <div class="fm-meta"><p class="firma-art">{T["di"]} <a href="{T["home"]}" rel="author">Riccardo Benotti</a></p><time datetime="{v["pubblicato"]}">{_data(v["pubblicato"][:10], lang)}</time><span>{T["min"].format(minuti)}</span>{_condividi(SITE + path, v["titolo"], lang)}</div>
+        <div class="fm-meta"><p class="firma-art">{T["di"]} <a href="{T["home"]}" rel="author">Riccardo Benotti</a></p><time datetime="{v["pubblicato"]}">{_data_mese(v["pubblicato"][:10], lang)}</time><span>{T["min"].format(minuti)}</span>{_condividi(SITE + path, v["titolo"], lang)}</div>
       </header>
       <div class="fm-corpo">
 {corpo}      </div>{nota}
@@ -566,8 +566,10 @@ def _pagina_mese(lang, v, i, voci, puntate, alt_di, trad_di):
     if v.get('menzioni'):
         art["mentions"] = [{"@type": "Thing" if t == "Event" else t, "name": n, "sameAs": f'https://www.wikidata.org/wiki/{q}'} for n, q, t in v['menzioni']]
     extra = (f'<meta property="article:published_time" content="{v["pubblicato"]}">\n'
+             f'<meta property="article:modified_time" content="{v.get("modificato", v["pubblicato"])}">\n'
              f'<meta property="article:author" content="{SITE}/">\n<meta property="article:section" content="{T["serie"]}">\n'
              + (f'<meta property="og:image:width" content="{gw}">\n<meta property="og:image:height" content="{gh}">\n' if grande else '')
+             + (f'<meta property="og:image:alt" content="{html.escape(typo(v["didascalia"]))}">\n<meta name="twitter:image:alt" content="{html.escape(typo(v["didascalia"]))}">\n' if grande and v.get('didascalia') else '')
              + (f'<link rel="preload" as="image" imagesrcset="{srcset}" imagesizes="100vw">\n' if grande else '') + CSS_MESE)
     serie = {"@type": "CreativeWorkSeries", "@id": SITE + T['base'] + "#serie", "name": T['serie'], "url": SITE + T['base'],
              "inLanguage": lang, "author": {"@id": SITE + "/#riccardo-benotti"}, "about": leone}
