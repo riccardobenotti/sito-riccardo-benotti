@@ -1,12 +1,12 @@
 {
  "_nota": "Pagina «Leone XIV in numeri» (src/numeri.py). Ogni domenica: aggiornare «aggiornato» e «totali», mettere la settimana nuova in cima a «settimane». I cardinali e i giorni sono calcolati da soli (collegio.json, cardinali.json, data «aggiornato»). I totali vanno ricontrollati sul Bollettino e su vatican.va. In home ogni descrizione sta su una riga: massimo 46 caratteri, altrimenti la build si ferma. Se il titolo della pagina è più lungo, mettere la versione breve in «casa».",
- "aggiornato": "2026-12-26",
+ "aggiornato": "2026-12-27",
  "totali": {
   "viaggi": 6,
   "paesi": 12,
   "parrocchie": 10,
   "udienze": 67,
-  "angelus": 93,
+  "angelus": 94,
   "encicliche": 1,
   "esortazioni": 1,
   "santi": 9
@@ -14,7 +14,7 @@
  "settimane": [
   {
    "inizio": "2026-12-21",
-   "fine": "2026-12-26",
+   "fine": "2026-12-27",
    "numeri": [
     {
      "n": "5",
