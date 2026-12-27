@@ -1,0 +1,64 @@
+{
+  "descrizione": "Ogni domenica il giornalista Riccardo Benotti segue il filo che lega le parole e i gesti di papa Leone XIV ai fatti della settimana. Cinque minuti con la voce del Papa e dei protagonisti della cronaca. Testi e fonti su riccardobenotti.it.",
+  "aggiornamento": "2026-12-27T21:55:41+01:00",
+  "puntate": {
+    "la-nona-volta": {
+      "sommario": "Nel messaggio di Natale Leone XIV pronuncia undici volte la parola «buio». Per trovare l’Ucraina, Gaza e il Sudan basta una carta geografica. La nona volta il Papa parla di chi ha perso la gioia di vivere. Questa persona, dove la cerchiamo?",
+      "capitoli": [
+        [
+          0,
+          "Undici volte la parola «buio»"
+        ],
+        [
+          81.215,
+          "Kiev dopo la tregua"
+        ],
+        [
+          121.635,
+          "Chiedere la pace, volere la guerra"
+        ],
+        [
+          166.645,
+          "Il pianto di un neonato"
+        ],
+        [
+          210.742,
+          "Il bambino che si affida"
+        ],
+        [
+          279.295,
+          "La mappa di Kiev"
+        ]
+      ]
+    },
+    "quaranta-secondi": {
+      "sommario": "Almeno novanta messaggi d’odio all’ora. Sono quelli che riceveva la giornalista filippina Maria Ressa, premio Nobel per la pace. Quanto tempo resta a un uomo per dire di no quando una macchina ha già scelto un bersaglio? Il messaggio di Leone XIV per la pace, il naufragio di Lampedusa e la tregua di Natale in Ucraina.",
+      "capitoli": [
+        [
+          0,
+          "Maria Ressa e i messaggi d’odio"
+        ],
+        [
+          57.55,
+          "Il silenzio di Gesù"
+        ],
+        [
+          117.635,
+          "Chi sceglie il bersaglio?"
+        ],
+        [
+          153.56,
+          "Le due firme"
+        ],
+        [
+          192.55,
+          "Il naufragio di Lampedusa"
+        ],
+        [
+          242.64,
+          "La tregua di Natale"
+        ]
+      ]
+    }
+  }
+}

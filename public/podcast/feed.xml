@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0">
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:psc="http://podlove.org/simple-chapters">
  <channel>
   <title>Leone, il filo della settimana</title>
   <link>https://riccardobenotti.it/podcast/</link>
   <atom:link href="https://riccardobenotti.it/podcast/feed.xml" rel="self" type="application/rss+xml"/>
   <language>it</language>
   <copyright>© 2026 Riccardo Benotti</copyright>
-  <description>Ogni domenica, in cinque minuti, Riccardo Benotti segue il filo che lega le parole e i gesti di Leone XIV ai fatti della settimana.</description>
+  <description>Ogni domenica il giornalista Riccardo Benotti segue il filo che lega le parole e i gesti di papa Leone XIV ai fatti della settimana. Cinque minuti con la voce del Papa e dei protagonisti della cronaca. Testi e fonti su riccardobenotti.it.</description>
   <itunes:subtitle>Il podcast di Riccardo Benotti sulla settimana di papa Leone XIV</itunes:subtitle>
-  <itunes:summary>Ogni domenica, in cinque minuti, Riccardo Benotti segue il filo che lega le parole e i gesti di Leone XIV ai fatti della settimana.</itunes:summary>
+  <itunes:summary>Ogni domenica il giornalista Riccardo Benotti segue il filo che lega le parole e i gesti di papa Leone XIV ai fatti della settimana. Cinque minuti con la voce del Papa e dei protagonisti della cronaca. Testi e fonti su riccardobenotti.it.</itunes:summary>
   <itunes:author>Riccardo Benotti</itunes:author>
   <itunes:owner><itunes:name>Riccardo Benotti</itunes:name><itunes:email>info@riccardobenotti.it</itunes:email></itunes:owner>
   <itunes:image href="https://riccardobenotti.it/img/podcast/leone-filo-settimana-3000.jpg"/>
@@ -18,7 +18,7 @@
   <itunes:explicit>false</itunes:explicit>
   <itunes:type>episodic</itunes:type>
   <podcast:locked>yes</podcast:locked>
-  <lastBuildDate>Sun, 27 Dec 2026 17:10:00 +0100</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 21:55:41 +0100</lastBuildDate>
   <item>
    <title>La nona volta</title>
    <itunes:title>La nona volta</itunes:title>
@@ -27,8 +27,17 @@
    <link>https://riccardobenotti.it/podcast/la-nona-volta/</link>
    <guid isPermaLink="false">riccardobenotti.it/podcast/la-nona-volta</guid>
    <pubDate>Sun, 27 Dec 2026 17:10:00 +0100</pubDate>
-   <description>Nel messaggio di Natale Leone XIV pronuncia undici volte la parola buio. Per trovare l’Ucraina, Gaza e il Sudan basta una carta geografica. La nona volta il Papa parla di chi ha perso la gioia di vivere. Dalla tregua scaduta a Kiev al pianto di un neonato, dai bambini da proteggere a una mappa per trovare dove scaldarsi. Testo e voce: Riccardo Benotti. Inserti audio: Leone XIV, Vatican News e Vatican Media. Musica: Tema originale «Reportage». Effetti sonori: Al suono della messa di Natale si aggiungono rintocco, brusio, carta, clic, pioggia, acqua, sirena, vento e passi, ricreati in studio. Testo e fonti: https://riccardobenotti.it/podcast/la-nona-volta/</description>
-   <itunes:summary>Nel messaggio di Natale Leone XIV pronuncia undici volte la parola buio. Per trovare l’Ucraina, Gaza e il Sudan basta una carta geografica. La nona volta il Papa parla di chi ha perso la gioia di vivere. Dalla tregua scaduta a Kiev al pianto di un neonato, dai bambini da proteggere a una mappa per trovare dove scaldarsi.</itunes:summary>
+   <description>&lt;p&gt;Nel messaggio di Natale Leone XIV pronuncia undici volte la parola «buio». Per trovare l’Ucraina, Gaza e il Sudan basta una carta geografica. La nona volta il Papa parla di chi ha perso la gioia di vivere. Questa persona, dove la cerchiamo?&lt;/p&gt;&lt;p&gt;&lt;a href="https://riccardobenotti.it/podcast/la-nona-volta/"&gt;Testo e fonti della puntata&lt;/a&gt;&lt;br&gt;&lt;a href="https://riccardobenotti.it/filo/"&gt;Leone, il filo del giorno&lt;/a&gt; · &lt;a href="https://riccardobenotti.it/newsletter/"&gt;La lettera della domenica&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Testo e voce&lt;/b&gt; · Riccardo Benotti&lt;br&gt;&lt;b&gt;Inserti audio&lt;/b&gt; · Leone XIV, Vatican News e Vatican Media&lt;br&gt;&lt;b&gt;Musica originale&lt;/b&gt; · «Reportage»&lt;br&gt;&lt;b&gt;Effetti sonori&lt;/b&gt; · Al suono della messa di Natale si aggiungono rintocco, brusio, carta, clic, pioggia, acqua, sirena, vento e passi, ricreati in studio&lt;/p&gt;</description>
+   <itunes:summary>Nel messaggio di Natale Leone XIV pronuncia undici volte la parola «buio». Per trovare l’Ucraina, Gaza e il Sudan basta una carta geografica. La nona volta il Papa parla di chi ha perso la gioia di vivere. Questa persona, dove la cerchiamo?</itunes:summary>
+   <psc:chapters version="1.2">
+    <psc:chapter start="00:00:00.000" title="Undici volte la parola «buio»"/>
+    <psc:chapter start="00:01:21.215" title="Kiev dopo la tregua"/>
+    <psc:chapter start="00:02:01.635" title="Chiedere la pace, volere la guerra"/>
+    <psc:chapter start="00:02:46.645" title="Il pianto di un neonato"/>
+    <psc:chapter start="00:03:30.742" title="Il bambino che si affida"/>
+    <psc:chapter start="00:04:39.295" title="La mappa di Kiev"/>
+   </psc:chapters>
+   <podcast:transcript url="https://riccardobenotti.it/podcast/la-nona-volta/trascrizione.vtt" type="text/vtt" language="it" rel="captions"/>
    <enclosure url="https://riccardobenotti.it/audio/leone-02-la-nona-volta.mp3" length="11935234" type="audio/mpeg"/>
    <itunes:duration>343</itunes:duration>
    <itunes:image href="https://riccardobenotti.it/img/podcast/leone-02-la-nona-volta-3000.jpg"/>
@@ -42,8 +51,17 @@
    <link>https://riccardobenotti.it/podcast/quaranta-secondi/</link>
    <guid isPermaLink="false">riccardobenotti.it/podcast/quaranta-secondi</guid>
    <pubDate>Sun, 20 Dec 2026 21:50:00 +0100</pubDate>
-   <description>Novanta messaggi d’odio all’ora, uno ogni quaranta secondi. Dalla testimonianza di Maria Ressa al messaggio di Leone XIV per la pace, dal gesto di Gesù che si china a scrivere per terra ai morti di Cala Maluk e alla tregua di Natale tra Russia e Ucraina: il tempo che resta all’uomo per decidere. Testo e voce: Riccardo Benotti. Inserti audio: Maria Ressa e Leone XIV, Vatican Media. Musica: Tema originale «Reportage». Effetti sonori: Tastiera, clic, mare e sirena, ricreati in studio. Testo e fonti: https://riccardobenotti.it/podcast/quaranta-secondi/</description>
-   <itunes:summary>Novanta messaggi d’odio all’ora, uno ogni quaranta secondi. Dalla testimonianza di Maria Ressa al messaggio di Leone XIV per la pace, dal gesto di Gesù che si china a scrivere per terra ai morti di Cala Maluk e alla tregua di Natale tra Russia e Ucraina: il tempo che resta all’uomo per decidere.</itunes:summary>
+   <description>&lt;p&gt;Almeno novanta messaggi d’odio all’ora. Sono quelli che riceveva la giornalista filippina Maria Ressa, premio Nobel per la pace. Quanto tempo resta a un uomo per dire di no quando una macchina ha già scelto un bersaglio? Il messaggio di Leone XIV per la pace, il naufragio di Lampedusa e la tregua di Natale in Ucraina.&lt;/p&gt;&lt;p&gt;&lt;a href="https://riccardobenotti.it/podcast/quaranta-secondi/"&gt;Testo e fonti della puntata&lt;/a&gt;&lt;br&gt;&lt;a href="https://riccardobenotti.it/filo/"&gt;Leone, il filo del giorno&lt;/a&gt; · &lt;a href="https://riccardobenotti.it/newsletter/"&gt;La lettera della domenica&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Testo e voce&lt;/b&gt; · Riccardo Benotti&lt;br&gt;&lt;b&gt;Inserti audio&lt;/b&gt; · Maria Ressa e Leone XIV, Vatican Media&lt;br&gt;&lt;b&gt;Musica originale&lt;/b&gt; · «Reportage»&lt;br&gt;&lt;b&gt;Effetti sonori&lt;/b&gt; · Tastiera, clic, mare e sirena, ricreati in studio&lt;/p&gt;</description>
+   <itunes:summary>Almeno novanta messaggi d’odio all’ora. Sono quelli che riceveva la giornalista filippina Maria Ressa, premio Nobel per la pace. Quanto tempo resta a un uomo per dire di no quando una macchina ha già scelto un bersaglio? Il messaggio di Leone XIV per la pace, il naufragio di Lampedusa e la tregua di Natale in Ucraina.</itunes:summary>
+   <psc:chapters version="1.2">
+    <psc:chapter start="00:00:00.000" title="Maria Ressa e i messaggi d’odio"/>
+    <psc:chapter start="00:00:57.550" title="Il silenzio di Gesù"/>
+    <psc:chapter start="00:01:57.635" title="Chi sceglie il bersaglio?"/>
+    <psc:chapter start="00:02:33.560" title="Le due firme"/>
+    <psc:chapter start="00:03:12.550" title="Il naufragio di Lampedusa"/>
+    <psc:chapter start="00:04:02.640" title="La tregua di Natale"/>
+   </psc:chapters>
+   <podcast:transcript url="https://riccardobenotti.it/podcast/quaranta-secondi/trascrizione.vtt" type="text/vtt" language="it" rel="captions"/>
    <enclosure url="https://riccardobenotti.it/audio/leone-01-quaranta-secondi.mp3" length="11194281" type="audio/mpeg"/>
    <itunes:duration>318</itunes:duration>
    <itunes:image href="https://riccardobenotti.it/img/podcast/leone-01-quaranta-secondi-3000.jpg"/>

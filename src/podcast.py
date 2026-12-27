@@ -293,10 +293,49 @@ def podcast():
     # feed RSS con i tag di Apple Podcasts (validi anche per Spotify e le altre app)
     def x(t):
         return html.escape(t, quote=False)
+    # I metadati per le app restano separati dalle pagine del sito.
+    rss = json.loads((ROOT / 'data' / 'podcast_rss.json').read_text())
+    descrizione = rss.get('descrizione', s['descrizione'])
+    aggiornato = max(datetime.datetime.fromisoformat(d) for d in
+                     [eps[0]['pubblicato'], rss.get('aggiornamento', eps[0]['pubblicato'])])
     items = ''
     for ep in eps:
         dt = datetime.datetime.fromisoformat(ep['pubblicato'])
         u = SITE + _url_ep(ep)
+        meta = rss['puntate'].get(ep['slug'], {})
+        sommario = typo(meta.get('sommario', ep['sommario']))
+        note = (f'<p>{x(sommario)}</p>'
+                f'<p><a href="{u}">Testo e fonti della puntata</a><br>'
+                f'<a href="{SITE}/filo/">Leone, il filo del giorno</a> · '
+                f'<a href="{SITE}/newsletter/">La lettera della domenica</a></p>')
+        if isinstance(ep['crediti'], list):
+            righe = []
+            for chiave, valore in ep['crediti']:
+                if chiave == 'Musica' and valore == 'Tema originale «Reportage»':
+                    righe.append('<b>Musica originale</b> · «Reportage»')
+                else:
+                    righe.append(f'<b>{x(chiave)}</b> · {x(typo(valore))}')
+            note += '<p>' + '<br>'.join(righe) + '</p>'
+        else:
+            note += f'<p>{x(typo(_crediti_txt(ep)))}</p>'
+
+        # I tempi editoriali, ove disponibili, vengono dai capitoli dei master.
+        capitoli = meta.get('capitoli')
+        if capitoli is None:
+            capitoli = []
+            for blocco in ep['testo']:
+                if blocco[0] == 'h' and (not capitoli or blocco[2] - capitoli[-1][0] >= 30):
+                    capitoli.append((blocco[2], blocco[1]))
+        extra_rss = ''
+        if len(capitoli) >= 3 and capitoli[0][0] == 0:
+            extra_rss += '\n   <psc:chapters version="1.2">'
+            for t, nome in capitoli:
+                mm, ss = divmod(round(t * 1000), 60000)
+                inizio = f'{mm // 60:02}:{mm % 60:02}:{ss // 1000:02}.{ss % 1000:03}'
+                extra_rss += f'\n    <psc:chapter start="{inizio}" title="{html.escape(nome)}"/>'
+            extra_rss += '\n   </psc:chapters>'
+        if (PUB / 'podcast' / ep['slug'] / 'trascrizione.vtt').is_file():
+            extra_rss += f'\n   <podcast:transcript url="{u}trascrizione.vtt" type="text/vtt" language="it" rel="captions"/>'
         items += f'''
   <item>
    <title>{x(ep["titolo"])}</title>
@@ -306,24 +345,24 @@ def podcast():
    <link>{u}</link>
    <guid isPermaLink="false">riccardobenotti.it/podcast/{ep["slug"]}</guid>
    <pubDate>{email.utils.format_datetime(dt)}</pubDate>
-   <description>{x(typo(ep["sommario"]) + " " + typo(_crediti_txt(ep)) + " Testo e fonti: " + u)}</description>
-   <itunes:summary>{x(typo(ep["sommario"]))}</itunes:summary>
+   <description>{x(note)}</description>
+   <itunes:summary>{x(sommario)}</itunes:summary>{extra_rss}
    <enclosure url="{SITE}/audio/{ep["audio"]}" length="{ep["byte"]}" type="audio/mpeg"/>
    <itunes:duration>{ep["durata"]}</itunes:duration>
    <itunes:image href="{SITE}/img/podcast/{_cop_ep(s, ep)}-{ep.get("copertina_max", 3000)}.jpg"/>
    <itunes:explicit>false</itunes:explicit>
   </item>'''
     feed = f'''<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0">
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:psc="http://podlove.org/simple-chapters">
  <channel>
   <title>{x(s["titolo"])}</title>
   <link>{SITE}/podcast/</link>
   <atom:link href="{SITE}/podcast/feed.xml" rel="self" type="application/rss+xml"/>
   <language>it</language>
   <copyright>© {eps[0]["data"][:4]} Riccardo Benotti</copyright>
-  <description>{x(s["descrizione"])}</description>
+  <description>{x(descrizione)}</description>
   <itunes:subtitle>{x(s["sottotitolo"])}</itunes:subtitle>
-  <itunes:summary>{x(s["descrizione"])}</itunes:summary>
+  <itunes:summary>{x(descrizione)}</itunes:summary>
   <itunes:author>Riccardo Benotti</itunes:author>
   <itunes:owner><itunes:name>Riccardo Benotti</itunes:name><itunes:email>info@riccardobenotti.it</itunes:email></itunes:owner>
   <itunes:image href="{SITE}/img/podcast/{s["copertina"]}-3000.jpg"/>
@@ -333,7 +372,7 @@ def podcast():
   <itunes:explicit>false</itunes:explicit>
   <itunes:type>episodic</itunes:type>
   <podcast:locked>yes</podcast:locked>
-  <lastBuildDate>{email.utils.format_datetime(datetime.datetime.fromisoformat(eps[0]["pubblicato"]))}</lastBuildDate>{items}
+  <lastBuildDate>{email.utils.format_datetime(aggiornato)}</lastBuildDate>{items}
  </channel>
 </rss>
 '''
