@@ -58,7 +58,16 @@ CSS_SPOTIFY_LISTA = '''<style>
 '''
 
 
-def _spotify(meta, titolo, tipo):
+STATISTICHE_PODCAST = '<script>\n' + (SRC / 'podcast-statistiche.js').read_text() + '</script>'
+
+
+def _dati_podcast(ep):
+    numero = f"{int(ep['numero']):02d}" if ep else 'serie'
+    titolo = html.escape(ep['titolo'], quote=True) if ep else 'Serie'
+    return f'data-podcast="{numero}" data-puntata="{titolo}"'
+
+
+def _spotify(meta, titolo, tipo, ep=None):
     # L'ID di puntata viene assegnato dopo l'importazione. Mai mandare alla puntata sbagliata.
     ident = meta.get('spotify_id')
     if not ident:
@@ -66,14 +75,14 @@ def _spotify(meta, titolo, tipo):
     if not re.fullmatch(r'[A-Za-z0-9]{22}', ident):
         raise ValueError(f'ID Spotify non valido per {titolo}')
     return (f'<a class="pod-spotify" href="https://open.spotify.com/{tipo}/{ident}" '
-            f'aria-label="Ascolta su Spotify «{html.escape(titolo)}»">'
+            f'{_dati_podcast(ep)} aria-label="Ascolta su Spotify «{html.escape(titolo)}»">'
             '<img src="/img/podcast/spotify.svg" width="26" height="25" alt="">'
             'Ascolta su Spotify</a>')
 
 
 def _spotify_puntata(ep):
     meta = PODCAST_RSS['puntate'].get(ep['slug'], {})
-    return _spotify(meta, ep['titolo'], 'episode')
+    return _spotify(meta, ep['titolo'], 'episode', ep)
 
 
 def _durata_txt(s):
@@ -99,7 +108,7 @@ def _cop(serie, w, sizes, ep=None):
 
 
 def _player(ep, cls='pod-player', ident=''):
-    return (f'<audio class="{cls}"{ident} controls preload="none" src="/audio/{ep["audio"]}">'
+    return (f'<audio class="{cls}"{ident} controls preload="none" src="/audio/{ep["audio"]}" {_dati_podcast(ep)}>'
             f'<a href="/audio/{ep["audio"]}">Scarica l’audio della puntata (MP3)</a></audio>')
 
 
@@ -141,7 +150,7 @@ def _lettore(ep):
     capi = [b for b in ep['testo'] if b[0] == 'h']
     lista = ''.join(f'<li><button type="button" data-t="{t}"><span class="pod-cap-t">{_mmss(t)}</span> {html.escape(n)}</button></li>' for _, n, t in capi)
     return (f'<section class="pod-lettore" data-durata="{d}" aria-label="Ascolta la puntata">\n'
-            f'      <audio id="pod-audio" controls preload="metadata" src="/audio/{au}"><a href="/audio/{au}">Scarica l’audio della puntata (MP3)</a></audio>\n'
+            f'      <audio id="pod-audio" controls preload="metadata" src="/audio/{au}" {_dati_podcast(ep)}><a href="/audio/{au}">Scarica l’audio della puntata (MP3)</a></audio>\n'
             f'      <div class="pod-ui" hidden>\n'
             f'        <div class="pod-riga">\n'
             f'          <button class="pod-play" type="button" aria-label="Ascolta la puntata">'
@@ -156,7 +165,7 @@ def _lettore(ep):
             f'        <ol class="pod-cap" aria-label="Capitoli">{lista}</ol>\n'
             f'      </div>\n'
             f'      <p class="pod-scarica"><a href="/audio/{au}" download>Scarica l’MP3</a><a href="/podcast/feed.xml">Feed RSS del podcast</a></p>\n'
-            f'    </section>\n    {LETTORE_JS}')
+            f'    </section>\n    {LETTORE_JS}{STATISTICHE_PODCAST}')
 
 
 def _url_ep(ep):
@@ -184,7 +193,7 @@ def _mini(ep):
     """Lettore compatto: riquadro in home ed elenco delle puntate."""
     d = ep['durata']
     return (f'<div class="pod-mini" data-durata="{d}">'
-            f'<audio controls preload="none" src="/audio/{ep["audio"]}"><a href="/audio/{ep["audio"]}">Scarica l’audio della puntata (MP3)</a></audio>'
+            f'<audio controls preload="none" src="/audio/{ep["audio"]}" {_dati_podcast(ep)}><a href="/audio/{ep["audio"]}">Scarica l’audio della puntata (MP3)</a></audio>'
             f'<div class="pod-mini-ui" hidden>'
             f'<button class="pod-mini-play" type="button" aria-label="Ascolta la puntata">'
             f'<svg class="pod-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
@@ -210,7 +219,7 @@ def podcast_box_home():
             f'<p class="pod-home-info">Puntata {ep["numero"]}, <span>{data_it(ep["data"])}</span></p>'
             f'{_mini(ep)}{_spotify_puntata(ep)}'
             f'<p class="pod-home-link"><a href="{u}">Il testo e le fonti</a><a href="/podcast/">Tutte le puntate</a></p>'
-            f'</div></aside>{MINI_JS}\n    ')
+            f'</div></aside>{MINI_JS}{STATISTICHE_PODCAST}\n    ')
 
 
 def podcast():
@@ -348,7 +357,7 @@ def podcast():
       </div>
     </div>
     <ol class="pod-lista" reversed>{lista}
-    </ol>{MINI_JS}
+    </ol>{MINI_JS}{STATISTICHE_PODCAST}
     <section class="pod-leggi" aria-labelledby="pod-leggi-t">
       <h2 class="label" id="pod-leggi-t">Anche da leggere</h2>
       <ul>
