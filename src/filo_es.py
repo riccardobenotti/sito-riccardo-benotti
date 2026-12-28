@@ -57,7 +57,7 @@ def puntata_es(p, e):
     desc = typo(e['sintesi']) if e.get('sintesi') else plain[0]
     if e.get('descrizione_seo'):
         desc = e['descrizione_seo']
-    return {**p, 'titolo_html': html.escape(titolo_txt, quote=False), 'titolo_txt': titolo_txt, 'paras': paras_html,
+    return {**p, 'lingua': 'es', **({'alt': p['alt_es']} if p.get('alt_es') else {}), 'titolo_html': html.escape(titolo_txt, quote=False), 'titolo_txt': titolo_txt, 'paras': paras_html,
             'sommario': plain[0], 'descrizione': taglia(desc, 158), 'fonti': e['fonti'], 'sintesi': e.get('sintesi'), 'aggiornato': e.get('aggiornato'), 'modificato': e.get('modificato'), 'profili': e.get('profili'), 'parole_chiave': e.get('parole_chiave'),
             'nota': e.get('nota', ''), 'seo': e.get('seo'), 'url_it': p['url'], 'url': f'/es/filo/{p["slug"]}/',
             'parole': len(re.sub(r'<[^>]+>', ' ', ' '.join(paras_html)).split())}
@@ -229,8 +229,8 @@ def filo_es(puntate_it, ES, EN):
         fig, grande, gw, gh, w, h, alt_img = '', None, None, None, None, None, ''
         if p.get('foto'):
             w, h = Image.open(PUB / 'img' / 'filo' / p['foto']).size
-            alt_img = html.escape(('Foto de la entrega del ' + data_es(p['data']) + ': ' + p['titolo_txt'])[:180])
-            cap = f'<figcaption>Foto {html.escape(p["credito"])}</figcaption>' if p.get('credito') else ''
+            alt_img = html.escape(p.get('alt_es') or ('Foto de la entrega del ' + data_es(p['data']) + ': ' + p['titolo_txt'])[:180])
+            cap = f'<figcaption>{credito_foto(p, "es")}</figcaption>' if p.get('credito') else ''
             g = p['foto'].rsplit('.', 1)[0] + '-1200.webp'
             if (PUB / 'img' / 'filo' / g).exists():
                 grande = g
@@ -283,9 +283,7 @@ def filo_es(puntate_it, ES, EN):
         if p.get('foto'):
             art["thumbnailUrl"] = SITE + '/img/filo/' + p['foto']
             art["image"] = {"@type": "ImageObject", "url": SITE + '/img/filo/' + (grande or p['foto']), "width": gw or w, "height": gh or h,
-                            **({"creditText": p['credito'], "copyrightNotice": "© " + p['credito'],
-                                "creator": {"@type": "Organization", "name": p['credito']},
-                                "license": SITE + "/crediti/", "acquireLicensePage": SITE + "/crediti/"} if p.get('credito') else {})}
+                            **credito_ld(p, 'es')}
         else:
             art["image"] = SITE + '/img/og-2.jpg'
         extra = (f'<meta property="article:published_time" content="{p["pubblicato"]}">\n'

@@ -139,8 +139,25 @@ def fonti_html(p):
     return f'<div class="fonti"><span class="label">Fonti</span><ul>{li}</ul></div>'
 
 
+def credito_foto(p, lang='it'):
+    """Riga del credito sotto la foto. Con «credito_ia» (immagini rielaborate con l'IA: testo per lingua) la dicitura è intera e non si premette «Foto»."""
+    if p.get('credito_ia'):
+        return html.escape(p['credito_ia'][lang])
+    return {'it': 'Foto', 'en': 'Photo', 'es': 'Foto'}[lang] + ' ' + html.escape(p['credito'])
+
+
+def credito_ld(p, lang='it'):
+    """Credito nei dati strutturati. Le immagini rielaborate con l'IA sono dichiarate come tali e senza licenza del sito."""
+    if p.get('credito_ia'):
+        return {"creditText": p['credito_ia'][lang], "digitalSourceType": "https://schema.org/CompositeWithTrainedAlgorithmicMediaDigitalSource"}
+    if not p.get('credito'):
+        return {}
+    return {"creditText": p['credito'], "copyrightNotice": "© " + p['credito'], "creator": {"@type": "Organization", "name": p['credito']},
+            "license": SITE + "/crediti/", "acquireLicensePage": SITE + "/crediti/"}
+
+
 def meta_html(p):
-    foto = f'<span>Foto {html.escape(p["credito"])}</span>' if p.get('credito') else ''
+    foto = f'<span>{credito_foto(p)}</span>' if p.get('credito') else ''
     return f'<div class="meta">{foto}<a href="{p["linkedin"]}">Leggi su LinkedIn</a></div>'
 
 
@@ -171,7 +188,9 @@ def figura(p, cls='foto', lazy=True, grande=False):
             gw = Image.open(PUB / 'img' / 'filo' / g).size[0]
             srcset = f' srcset="/img/filo/{p["foto"]} {w}w, /img/filo/{g} {gw}w" sizes="(max-width: 760px) 100vw, 40rem"'
     return (f'<figure class="{cls}"><img src="/img/filo/{p["foto"]}"{srcset} width="{w}" height="{h}" alt="{alt}"'
-            + fuoco(p) + (' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"') + '></figure>')
+            + fuoco(p) + (' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"') + '>'
+            # immagini rielaborate con l'IA: la dicitura si vede anche in home, non solo nella pagina della puntata
+            + (f'<figcaption class="cr-ia">{credito_foto(p, p.get("lingua", "it"))}</figcaption>' if grande and p.get('credito_ia') else '') + '</figure>')
 
 
 def apertura_html(p, data_fmt, leggi, sint_vuota, figura_html):

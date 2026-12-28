@@ -1272,3 +1272,8 @@ details.altri-card summary { cursor: pointer; font-weight: 600; padding: 0.7rem 
   .filo-altra .filo-tit-link { white-space: nowrap; }
   .filo-altra .filo-title::after { min-width: 0; }
 }
+
+/* Home, puntata del giorno: dicitura sotto le immagini rielaborate con l'IA */
+.apertura .foto:has(> .cr-ia) { display: flex; flex-direction: column; }
+.apertura .foto:has(> .cr-ia) img { flex: 1 1 auto; height: auto; min-height: 0; }
+.apertura .cr-ia { margin-top: 0.45rem; font-size: 0.82rem; line-height: 1.35; color: var(--ink-soft); }

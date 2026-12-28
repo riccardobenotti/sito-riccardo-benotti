@@ -255,8 +255,8 @@ def archivio(puntate):
         if p.get('foto'):
             from PIL import Image
             w, h = Image.open(PUB / 'img' / 'filo' / p['foto']).size
-            alt = html.escape(('Foto della puntata del ' + data_it(p['data']) + ': ' + p['titolo_txt'])[:180])
-            cap = f'<figcaption>Foto {html.escape(p["credito"])}</figcaption>' if p.get('credito') else ''
+            alt = html.escape(p.get('alt') or ('Foto della puntata del ' + data_it(p['data']) + ': ' + p['titolo_txt'])[:180])
+            cap = f'<figcaption>{credito_foto(p)}</figcaption>' if p.get('credito') else ''
             # versione grande (1200 px) per Google Discover, anteprime social e schermi ad alta densità
             grande = p['foto'].rsplit('.', 1)[0] + '-1200.webp'
             gw = gh = None
@@ -313,9 +313,7 @@ def archivio(puntate):
             art["thumbnailUrl"] = SITE + '/img/filo/' + p['foto']
             art["image"] = {"@type": "ImageObject", "url": SITE + '/img/filo/' + (grande or p['foto']), "width": gw or w, "height": gh or h,
                             # licenza e dati di credito solo se l'autore è noto: senza credito non si dichiara nulla
-                            **({"creditText": p['credito'], "copyrightNotice": "© " + p['credito'],
-                                "creator": {"@type": "Organization", "name": p['credito']},
-                                "license": SITE + "/crediti/", "acquireLicensePage": SITE + "/crediti/"} if p.get('credito') else {})}
+                            **credito_ld(p)}
         else:  # puntata senza foto: l'immagine del sito, perché ai motori serva comunque un'immagine dell'articolo
             art["image"] = SITE + '/img/og-2.jpg'
         extra = (f'<meta property="article:published_time" content="{p["pubblicato"]}">\n'

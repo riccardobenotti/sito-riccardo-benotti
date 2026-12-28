@@ -41,7 +41,7 @@ def puntata_en(p, e):
         if len(desc) >= 140:
             break
         desc += ' ' + altro
-    return {**p, 'titolo_html': html.escape(titolo_txt, quote=False), 'titolo_txt': titolo_txt, 'paras': paras_html,
+    return {**p, 'lingua': 'en', **({'alt': p['alt_en']} if p.get('alt_en') else {}), 'titolo_html': html.escape(titolo_txt, quote=False), 'titolo_txt': titolo_txt, 'paras': paras_html,
             'sommario': plain[0], 'descrizione': taglia(desc, 158), 'fonti': e['fonti'], 'sintesi': e.get('sintesi'), 'aggiornato': e.get('aggiornato'), 'modificato': e.get('modificato'), 'profili': e.get('profili'), 'parole_chiave': e.get('parole_chiave'),
             'nota': e.get('nota', ''), 'seo': e.get('seo'), 'url_it': p['url'], 'url': f'/en/filo/{p["slug"]}/',
             'parole': len(re.sub(r'<[^>]+>', ' ', ' '.join(paras_html)).split())}
@@ -211,8 +211,8 @@ def filo_en(puntate_it, EN):
         fig, grande, gw, gh, w, h, alt_img = '', None, None, None, None, None, ''
         if p.get('foto'):
             w, h = Image.open(PUB / 'img' / 'filo' / p['foto']).size
-            alt_img = html.escape(('Photo of the instalment of ' + data_en(p['data']) + ': ' + p['titolo_txt'])[:180])
-            cap = f'<figcaption>Photo {html.escape(p["credito"])}</figcaption>' if p.get('credito') else ''
+            alt_img = html.escape(p.get('alt_en') or ('Photo of the instalment of ' + data_en(p['data']) + ': ' + p['titolo_txt'])[:180])
+            cap = f'<figcaption>{credito_foto(p, "en")}</figcaption>' if p.get('credito') else ''
             g = p['foto'].rsplit('.', 1)[0] + '-1200.webp'
             if (PUB / 'img' / 'filo' / g).exists():
                 grande = g
@@ -265,9 +265,7 @@ def filo_en(puntate_it, EN):
         if p.get('foto'):
             art["thumbnailUrl"] = SITE + '/img/filo/' + p['foto']
             art["image"] = {"@type": "ImageObject", "url": SITE + '/img/filo/' + (grande or p['foto']), "width": gw or w, "height": gh or h,
-                            **({"creditText": p['credito'], "copyrightNotice": "© " + p['credito'],
-                                "creator": {"@type": "Organization", "name": p['credito']},
-                                "license": SITE + "/crediti/", "acquireLicensePage": SITE + "/crediti/"} if p.get('credito') else {})}
+                            **credito_ld(p, 'en')}
         else:  # puntata senza foto: l'immagine del sito, perché ai motori serva comunque un'immagine dell'articolo
             art["image"] = SITE + '/img/og-2.jpg'
         extra = (f'<meta property="article:published_time" content="{p["pubblicato"]}">\n'
@@ -311,7 +309,7 @@ def filo_en(puntate_it, EN):
 
 
 def _meta_en(p):
-    foto = f'<span>Photo {html.escape(p["credito"])}</span>' if p.get('credito') else ''
+    foto = f'<span>{credito_foto(p, "en")}</span>' if p.get('credito') else ''
     return (f'<div class="meta">{foto}<a href="{p["url_it"]}" hreflang="it" lang="it">Read the Italian original</a>'
             f'<a href="{p["linkedin"]}">The Italian post on LinkedIn</a></div>')
 
