@@ -378,8 +378,8 @@ def _nl_servizio(path, h1, contenuto, conferma=False):
     if conferma:
         modello, script_conferma = _nl_prova('cancellazione' if '/cancellazione/' in path else 'iscrizione')
         contenuto += modello
-        pag, n = re.subn(r'<script defer src="https://(?:static\.cloudflareinsights\.com|cloud\.umami\.is)/[^>]*></script>\n?', '', pag)
-        assert n == 2, 'statistiche ancora presenti nella pagina di conferma'
+        pag, n = re.subn(r'<script defer src="(?:https://(?:static\.cloudflareinsights\.com|cloud\.umami\.is)/|/statistiche\.js)[^>]*></script>\n?', '', pag)
+        assert n == 3, 'statistiche ancora presenti nella pagina di conferma'
         pag = pag.replace('<meta name="robots"', '<meta name="referrer" content="no-referrer">\n<meta name="robots"', 1)
     write(path, pag + nav('it', False, '/en/') + f'<div class="wrap"><main id="contenuto" class="pagina pagina-nl"><span class="label gold"><a href="/newsletter/">Newsletter</a></span>\n    <h1>{h1}</h1>\n    {contenuto}</main></div>\n'
           + footer('it') + (script_conferma if conferma else NL_JS if 'class="nl-form"' in contenuto else NL_JS_COPIA if 'class="nl-copia"' in contenuto else '') + '</body>\n</html>\n')
