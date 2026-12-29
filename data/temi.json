@@ -417,7 +417,7 @@
   "slug": "famiglia",
   "nome": "Famiglia",
   "tipo": "tema",
-  "rx": "\\bfamigli[ae]\\b(?! umana)|situazioni familiari",
+  "rx": "\\bfamigli[ae]\\b(?! (?:umana|pontificia))|situazioni familiari",
   "qid": "Q8436",
   "slug_en": "family",
   "nome_en": "Family"
