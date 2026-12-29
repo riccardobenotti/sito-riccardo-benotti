@@ -444,7 +444,7 @@
   "slug": "lavoro",
   "nome": "Lavoro",
   "tipo": "tema",
-  "rx": "(?<!suo )\\blavoro\\b(?! sul)|\\blavorator|disoccupa|sindacat",
+  "rx": "(?<!suo )\\blavoro\\b(?! sul| in ambito canonico)|\\blavorator|disoccupa|sindacat",
   "qid": "Q192581",
   "slug_en": "work",
   "nome_en": "Work"
