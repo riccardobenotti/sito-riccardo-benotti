@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cloud.umami.is 'sha256-g6lyS2F/Iy3FZ2HjhGoNe6nuOU8gjbjZlMfrHeE9JzI=' 'sha256-oGAX5yXsijsYUTiUN0ezpR7bT7aoG7f7N2Hle9ZW4Xo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cloud.umami.is 'sha256-MhUxKjiHJWPMpbyJ0JFXpFG6inVlQJHkIKarhpsdkwE=' 'sha256-g6lyS2F/Iy3FZ2HjhGoNe6nuOU8gjbjZlMfrHeE9JzI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is https://filo-newsletter.riccardobenotti.workers.dev; manifest-src 'self'; base-uri 'self'; form-action https://filo-newsletter.riccardobenotti.workers.dev https://riccardobenotti.it; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="msvalidate.01" content="30EC3B24ACA589BA91D97B8485001137">
 <title>Newsletter su papa Leone XIV: Leone, il filo della settimana</title>
@@ -123,7 +123,8 @@
       <p class="nl-sotto"><span>La lettera della domenica</span><span>Newsletter gratuita</span></p>
     </header>
     <p class="intro">La domenica ti scrivo. È una lettera su papa Leone XIV, su quello che ha detto in settimana e su quello che, scrivendone ogni giorno, mi era passato davanti troppo in fretta.</p>
-    <div class="nl-box nl-solo" id="iscrizione"><div id="via-mail"><div class="nl-azione"><a class="nl-btn" href="mailto:filo-subscribe@riccardobenotti.it">Iscriviti con una mail</a><ol class="nl-passi"><li>Invia il messaggio, anche vuoto, dall’indirizzo a cui vuoi ricevere la lettera.</li><li>Rispondi alla mail di conferma per completare l’iscrizione.</li></ol><p class="nl-nota">Il pulsante non apre la posta? Scrivi a <a class="nl-ind" style="display:inline;white-space:normal;overflow-wrap:anywhere" href="mailto:filo-subscribe@riccardobenotti.it">filo-subscribe@riccardobenotti.it</a> <button class="nl-copia" type="button" data-testo="filo-subscribe@riccardobenotti.it" aria-live="polite" hidden>Copia l’indirizzo</button></p></div></div></div>
+    <div class="nl-box nl-solo" id="iscrizione"><div class="nl-modulo"><form class="nl-form" action="https://filo-newsletter.riccardobenotti.workers.dev/iscrizione" method="post" data-tipo="iscrizione" hidden><label for="nl-email">Il tuo indirizzo email</label><div class="nl-riga"><input id="nl-email" name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="nl-errore nl-come"><button class="nl-btn" type="submit" style="max-width:100%;overflow-wrap:anywhere">Iscrivimi</button></div><p class="nl-errore" id="nl-errore" role="alert" aria-live="assertive"></p><div class="nl-vuoto" aria-hidden="true"><label for="nl-sito">Lascia vuoto questo campo</label><input id="nl-sito" name="sito" type="text" tabindex="-1" autocomplete="off"></div><p class="nl-prima" id="nl-come">Ti mando un codice via mail. Inseriscilo qui per confermare l’iscrizione.</p><p class="nl-nota">La lettera è gratuita. Puoi <a href="/newsletter/cancellazione/">cancellarti</a> in ogni momento. <a href="/crediti/#newsletter">Informativa sulla privacy</a></p></form><div class="nl-esito-t" hidden><div id="nl-codice"><label for="nl-pin" style="display:block;font-weight:700;margin-bottom:.4rem">Codice di 8 cifre</label><div class="nl-riga" style="flex-wrap:wrap"><input id="nl-pin" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" enterkeyhint="done" spellcheck="false" aria-describedby="nl-guida nl-avviso" style="min-width:min(9em,100%);max-width:100%"><button class="nl-btn" type="button" id="nl-confermo" style="max-width:100%;overflow-wrap:anywhere">Confermo l’iscrizione</button></div><p id="nl-guida" style="margin:.7rem 0 0;line-height:1.5">Lascia aperta questa pagina. Copia qui il codice dalla mail entro 15 minuti. Se non trovi la mail, controlla anche lo spam.</p></div></div><div class="nl-esito"><p id="nl-avviso" role="status" aria-live="polite" tabindex="-1"></p><button class="nl-ancora" type="button" id="nl-verifica" hidden>Controlla l’esito</button><button class="nl-ancora" type="button" id="nl-riparti" hidden>Richiedi un altro codice</button></div><p class="nl-nota" id="nl-alternativa" style="margin:.6rem 0 0"><a href="/newsletter/#via-mail">Iscriviti via mail</a></p></div></div>
+    <p class="nl-altra" id="via-mail">Il modulo non funziona? Puoi iscriverti via mail. Scrivi a <a class="nl-ind" style="display:inline;white-space:normal;overflow-wrap:anywhere" href="mailto:filo-subscribe@riccardobenotti.it">filo-subscribe@riccardobenotti.it</a> dall’indirizzo a cui vuoi ricevere la lettera. Puoi lasciare il messaggio vuoto. Rispondi poi alla mail di conferma.</p>
     <section><h2>Che cosa trovi</h2>
     <dl class="nl-voci"><div><dt>La lettera</dt><dd>Un momento della settimana del Papa, letto con calma. Alla fine c’è una domanda, e chi vuole risponde.</dd></div><div><dt>Il podcast</dt><dd>La puntata della settimana, da ascoltare o da leggere.</dd></div><div><dt>Da segnare</dt><dd>Gli appuntamenti del Papa nei giorni che arrivano.</dd></div><div><dt>Da rileggere</dt><dd>Una foto e le puntate del Filo del giorno che meritano una seconda lettura.</dd></div></dl></section>
     <section class="nl-firma"><h2>Il tuo indirizzo</h2>
@@ -131,7 +132,121 @@
     <p class="nl-riccardo"><img src="/img/ritratto-2026b-180.webp" width="180" height="180" alt=""><span>Riccardo</span></p></section>
   </main>
 </div>
-<script>(function(){var b=document.querySelector('.nl-copia');if(!b||!navigator.clipboard)return;b.hidden=false;var t=b.textContent,z;b.addEventListener('click',function(){navigator.clipboard.writeText(b.dataset.testo).then(function(){b.textContent='Copiato';clearTimeout(z);z=setTimeout(function(){b.textContent=t;},2500);},function(){b.textContent='Seleziona e copia l’indirizzo';});});})();</script>
+<script>(function(){
+var f=document.querySelector('.nl-form');
+if(!f||!window.fetch)return;
+var tipo=f.dataset.tipo,base=f.action.slice(0,-tipo.length),m=f.email,b=f.querySelector('button'),label=b.textContent;
+var r=f.parentNode.querySelector('.nl-esito-t'),prefisso='',codice='',invio=false,n=0,giro=0,z;
+function el(id){return document.getElementById('nl-'+id);}
+var riga=el('codice'),pin=el('pin'),ok=el('confermo'),alt=el('alternativa'),avviso=el('avviso'),riparti=el('riparti'),verifica=el('verifica'),e=el('errore');
+f.noValidate=true;
+function post(url,body,stato){
+  var controller=window.AbortController?new window.AbortController():null, timer;
+  var opt={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'strict-origin'};
+  if(controller)opt.signal=controller.signal;
+  var scadenza=new Promise(function(_,fail){
+    timer=setTimeout(function(){fail({timeout:true});if(controller)controller.abort();},20000);
+  });
+  var risposta=fetch(url,opt).then(function(r){
+    if(!stato)return r.status;
+    if(r.status!==200)throw {risposta:r.status};
+    return r.json();
+  });
+  return Promise.race([risposta,scadenza]).then(function(d){clearTimeout(timer);return d;},function(x){clearTimeout(timer);throw x;});
+}
+function blocca(v){
+  invio=v;m.readOnly=v;pin.readOnly=v;
+  b.disabled=ok.disabled=riparti.disabled=verifica.disabled=v;
+  b.textContent=v&&!f.hidden?'Invio in corso…':label;
+}
+function pronto(){
+  clearTimeout(z);giro++;n=0;prefisso=codice=pin.value='';
+  r.hidden=riparti.hidden=verifica.hidden=true;f.hidden=alt.hidden=riga.hidden=false;
+  avviso.textContent=e.textContent='';pin.removeAttribute('aria-invalid');m.removeAttribute('aria-invalid');blocca(false);
+}
+function esito(t){avviso.textContent=t;avviso.focus();}
+function fermo(t){
+  blocca(false);verifica.hidden=!codice;esito(t);
+}
+function limite(){
+  return 'Ci sono stati troppi tentativi. Riprova più tardi o usa la procedura via mail.';
+}
+function leggi(d){
+  var s=d&&d.stato;
+  if(s==='in_corso'){
+    if(n>=30)return fermo('La verifica richiede più tempo. Puoi controllare qui tra poco.');
+    avviso.textContent='Sto verificando la richiesta…';
+    z=setTimeout(controlla,n++<10?2000:5000);
+  }else if(s==='fatto'){
+    prefisso=codice='';alt.hidden=true;
+    esito(tipo==='iscrizione'?'Iscrizione confermata. Ci leggiamo domenica.':'Cancellazione confermata. Non riceverai più la lettera.');
+  }else if(s==='scaduto'||s==='valido'){
+    codice='';blocca(false);riga.hidden=riparti.hidden=false;
+    if(s==='scaduto')pin.setAttribute('aria-invalid','true');
+    avviso.textContent=s==='scaduto'?'Codice non valido o scaduto. Controlla le 8 cifre o chiedi un nuovo codice.':'La richiesta non è ancora confermata. Inserisci di nuovo il codice e conferma.';
+    pin.focus();
+  }else if(s==='errore'){
+    prefisso=codice='';fermo('Non ho potuto completare la richiesta. Usa la procedura via mail.');
+  }else fermo('Non riesco a verificare la richiesta. Controlla l’esito tra poco.');
+}
+function chiedi(percorso){
+  var g=giro;
+  post(base+percorso,{tipo:tipo,codice:codice},true).then(function(d){
+    if(g===giro)leggi(d);
+  },function(x){
+    if(g!==giro)return;
+    if(percorso==='conferma'&&!(x&&x.risposta))z=setTimeout(controlla,2000);
+    else fermo(x&&x.risposta===429?limite():'Non riesco a verificare la richiesta. Controlla l’esito o usa la procedura via mail.');
+  });
+}
+function controlla(){
+  if(!codice)return;
+  blocca(true);verifica.hidden=true;avviso.textContent='Sto verificando la richiesta…';chiedi('stato');
+}
+function err(t,campo){
+  e.textContent=t;
+  if(campo){m.setAttribute('aria-invalid','true');m.focus();}else m.removeAttribute('aria-invalid');
+}
+m.addEventListener('input',function(){err('');});
+f.addEventListener('submit',function(v){
+  v.preventDefault();
+  if(invio||f.hidden)return;
+  var a=m.value.trim(),g=giro;
+  if(!a)return err('Scrivi il tuo indirizzo email.',true);
+  if(!/^[^\s@]+@[^\s@]+$/.test(a))return err('Controlla l’indirizzo email. Sembra incompleto.',true);
+  err('');blocca(true);
+  function errore(x){
+    if(g!==giro)return;
+    blocca(false);
+    var s=x&&x.risposta;
+    if(s===400)return err('Controlla l’indirizzo email o usa la procedura via mail.',true);
+    err(s===429?limite():'Non ho potuto verificare l’invio del codice. Puoi usare la procedura via mail.');
+  }
+  post(base+'codice/'+tipo,{email:a,sito:f.sito.value},true).then(function(d){
+    if(g!==giro)return;
+    if(!d||typeof d.stato!=='string'||!/^[A-Za-z0-9_-]{35}$/.test(d.stato))return errore();
+    prefisso=d.stato;blocca(false);m.value='';f.hidden=true;r.hidden=riparti.hidden=false;pin.focus();
+  },errore);
+});
+pin.addEventListener('input',function(){
+  pin.value=pin.value.replace(/[\s-]/g,'');pin.removeAttribute('aria-invalid');avviso.textContent='';
+});
+pin.addEventListener('keydown',function(v){
+  if(v.key==='Enter'&&!v.repeat&&!v.isComposing){v.preventDefault();ok.click();}
+});
+ok.addEventListener('click',function(){
+  if(invio||r.hidden||riga.hidden||!prefisso)return;
+  if(!/^[0-9]{8}$/.test(pin.value)){
+    pin.setAttribute('aria-invalid','true');avviso.textContent='Inserisci le 8 cifre del codice ricevuto via mail.';pin.focus();return;
+  }
+  codice=prefisso+pin.value;pin.value='';n=0;blocca(true);riga.hidden=riparti.hidden=true;
+  esito('Sto verificando la richiesta…');chiedi('conferma');
+});
+riparti.addEventListener('click',function(){if(!invio){pronto();m.focus();}});
+verifica.addEventListener('click',function(){if(!invio){n=0;controlla();}});
+window.addEventListener('pagehide',pronto);
+pronto();
+})();</script>
 <footer>
   <div class="wrap">
     <div>

@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cloud.umami.is 'sha256-g6lyS2F/Iy3FZ2HjhGoNe6nuOU8gjbjZlMfrHeE9JzI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cloud.umami.is 'sha256-MhUxKjiHJWPMpbyJ0JFXpFG6inVlQJHkIKarhpsdkwE=' 'sha256-g6lyS2F/Iy3FZ2HjhGoNe6nuOU8gjbjZlMfrHeE9JzI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is https://filo-newsletter.riccardobenotti.workers.dev; manifest-src 'self'; base-uri 'self'; form-action https://filo-newsletter.riccardobenotti.workers.dev https://riccardobenotti.it; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="msvalidate.01" content="30EC3B24ACA589BA91D97B8485001137">
 <title>Cancella l’iscrizione | Riccardo Benotti</title>
@@ -66,6 +66,8 @@
     <p class="intro" id="via-mail">Il pulsante apre un messaggio già pronto. Controlla che il mittente sia l’indirizzo a cui ricevi la lettera e premi <strong>Invia</strong>. Non serve un’altra conferma.</p>
     <p class="nl-azioni"><a class="nl-btn nl-uscita" href="mailto:newsletter@riccardobenotti.it?subject=Cancellami%20dal%20Filo&amp;body=Chiedo%20di%20non%20ricevere%20pi%C3%B9%20la%20newsletter.">Cancellami via email</a></p>
     <p class="nl-altra">Se la posta non si apre, rispondi alla lettera con «Cancellami» oppure scrivi a <span style="overflow-wrap:anywhere">newsletter@riccardobenotti.it</span>.</p>
+    <details class="nu-d" style="margin-top:1.6rem"><summary>In alternativa, usa il modulo con conferma via email</summary>
+    <div class="nl-box nl-solo" id="cancellazione"><div class="nl-modulo"><form class="nl-form" action="https://filo-newsletter.riccardobenotti.workers.dev/cancellazione" method="post" data-tipo="cancellazione" hidden><label for="nl-email">Il tuo indirizzo email</label><div class="nl-riga"><input id="nl-email" name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="nl-errore nl-come"><button class="nl-btn" type="submit" style="max-width:100%;overflow-wrap:anywhere">Chiedi la cancellazione</button></div><p class="nl-errore" id="nl-errore" role="alert" aria-live="assertive"></p><div class="nl-vuoto" aria-hidden="true"><label for="nl-sito">Lascia vuoto questo campo</label><input id="nl-sito" name="sito" type="text" tabindex="-1" autocomplete="off"></div><p class="nl-prima" id="nl-come">Ti mando un codice via mail. Inseriscilo qui per confermare la cancellazione.</p><p class="nl-nota"><a href="/crediti/#newsletter">Informativa sulla privacy</a></p></form><div class="nl-esito-t" hidden><div id="nl-codice"><label for="nl-pin" style="display:block;font-weight:700;margin-bottom:.4rem">Codice di 8 cifre</label><div class="nl-riga" style="flex-wrap:wrap"><input id="nl-pin" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" enterkeyhint="done" spellcheck="false" aria-describedby="nl-guida nl-avviso" style="min-width:min(9em,100%);max-width:100%"><button class="nl-btn" type="button" id="nl-confermo" style="max-width:100%;overflow-wrap:anywhere">Confermo la cancellazione</button></div><p id="nl-guida" style="margin:.7rem 0 0;line-height:1.5">Lascia aperta questa pagina. Copia qui il codice dalla mail entro 15 minuti. Se non trovi la mail, controlla anche lo spam.</p></div></div><div class="nl-esito"><p id="nl-avviso" role="status" aria-live="polite" tabindex="-1"></p><button class="nl-ancora" type="button" id="nl-verifica" hidden>Controlla l’esito</button><button class="nl-ancora" type="button" id="nl-riparti" hidden>Richiedi un altro codice</button></div><p class="nl-nota" id="nl-alternativa" style="margin:.6rem 0 0"><a href="/newsletter/cancellazione/#via-mail">Cancellati via mail</a></p></div></div></details>
     <p class="nl-altra"><a href="/crediti/#newsletter">Informativa sulla privacy</a></p></main></div>
 <footer>
   <div class="wrap">
@@ -91,5 +93,120 @@
     </div>
   </div>
 </footer>
+<script>(function(){
+var f=document.querySelector('.nl-form');
+if(!f||!window.fetch)return;
+var tipo=f.dataset.tipo,base=f.action.slice(0,-tipo.length),m=f.email,b=f.querySelector('button'),label=b.textContent;
+var r=f.parentNode.querySelector('.nl-esito-t'),prefisso='',codice='',invio=false,n=0,giro=0,z;
+function el(id){return document.getElementById('nl-'+id);}
+var riga=el('codice'),pin=el('pin'),ok=el('confermo'),alt=el('alternativa'),avviso=el('avviso'),riparti=el('riparti'),verifica=el('verifica'),e=el('errore');
+f.noValidate=true;
+function post(url,body,stato){
+  var controller=window.AbortController?new window.AbortController():null, timer;
+  var opt={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'strict-origin'};
+  if(controller)opt.signal=controller.signal;
+  var scadenza=new Promise(function(_,fail){
+    timer=setTimeout(function(){fail({timeout:true});if(controller)controller.abort();},20000);
+  });
+  var risposta=fetch(url,opt).then(function(r){
+    if(!stato)return r.status;
+    if(r.status!==200)throw {risposta:r.status};
+    return r.json();
+  });
+  return Promise.race([risposta,scadenza]).then(function(d){clearTimeout(timer);return d;},function(x){clearTimeout(timer);throw x;});
+}
+function blocca(v){
+  invio=v;m.readOnly=v;pin.readOnly=v;
+  b.disabled=ok.disabled=riparti.disabled=verifica.disabled=v;
+  b.textContent=v&&!f.hidden?'Invio in corso…':label;
+}
+function pronto(){
+  clearTimeout(z);giro++;n=0;prefisso=codice=pin.value='';
+  r.hidden=riparti.hidden=verifica.hidden=true;f.hidden=alt.hidden=riga.hidden=false;
+  avviso.textContent=e.textContent='';pin.removeAttribute('aria-invalid');m.removeAttribute('aria-invalid');blocca(false);
+}
+function esito(t){avviso.textContent=t;avviso.focus();}
+function fermo(t){
+  blocca(false);verifica.hidden=!codice;esito(t);
+}
+function limite(){
+  return 'Ci sono stati troppi tentativi. Riprova più tardi o usa la procedura via mail.';
+}
+function leggi(d){
+  var s=d&&d.stato;
+  if(s==='in_corso'){
+    if(n>=30)return fermo('La verifica richiede più tempo. Puoi controllare qui tra poco.');
+    avviso.textContent='Sto verificando la richiesta…';
+    z=setTimeout(controlla,n++<10?2000:5000);
+  }else if(s==='fatto'){
+    prefisso=codice='';alt.hidden=true;
+    esito(tipo==='iscrizione'?'Iscrizione confermata. Ci leggiamo domenica.':'Cancellazione confermata. Non riceverai più la lettera.');
+  }else if(s==='scaduto'||s==='valido'){
+    codice='';blocca(false);riga.hidden=riparti.hidden=false;
+    if(s==='scaduto')pin.setAttribute('aria-invalid','true');
+    avviso.textContent=s==='scaduto'?'Codice non valido o scaduto. Controlla le 8 cifre o chiedi un nuovo codice.':'La richiesta non è ancora confermata. Inserisci di nuovo il codice e conferma.';
+    pin.focus();
+  }else if(s==='errore'){
+    prefisso=codice='';fermo('Non ho potuto completare la richiesta. Usa la procedura via mail.');
+  }else fermo('Non riesco a verificare la richiesta. Controlla l’esito tra poco.');
+}
+function chiedi(percorso){
+  var g=giro;
+  post(base+percorso,{tipo:tipo,codice:codice},true).then(function(d){
+    if(g===giro)leggi(d);
+  },function(x){
+    if(g!==giro)return;
+    if(percorso==='conferma'&&!(x&&x.risposta))z=setTimeout(controlla,2000);
+    else fermo(x&&x.risposta===429?limite():'Non riesco a verificare la richiesta. Controlla l’esito o usa la procedura via mail.');
+  });
+}
+function controlla(){
+  if(!codice)return;
+  blocca(true);verifica.hidden=true;avviso.textContent='Sto verificando la richiesta…';chiedi('stato');
+}
+function err(t,campo){
+  e.textContent=t;
+  if(campo){m.setAttribute('aria-invalid','true');m.focus();}else m.removeAttribute('aria-invalid');
+}
+m.addEventListener('input',function(){err('');});
+f.addEventListener('submit',function(v){
+  v.preventDefault();
+  if(invio||f.hidden)return;
+  var a=m.value.trim(),g=giro;
+  if(!a)return err('Scrivi il tuo indirizzo email.',true);
+  if(!/^[^\s@]+@[^\s@]+$/.test(a))return err('Controlla l’indirizzo email. Sembra incompleto.',true);
+  err('');blocca(true);
+  function errore(x){
+    if(g!==giro)return;
+    blocca(false);
+    var s=x&&x.risposta;
+    if(s===400)return err('Controlla l’indirizzo email o usa la procedura via mail.',true);
+    err(s===429?limite():'Non ho potuto verificare l’invio del codice. Puoi usare la procedura via mail.');
+  }
+  post(base+'codice/'+tipo,{email:a,sito:f.sito.value},true).then(function(d){
+    if(g!==giro)return;
+    if(!d||typeof d.stato!=='string'||!/^[A-Za-z0-9_-]{35}$/.test(d.stato))return errore();
+    prefisso=d.stato;blocca(false);m.value='';f.hidden=true;r.hidden=riparti.hidden=false;pin.focus();
+  },errore);
+});
+pin.addEventListener('input',function(){
+  pin.value=pin.value.replace(/[\s-]/g,'');pin.removeAttribute('aria-invalid');avviso.textContent='';
+});
+pin.addEventListener('keydown',function(v){
+  if(v.key==='Enter'&&!v.repeat&&!v.isComposing){v.preventDefault();ok.click();}
+});
+ok.addEventListener('click',function(){
+  if(invio||r.hidden||riga.hidden||!prefisso)return;
+  if(!/^[0-9]{8}$/.test(pin.value)){
+    pin.setAttribute('aria-invalid','true');avviso.textContent='Inserisci le 8 cifre del codice ricevuto via mail.';pin.focus();return;
+  }
+  codice=prefisso+pin.value;pin.value='';n=0;blocca(true);riga.hidden=riparti.hidden=true;
+  esito('Sto verificando la richiesta…');chiedi('conferma');
+});
+riparti.addEventListener('click',function(){if(!invio){pronto();m.focus();}});
+verifica.addEventListener('click',function(){if(!invio){n=0;controlla();}});
+window.addEventListener('pagehide',pronto);
+pronto();
+})();</script>
 </body>
 </html>

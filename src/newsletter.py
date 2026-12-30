@@ -59,21 +59,28 @@ def _nl_via_mail(tipo, testa):
 
 
 def newsletter_modulo(tipo='iscrizione'):
-    """Il modulo, uno per pagina. L'invio funziona anche senza JavaScript: il servizio rimanda a /newsletter/controllate-la-posta/."""
+    """Il codice vale solo nella scheda della richiesta. Senza JS resta la via per email."""
     si = tipo == 'iscrizione'
     cosa = 'l’iscrizione' if si else 'la cancellazione'
     nota = 'La lettera è gratuita. Puoi <a href="/newsletter/cancellazione/">cancellarti</a> in ogni momento. ' if si else ''
-    return (f'<div class="nl-modulo"><form class="nl-form" action="{NL_SRV}/{tipo}" method="post" data-tipo="{tipo}">'
+    alternativa = ('<a href="/newsletter/#via-mail">Iscriviti via mail</a>' if si
+                   else '<a href="/newsletter/cancellazione/#via-mail">Cancellati via mail</a>')
+    return (f'<div class="nl-modulo"><form class="nl-form" action="{NL_SRV}/{tipo}" method="post" data-tipo="{tipo}" hidden>'
             f'<label for="nl-email">Il tuo indirizzo email</label>'
             f'<div class="nl-riga"><input id="nl-email" name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="nl-errore nl-come">'
             f'<button class="nl-btn" type="submit" style="max-width:100%;overflow-wrap:anywhere">{"Iscrivimi" if si else "Chiedi la cancellazione"}</button></div>'
             f'<p class="nl-errore" id="nl-errore" role="alert" aria-live="assertive"></p>'
             f'<div class="nl-vuoto" aria-hidden="true"><label for="nl-sito">Lascia vuoto questo campo</label><input id="nl-sito" name="sito" type="text" tabindex="-1" autocomplete="off"></div>'
-            f'<p class="nl-prima" id="nl-come">Ti mando una mail con un link. Aprilo e conferma {cosa} sul sito. Non serve rispondere.</p>'
-            f'<p class="nl-nota">{nota}<a href="/crediti/#newsletter">Informativa sulla privacy</a></p>'
-            f'<noscript><p class="nl-nota">Per confermare sul sito serve JavaScript. Puoi anche seguire le <a href="{"/newsletter/" if si else "/newsletter/cancellazione/"}#via-mail">istruzioni via mail</a>.</p></noscript></form>'
-            f'<div class="nl-esito" role="status" aria-live="polite" tabindex="-1"><p class="nl-esito-t" hidden><strong>Controlla la posta.</strong> Apri il link che riceverai e conferma sul sito. Il link vale 24 ore. Se non trovi la mail, guarda anche nello spam.</p>'
-            f'<p class="nl-esito-t" hidden><button class="nl-ancora" type="button">Usa un altro indirizzo</button></p></div></div>')
+            f'<p class="nl-prima" id="nl-come">Ti mando un codice via mail. Inseriscilo qui per confermare {cosa}.</p>'
+            f'<p class="nl-nota">{nota}<a href="/crediti/#newsletter">Informativa sulla privacy</a></p></form>'
+            f'<div class="nl-esito-t" hidden><div id="nl-codice"><label for="nl-pin" style="display:block;font-weight:700;margin-bottom:.4rem">Codice di 8 cifre</label>'
+            f'<div class="nl-riga" style="flex-wrap:wrap"><input id="nl-pin" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{{8}}" enterkeyhint="done" spellcheck="false" aria-describedby="nl-guida nl-avviso" style="min-width:min(9em,100%);max-width:100%">'
+            f'<button class="nl-btn" type="button" id="nl-confermo" style="max-width:100%;overflow-wrap:anywhere">Confermo {cosa}</button></div>'
+            f'<p id="nl-guida" style="margin:.7rem 0 0;line-height:1.5">Lascia aperta questa pagina. Copia qui il codice dalla mail entro 15 minuti. Se non trovi la mail, controlla anche lo spam.</p></div></div>'
+            f'<div class="nl-esito"><p id="nl-avviso" role="status" aria-live="polite" tabindex="-1"></p>'
+            f'<button class="nl-ancora" type="button" id="nl-verifica" hidden>Controlla l’esito</button>'
+            f'<button class="nl-ancora" type="button" id="nl-riparti" hidden>Richiedi un altro codice</button></div>'
+            f'<p class="nl-nota" id="nl-alternativa" style="margin:.6rem 0 0">{alternativa}</p></div>')
 
 
 # Una richiesta alla volta, senza reinvii. Il limite include l’eventuale lettura della risposta.
@@ -96,34 +103,103 @@ _NL_POST = """function post(url,body,stato){
 NL_JS = """<script>(function(){
 var f=document.querySelector('.nl-form');
 if(!f||!window.fetch)return;
-var m=f.email,e=document.getElementById('nl-errore'),b=f.querySelector('button'),r=f.parentNode.querySelector('.nl-esito'),t=r.querySelectorAll('.nl-esito-t'),c=f.dataset.tipo==='cancellazione',p=c?'/newsletter/cancellazione/':'/newsletter/',invio=false;
+var tipo=f.dataset.tipo,base=f.action.slice(0,-tipo.length),m=f.email,b=f.querySelector('button'),label=b.textContent;
+var r=f.parentNode.querySelector('.nl-esito-t'),prefisso='',codice='',invio=false,n=0,giro=0,z;
+function el(id){return document.getElementById('nl-'+id);}
+var riga=el('codice'),pin=el('pin'),ok=el('confermo'),alt=el('alternativa'),avviso=el('avviso'),riparti=el('riparti'),verifica=el('verifica'),e=el('errore');
 f.noValidate=true;
-""" + _NL_POST + r"""function via(x){var a=document.createElement('a');a.href=p+'#via-mail';a.textContent=x;return a;}
-function err(prima,link,campo){
-  e.textContent=prima;
-  if(link){e.appendChild(via(link));e.appendChild(document.createTextNode('.'));}
+""" + _NL_POST + r"""function blocca(v){
+  invio=v;m.readOnly=v;pin.readOnly=v;
+  b.disabled=ok.disabled=riparti.disabled=verifica.disabled=v;
+  b.textContent=v&&!f.hidden?'Invio in corso…':label;
+}
+function pronto(){
+  clearTimeout(z);giro++;n=0;prefisso=codice=pin.value='';
+  r.hidden=riparti.hidden=verifica.hidden=true;f.hidden=alt.hidden=riga.hidden=false;
+  avviso.textContent=e.textContent='';pin.removeAttribute('aria-invalid');m.removeAttribute('aria-invalid');blocca(false);
+}
+function esito(t){avviso.textContent=t;avviso.focus();}
+function fermo(t){
+  blocca(false);verifica.hidden=!codice;esito(t);
+}
+function limite(){
+  return 'Ci sono stati troppi tentativi. Riprova più tardi o usa la procedura via mail.';
+}
+function leggi(d){
+  var s=d&&d.stato;
+  if(s==='in_corso'){
+    if(n>=30)return fermo('La verifica richiede più tempo. Puoi controllare qui tra poco.');
+    avviso.textContent='Sto verificando la richiesta…';
+    z=setTimeout(controlla,n++<10?2000:5000);
+  }else if(s==='fatto'){
+    prefisso=codice='';alt.hidden=true;
+    esito(tipo==='iscrizione'?'Iscrizione confermata. Ci leggiamo domenica.':'Cancellazione confermata. Non riceverai più la lettera.');
+  }else if(s==='scaduto'||s==='valido'){
+    codice='';blocca(false);riga.hidden=riparti.hidden=false;
+    if(s==='scaduto')pin.setAttribute('aria-invalid','true');
+    avviso.textContent=s==='scaduto'?'Codice non valido o scaduto. Controlla le 8 cifre o chiedi un nuovo codice.':'La richiesta non è ancora confermata. Inserisci di nuovo il codice e conferma.';
+    pin.focus();
+  }else if(s==='errore'){
+    prefisso=codice='';fermo('Non ho potuto completare la richiesta. Usa la procedura via mail.');
+  }else fermo('Non riesco a verificare la richiesta. Controlla l’esito tra poco.');
+}
+function chiedi(percorso){
+  var g=giro;
+  post(base+percorso,{tipo:tipo,codice:codice},true).then(function(d){
+    if(g===giro)leggi(d);
+  },function(x){
+    if(g!==giro)return;
+    if(percorso==='conferma'&&!(x&&x.risposta))z=setTimeout(controlla,2000);
+    else fermo(x&&x.risposta===429?limite():'Non riesco a verificare la richiesta. Controlla l’esito o usa la procedura via mail.');
+  });
+}
+function controlla(){
+  if(!codice)return;
+  blocca(true);verifica.hidden=true;avviso.textContent='Sto verificando la richiesta…';chiedi('stato');
+}
+function err(t,campo){
+  e.textContent=t;
   if(campo){m.setAttribute('aria-invalid','true');m.focus();}else m.removeAttribute('aria-invalid');
 }
-function vista(ok){f.hidden=ok;t.forEach(function(x){x.hidden=!ok;});}
-function incerto(){err('Non ho potuto verificare l’invio. Prima di riprovare controlla la posta, anche nello spam. Se non ricevi il link puoi usare la ','procedura via mail');}
-m.addEventListener('input',function(){if(e.textContent)err('');});
+m.addEventListener('input',function(){err('');});
 f.addEventListener('submit',function(v){
   v.preventDefault();
-  if(invio)return;
-  var a=m.value.trim();
-  if(!a)return err('Scrivi il tuo indirizzo email.','',1);
-  if(!/^[^\s@]+@[^\s@]+$/.test(a))return err('Controlla l’indirizzo email. Sembra incompleto.','',1);
-  err('');invio=true;m.readOnly=true;b.setAttribute('aria-disabled','true');f.setAttribute('aria-busy','true');
-  var label=b.textContent;b.textContent='Invio in corso…';
-  post(f.action,{email:a,sito:f.sito.value},false).then(function(status){
-    if(status===200){m.value='';vista(true);r.focus();}
-    else if(status===400)err('Controlla l’indirizzo email. Se è corretto puoi usare '+(c?'la ':'l’'),(c?'cancellazione':'iscrizione')+' via mail',1);
-    else if(status===429)err('Ci sono state troppe richieste. Riprova più tardi oppure usa la ','procedura via mail');
-    else if(status===503)err('Il servizio non è disponibile. Controlla se hai già ricevuto il link. In alternativa usa la ','procedura via mail');
-    else incerto();
-  },incerto).then(function(){invio=false;m.readOnly=false;b.textContent=label;b.removeAttribute('aria-disabled');f.removeAttribute('aria-busy');});
+  if(invio||f.hidden)return;
+  var a=m.value.trim(),g=giro;
+  if(!a)return err('Scrivi il tuo indirizzo email.',true);
+  if(!/^[^\s@]+@[^\s@]+$/.test(a))return err('Controlla l’indirizzo email. Sembra incompleto.',true);
+  err('');blocca(true);
+  function errore(x){
+    if(g!==giro)return;
+    blocca(false);
+    var s=x&&x.risposta;
+    if(s===400)return err('Controlla l’indirizzo email o usa la procedura via mail.',true);
+    err(s===429?limite():'Non ho potuto verificare l’invio del codice. Puoi usare la procedura via mail.');
+  }
+  post(base+'codice/'+tipo,{email:a,sito:f.sito.value},true).then(function(d){
+    if(g!==giro)return;
+    if(!d||typeof d.stato!=='string'||!/^[A-Za-z0-9_-]{35}$/.test(d.stato))return errore();
+    prefisso=d.stato;blocca(false);m.value='';f.hidden=true;r.hidden=riparti.hidden=false;pin.focus();
+  },errore);
 });
-r.querySelector('.nl-ancora').addEventListener('click',function(){vista(false);m.focus();});
+pin.addEventListener('input',function(){
+  pin.value=pin.value.replace(/[\s-]/g,'');pin.removeAttribute('aria-invalid');avviso.textContent='';
+});
+pin.addEventListener('keydown',function(v){
+  if(v.key==='Enter'&&!v.repeat&&!v.isComposing){v.preventDefault();ok.click();}
+});
+ok.addEventListener('click',function(){
+  if(invio||r.hidden||riga.hidden||!prefisso)return;
+  if(!/^[0-9]{8}$/.test(pin.value)){
+    pin.setAttribute('aria-invalid','true');avviso.textContent='Inserisci le 8 cifre del codice ricevuto via mail.';pin.focus();return;
+  }
+  codice=prefisso+pin.value;pin.value='';n=0;blocca(true);riga.hidden=riparti.hidden=true;
+  esito('Sto verificando la richiesta…');chiedi('conferma');
+});
+riparti.addEventListener('click',function(){if(!invio){pronto();m.focus();}});
+verifica.addEventListener('click',function(){if(!invio){n=0;controlla();}});
+window.addEventListener('pagehide',pronto);
+pronto();
 })();</script>
 """
 
@@ -301,11 +377,11 @@ NL_PRIVACY_MAIL = f'''<h2 id="newsletter">Newsletter</h2>
 NL_PRIVACY_SITO = f'''<h2 id="newsletter">Newsletter</h2>
     <p>Titolare del trattamento è Riccardo Benotti, Roma, <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>. Per ricevere la newsletter «{NL_NOME}» serve un solo dato, l’indirizzo email, usato soltanto per spedire la lettera e per gestire l’iscrizione.</p>
     <p>Ricevi la lettera perché hai confermato la tua iscrizione o perché il tuo indirizzo email compare in un elenco pubblico.</p>
-    <p>Quando compili il modulo ricevi una mail con un link personale valido per 24 ore. Per completare l’iscrizione apri il link e premi il pulsante di conferma. Puoi usare la stessa procedura per <a href="/newsletter/cancellazione/">cancellarti tramite il modulo</a>.</p>
+    <p>Quando compili il modulo ricevi via mail un codice di 8 cifre valido per 15 minuti. Per completare l’iscrizione, inseriscilo nella stessa pagina e premi il pulsante di conferma. Puoi usare la stessa procedura per <a href="/newsletter/cancellazione/">cancellarti tramite il modulo</a>.</p>
     <p>Per cancellarti via email, rispondi alla lettera con «Cancellami» oppure scrivi a <a style="overflow-wrap:anywhere" href="{NL_USCITA_EMAIL}">newsletter@riccardobenotti.it</a> dall’indirizzo a cui ricevi la lettera. Non serve un’altra conferma.</p>
     <p>Per chi si iscrive la base giuridica è il consenso (articolo 6, paragrafo 1, lettera a, del Regolamento UE 2016/679). Si può revocare in qualsiasi momento, cancellandosi.</p>
     <p>L’elenco degli iscritti è uno solo e sta nella posta di questo sito, fornita da Aruba S.p.A., via San Clemente 53, Ponte San Pietro (Bergamo), da cui partono anche le lettere e le mail di conferma. Le richieste inviate tramite il modulo passano da un servizio ospitato da Cloudflare, Inc. (Stati Uniti). Entrambe le società trattano i dati per conto del titolare. Gli indirizzi non vengono ceduti ad altri.</p>
-    <p>Per gestire la tua richiesta il servizio conserva l’indirizzo email in forma cifrata nell’archivio attivo e ne programma la rimozione al termine dell’operazione o alla scadenza del link, 24 ore dopo la richiesta. L’impronta del link e lo stato della richiesta scadono dopo 24 ore.</p>
+    <p>Il servizio conserva il tuo indirizzo email in forma cifrata nell’archivio attivo. Se non confermi, la richiesta viene eliminata alla scadenza del codice, dopo 15 minuti. Se confermi, il servizio rimuove l’indirizzo dall’archivio attivo al termine dell’operazione e comunque entro 15 minuti dalla conferma.</p>
     <p>Per limitare gli abusi, il servizio ricava dall’IP e dall’indirizzo email codici pseudonimi (HMAC). Il codice dell’IP serve per un’ora all’avvio della richiesta e per un minuto nelle verifiche. Quello dell’indirizzo email serve per 24 ore a limitare le richieste.</p>
     <p>Per documentare l’iscrizione confermata sul sito, il servizio registra un codice distinto ricavato dall’indirizzo email e la data e l’ora della conferma. La rimozione di questa prova è programmata 12 mesi dopo che il servizio ha riscontrato la cancellazione. Se ti cancelli via mail, la cancellazione dalla lista e il riscontro del servizio possono avvenire in momenti diversi. Se il riscontro manca, il termine non decorre.</p>
     <p>Dopo la rimozione dall’archivio attivo del servizio, i dati possono restare recuperabili nelle copie di ripristino di Cloudflare fino a 30 giorni. Questi tempi riguardano il servizio del modulo. I messaggi di gestione della lista possono restare nella casella di posta su Aruba anche dopo la cancellazione dell’iscrizione.</p>
@@ -320,7 +396,7 @@ def newsletter_privacy(body):
         return body
     if NL_CONFERME:
         it = 'Questo sito non usa cookie. Per iscriverti alla <a href="#newsletter">newsletter</a> o per cancellarti ti chiedo solo l’indirizzo email.</p>'
-        en = 'this site uses no cookies. To unsubscribe, reply to the newsletter with “Cancellami” or email newsletter@riccardobenotti.it from the address that receives it. No further confirmation is needed. If you use the online form to subscribe or unsubscribe, confirm your request using the link sent by email. The newsletter is also sent to email addresses that appear in public lists. The mailing list is held by Aruba. The form service runs on Cloudflare. It uses pseudonymous codes derived from the IP and email address to limit abuse and a separate code to document confirmed subscriptions. For retention periods, see the <a href="#newsletter">newsletter notice in Italian</a>.'
+        en = 'this site uses no cookies. To unsubscribe, reply to the newsletter with “Cancellami” or email newsletter@riccardobenotti.it from the address that receives it. No further confirmation is needed. If you use the online form to subscribe or unsubscribe, enter the eight-digit code sent by email on the same page within 15 minutes and confirm your request. The newsletter is also sent to email addresses that appear in public lists. The mailing list is held by Aruba. The form service runs on Cloudflare. It uses pseudonymous codes derived from the IP and email address to limit abuse and a separate code to document confirmed subscriptions. For retention periods, see the <a href="#newsletter">newsletter notice in Italian</a>.'
     else:
         it = 'Questo sito non usa cookie e non ha moduli da compilare. Per la <a href="#newsletter">newsletter</a> ti chiedo solo l’indirizzo email. L’iscrizione avviene via mail.</p>'
         en = 'this site uses no cookies and has no forms. To subscribe to the Italian newsletter, send an email and reply to the confirmation request. Your email address is stored in the Aruba mailing list to deliver the newsletter and manage your subscription. To unsubscribe, write to filo-unsubscribe@riccardobenotti.it from the same account and reply to the confirmation request.'
