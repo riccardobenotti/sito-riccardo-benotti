@@ -27,6 +27,7 @@ def _puntate_html(date, per_data):
 
 
 def cardinali(puntate):
+    from PIL import Image
     cfg = json.loads((ROOT / 'data' / 'cardinali.json').read_text())
     per_data = {p['data']: p for p in puntate}
     agg = cfg['aggiornato']
@@ -87,8 +88,15 @@ def cardinali(puntate):
     for c in conc:
         quando = data_it(c['inizio']) if c['inizio'] == c['fine'] else f'{data_it(c["inizio"])} – {data_it(c["fine"])}'
         testo = ''.join(f'\n      <p>{html.escape(t)}</p>' for t in c['testo'])
+        # foto (facoltativa): nome senza estensione di un'immagine in public/img/filo/ (e -1200 se c'è)
+        foto = ''
+        if c.get('foto'):
+            w, h = Image.open(PUB / 'img' / 'filo' / f'{c["foto"]}.webp').size
+            gr = f' srcset="/img/filo/{c["foto"]}.webp {w}w, /img/filo/{c["foto"]}-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 20rem"' if (PUB / 'img' / 'filo' / f'{c["foto"]}-1200.webp').exists() else ''
+            foto = (f'''
+      <figure class="conc-foto"><img src="/img/filo/{c["foto"]}.webp"{gr} width="{w}" height="{h}" loading="lazy" decoding="async" alt="{html.escape(c["alt"])}"><figcaption>Foto {html.escape(c["credito"])}</figcaption></figure>''')
         sezioni += f'''
-    <section class="viaggio" id="{c["slug"]}">
+    <section class="viaggio concistoro" id="{c["slug"]}">{foto}
       <h3>{html.escape(c["titolo"])}</h3>
       <span class="label">{quando} · concistoro {html.escape(c["tipo"])}</span>{testo}{_puntate_html(c["puntate"], per_data)}
       <ul class="fonti-cardinale">{_fonti_html(c["fonti"])}</ul>
