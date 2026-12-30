@@ -36,6 +36,8 @@ def cardinali(puntate):
     morti = sorted(cfg['morti_2026'], key=lambda c: c['data'], reverse=True)
     n = len(morti)
     elettori = [c for c in morti if c.get('elettore')]
+    stesso = [c['nome'] for c in morti if c['data'] == morti[0]['data']]
+    ultimi = (f'L’ultimo è {stesso[0]}' if len(stesso) == 1 else f'Gli ultimi: {" e ".join(stesso)}') + f', il {data_it(morti[0]["data"])[:-5]}.'
     sezioni = ''
     for c in morti:
         g = GIORNI[datetime.date.fromisoformat(c['data']).weekday()]
@@ -58,7 +60,7 @@ def cardinali(puntate):
     {SEGNO}
     <p class="intro">Nel 2026 sono morti {n} cardinali: {html.escape(elenco)}. {"Uno solo, il cardinale " + html.escape(elettori[0]["nome"]) + ", era elettore." if len(elettori) == 1 else ""} Per ciascuno, la data e l’età, il ruolo, il telegramma di cordoglio di papa Leone XIV pubblicato dalla Sala Stampa della Santa Sede e le puntate di «{SERIE}» che ne hanno parlato.</p>{sezioni}
     <h2 class="viaggi-gruppo">Fonti</h2>
-    <p>Date, ruoli ed esequie sono tratti dal Bollettino della Sala Stampa della Santa Sede, citato sotto ogni nome. L’età alla morte è quella indicata da <a href="{html.escape(cfg["fonti_eta"][0][1])}">GCatholic</a>. Per il cardinale Julián Herranz Casado è calcolata sulla data di nascita riportata nelle <a href="https://press.vatican.va/content/salastampa/it/documentation/cardinali---statistiche/elenco_per_eta.html">statistiche della Sala Stampa</a>.</p>
+    <p>Date, ruoli ed esequie sono tratti dal Bollettino della Sala Stampa della Santa Sede, citato sotto ogni nome. L’età alla morte è quella indicata da <a href="{html.escape(cfg["fonti_eta"][0][1])}">GCatholic</a>. Per i cardinali Julián Herranz Casado e Felipe Arizmendi Esquivel è calcolata sulla data di nascita riportata nelle <a href="https://press.vatican.va/content/salastampa/it/documentation/cardinali---statistiche/elenco_per_eta.html">statistiche della Sala Stampa</a>.</p>
     <p class="ultima-p"><a href="/filo/collegio-cardinalizio/">Il Collegio cardinalizio oggi</a> · <a href="/filo/concistori/">I concistori di Leone XIV</a> · <a href="/filo/leone-xiv-in-numeri/">Leone XIV in numeri</a> · <a href="/filo/temi/">Temi, persone e luoghi</a> · <a href="/filo/">Tutte le puntate</a></p>
   </main>
 </div>
@@ -69,7 +71,7 @@ def cardinali(puntate):
               "name": "Cardinali morti nel 2026", "inLanguage": "it", "dateModified": agg, "isPartOf": {"@id": SITE + "/filo/"},
               "author": {"@id": SITE + "/#riccardo-benotti"}, "mainEntity": {"@type": "ItemList", "numberOfItems": n, "itemListElement": lista_ld}}, bld]
     _pagina(f'Cardinali morti nel 2026: elenco con date ed età ({n})',
-            taglia(f'L’elenco {"degli" if n in (8, 11) else "dei"} {n} cardinali morti nel 2026, con data, età e ruolo. L’ultimo è {morti[0]["nome"]}, il {data_it(morti[0]["data"])[:-5]}. Fonte: Sala Stampa della Santa Sede.', 158),
+            taglia(f'L’elenco {"degli" if n in (8, 11) else "dei"} {n} cardinali morti nel 2026, con data, età e ruolo. {ultimi}{" Fonte: Sala Stampa della Santa Sede." if len(stesso) == 1 else ""}', 158),
             '/filo/cardinali-morti-2026/', body, graph, switch='/en/')
     urls.append(('/filo/cardinali-morti-2026/', agg))
 
