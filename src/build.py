@@ -513,7 +513,7 @@ def contatto(lang):
 def footer(lang):
     f = (SRC / f'footer_{lang}.html').read_text()
     if lang == 'it' and NL_ON:
-        f = f.replace('<p class="crediti">', '<p class="crediti"><a href="/newsletter/">Newsletter</a>' + ('<a href="/newsletter/cancellazione/">Cancellazione newsletter</a>' if NL_MODULO else ''), 1)
+        f = f.replace('<p class="crediti">', '<p class="crediti"><a href="/newsletter/">Newsletter</a>' + ('<a href="/newsletter/cancellazione/">Cancellazione newsletter</a>' if NL_CONFERME else ''), 1)
     return f.replace('{{CONTATTO}}', contatto(lang))
 
 
