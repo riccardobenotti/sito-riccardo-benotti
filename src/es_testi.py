@@ -159,6 +159,8 @@ ES = [
 '<dt class="label">Resumen</dt>',
 '<dd>Un estudio cualitativo basado en entrevistas semiestructuradas a periodistas, directores y expertos de Avvenire, Tv2000, SIR y Vatican News. La tétrada de McLuhan sirve para leer qué potencia la IA, qué vuelve obsoleto, qué recupera y qué invierte en las tres fases del trabajo de redacción: búsqueda, producción y difusión de la noticia. Las conclusiones proponen un modelo de integración que mantiene en el centro la responsabilidad humana y la mediación como acto de discernimiento.</dd>',
 '<h3 class="titoletto">Publicados</h3>',
+'<p>¿Quién puede autorizar un acto religioso realizado por una máquina? El artículo parte del avatar Father Justin y lo compara con otros cuatro casos, para distinguir los errores que una respuesta mejor puede corregir de los actos que requieren un estatus o una relación.</p>',
+'<p>Mediascapes journal, vol. 28, n.º 2, diciembre de 2026, pp. 181–198. Acceso abierto, en italiano</p>',
 '<p>La voz es el acto responsable de una persona, y la IA solo puede mediar la palabra humana. El artículo propone cinco criterios para la comunicación cristiana.</p>',
 '<p>Publicado en línea antes de la edición impresa, noviembre de 2026. DOI 10.1163/23528230-bja10144</p>',
 '<p><i>Educating for Algorithmic Discernment: Responsibility, Relationship, and Professional Judgment in Catholic Journalism.</i> Adoptar la IA en el periodismo es ante todo una cuestión de formación profesional. El artículo propone el discernimiento algorítmico y lo pone a prueba con 19 entrevistas, entre ellas a los responsables de Avvenire, Tv2000, SIR y Vatican News.</p>',

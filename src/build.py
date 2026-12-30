@@ -449,6 +449,15 @@ def ld_home():
               "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1163/23528230-bja10144"},
               "url": "https://doi.org/10.1163/23528230-bja10144",
               "sameAs": ["https://doi.org/10.1163/23528230-bja10144", "https://www.wikidata.org/wiki/Q141985776"]})
+    g.append({"@type": "ScholarlyArticle", "name": "Il chierico sintetico. Autorità e atti religiosi in cinque artefatti digitali",
+              "author": {"@id": SITE + "/#riccardo-benotti"}, "datePublished": "2026-12-29", "inLanguage": "it",
+              "keywords": "autorità religiosa, digital religion, atti linguistici, robot religiosi, comunicazione uomo-macchina",
+              "isPartOf": {"@type": "PublicationIssue", "issueNumber": "2", "datePublished": "2026-12",
+                           "isPartOf": {"@type": "PublicationVolume", "volumeNumber": "28",
+                                        "isPartOf": {"@type": "Periodical", "name": "Mediascapes journal", "issn": "2282-2542"}}},
+              "pageStart": "181", "pageEnd": "198", "isAccessibleForFree": True,
+              "license": "https://creativecommons.org/licenses/by/4.0/",
+              "url": "https://rosa.uniroma1.it/rosa03/mediascapes/article/view/19572"})
     g.append({"@type": "ScholarlyArticle", "name": "Intelligenza artificiale e giornalismo. Oltre l'automazione: criteri etici e modelli alternativi di integrazione",
               "alternateName": "Artificial Intelligence and Journalism. Beyond Automation: Ethical Criteria and Alternative Integration Models",
               "author": {"@id": SITE + "/#riccardo-benotti"}, "datePublished": "2026-12", "inLanguage": "it",
