@@ -251,7 +251,7 @@ def filo_es(puntate_it, ES, EN):
       <header>
         <span class="label gold"><a href="/es/filo/">{SERIE_ES}</a> · <time datetime="{p["pubblicato"]}">{data_es(p["data"])}</time>{_nome_paese_es(p)}</span>
         <h1>{p["titolo_html"]}</h1>
-        {dek}<p class="firma-art">de <a href="/es/" rel="author">Riccardo Benotti</a></p>
+        {dek}<p class="firma-art">de <a href="/es/" rel="author">Riccardo Benotti</a><!--lingue--></p>
       </header>
       {fig}
       <div class="testo">{"".join(p["paras"])}</div>

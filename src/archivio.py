@@ -280,7 +280,7 @@ def archivio(puntate):
       <header>
         <span class="label gold"><a href="/filo/">{SERIE}</a> · <time datetime="{p["pubblicato"]}">{data_it(p["data"])}</time>{nome_paese(p)}</span>
         <h1>{p["titolo_html"]}</h1>
-        {dek}<p class="firma-art">di <a href="/" rel="author">Riccardo Benotti</a></p>
+        {dek}<p class="firma-art">di <a href="/" rel="author">Riccardo Benotti</a><!--lingue--></p>
       </header>
       {fig}
       <div class="testo">{linka(p)}</div>

@@ -5,6 +5,7 @@ Uso: python3 src/build.py
 Le puntate del filo stanno in data/filo.json (testo così come esce su LinkedIn,
 con i grassetti Unicode). Le pagine fisse stanno in src/body_it.html e src/body_en.html.
 """
+import sys
 import json, html, re, os, unicodedata, datetime, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -709,6 +710,7 @@ def main():
     # chiave IndexNow (Bing e altri motori)
     k = (ROOT / 'data' / 'indexnow.key').read_text().strip()
     write(f'/{k}.txt', k)
+    lingue_firma()
     print(f'OK: {len(puntate)} puntate, {len(urls)} pagine in sitemap')
 
 
@@ -727,6 +729,8 @@ exec((SRC / 'temi_en.py').read_text())
 exec((SRC / 'libri.py').read_text())
 exec((SRC / 'podcast.py').read_text())
 exec((SRC / 'newsletter.py').read_text())
+sys.path.insert(0, str(SRC))
+from lingue import lingue_firma  # noqa: E402
 
 
 if __name__ == '__main__':

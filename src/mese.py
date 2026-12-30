@@ -22,6 +22,8 @@ body{overflow-x:clip}
 .fm-dek{font-family:var(--display);font-size:clamp(1.18rem,2.4vw,1.42rem);line-height:1.45;color:var(--ink-soft);margin:0 0 1.4rem;max-width:38em;text-wrap:pretty}
 .fm-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem 1.2rem;padding:0.9rem 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:0.95rem;color:var(--ink-soft)}
 .fm-meta .firma-art{margin:0;color:var(--ink)}
+.fm-azioni{display:contents}
+@media (min-width:761px){.fm-azioni{display:flex;align-items:center;flex:1 1 100%}}
 .fm-share{display:flex;gap:0.4rem;margin-left:auto}
 .fm-share a,.fm-share button{display:inline-flex;align-items:center;justify-content:center;width:2.3rem;height:2.3rem;border:1px solid var(--rule);border-radius:50%;color:var(--ink);background:none;cursor:pointer;text-decoration:none;font:inherit}
 .fm-share a:hover,.fm-share button:hover{border-color:var(--oro);color:var(--oro)}
@@ -520,7 +522,7 @@ def _pagina_mese(lang, v, i, voci, puntate, alt_di, trad_di):
         <span class="label gold"><a href="{T["base"]}">{T["serie"]}</a> · <time datetime="{v["mese"]}">{nome}</time></span>
         <h1>{html.escape(v["titolo"])}</h1>
         <p class="fm-dek">{html.escape(typo(v["sommario"]), quote=False)}</p>
-        <div class="fm-meta"><p class="firma-art">{T["di"]} <a href="{T["home"]}" rel="author">Riccardo Benotti</a></p><time datetime="{v["pubblicato"]}">{_data_mese(v["pubblicato"][:10], lang)}</time><span>{T["min"].format(minuti)}</span>{_condividi(SITE + path, v["titolo"], lang)}</div>
+        <div class="fm-meta"><p class="firma-art">{T["di"]} <a href="{T["home"]}" rel="author">Riccardo Benotti</a></p><time datetime="{v["pubblicato"]}">{_data_mese(v["pubblicato"][:10], lang)}</time><span>{T["min"].format(minuti)}</span><div class="fm-azioni"><!--lingue-->{_condividi(SITE + path, v["titolo"], lang)}</div></div>
       </header>
       <div class="fm-corpo">
 {corpo}      </div>{nota}
