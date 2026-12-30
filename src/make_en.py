@@ -205,7 +205,7 @@ PAIRS = [
     ('<p>La variabile decisiva nell’adozione dell’IA nelle redazioni è la governance editoriale, non la tecnologia. L’articolo propone cinque variabili e tre modelli di integrazione: strumentale, governato, fondato sull’etica.</p>', '<p><i>Artificial Intelligence and Journalism. Beyond Automation: Ethical Criteria and Alternative Integration Models.</i> The decisive variable in newsroom AI adoption is editorial governance, not technology. The article proposes five variables and three integration models: instrumental, governed and ethics-based.</p>'),
     ('<p>Problemi dell’informazione, n. 3, dicembre 2026, pp. 351–365. DOI 10.1445/122524</p>', '<p>Problemi dell’informazione, issue 3, December 2026, pp. 351–365. DOI 10.1445/122524</p>'),
     ('<p>IUSVEducation, n. 30, novembre 2026, pp. 36–49. ISSN 2283-642X</p>', '<p>IUSVEducation, issue 30, November 2026, pp. 36–49. ISSN 2283-642X</p>'),
-    ('<summary>Altri <!--n--> lavori: in corso di stampa e preprint</summary>', '<summary><!--n--> more: in press and preprint</summary>'),
+    ('<summary>Altri <!--n--> lavori</summary>', '<summary><!--n--> more papers</summary>'),
     ('<p>Accettato, in attesa di pubblicazione.</p>', '<p>Accepted, awaiting publication.</p>'),
     # contatti
     ('<h2 class="sez">Contatti</h2>', '<h2 class="sez">Contact</h2>'),

@@ -233,6 +233,13 @@ def home_settimana():
                      f'\n    <div class="sett-due{' sett-modulo' if NL_ON and NL_MODULO else ''}">{podcast_box_home()}{newsletter_home()}</div>{numeri_home("it")}')
 
 
+# Telefono: dei pezzi in vista ne restano solo data-tel, gli altri entrano nel gruppo che segue (e il numero si aggiorna).
+JS_TEL = ('<script>(function(){if(!matchMedia("(max-width:760px)").matches)return;document.querySelectorAll("ul[data-tel]").forEach(function(u){'
+          'var d=u.nextElementSibling,n=+u.dataset.tel;if(!d||!d.matches("details.altri"))return;var g=d.querySelector("ul"),t=d.querySelector("summary"),'
+          'v=[].slice.call(u.children,n);v.reverse().forEach(function(x){g.insertBefore(x,g.firstChild)});'
+          't.textContent=t.textContent.replace(/\\d+/,function(k){return +k+v.length});if(!u.children.length)u.hidden=true})})()</script>')
+
+
 def conta_altri(b):
     """Home: nei gruppi da aprire («Altri 9 articoli») il numero si conta da solo, al posto del segnaposto <!--n-->."""
     return re.sub(r'<details class="altri">.*?</details>', lambda m: m[0].replace('<!--n-->', str(len(re.findall(r'<li class="(?:voce|libro)">', m[0])))), b, flags=re.S)
@@ -580,7 +587,7 @@ def main():
     page = head('it', 'Riccardo Benotti – Giornalista e autore',
                 'Riccardo Benotti, giornalista professionista e autore, caposervizio del SIR. Segue il Papa e la Santa Sede e studia l’intelligenza artificiale nel giornalismo.',
                 '/', alt=[('it', '/'), ('en', '/en/'), ('x-default', '/')], og_type='profile', jsonld=ld_home(), extra=CSS_SPOTIFY_HOME)
-    page += nav('it', True, '/en/') + '<main id="contenuto">' + body + '</main>' + footer('it') + COPY_JS + newsletter_js() + '</body>\n</html>\n'
+    page += nav('it', True, '/en/') + '<main id="contenuto">' + body + '</main>' + JS_TEL + footer('it') + COPY_JS + newsletter_js() + '</body>\n</html>\n'
     write('/', page); urls.append(('/', oggi))
 
     # Home EN
@@ -593,7 +600,7 @@ def main():
     page = head('en', 'Riccardo Benotti – Journalist and author',
                 'Riccardo Benotti, Italian journalist and author, senior editor at SIR. He covers the Pope and the Holy See and studies how AI is changing journalism.',
                 '/en/', alt=[('it', '/'), ('en', '/en/'), ('x-default', '/')], og_type='profile', jsonld=ld)
-    page += nav('en', True, '/') + '<main id="contenuto">' + body + '</main>' + footer('en') + COPY_JS + '</body>\n</html>\n'
+    page += nav('en', True, '/') + '<main id="contenuto">' + body + '</main>' + JS_TEL + footer('en') + COPY_JS + '</body>\n</html>\n'
     write('/en/', page); urls.append(('/en/', oggi))
 
     # Home ES
@@ -607,7 +614,7 @@ def main():
         page = head('es', 'Riccardo Benotti – Periodista y autor',
                     'Riccardo Benotti, periodista y autor italiano, jefe de sección del SIR. Sigue al Papa y a la Santa Sede y estudia cómo la IA cambia el periodismo.',
                     '/es/', alt=[('it', '/'), ('en', '/en/'), ('es', '/es/'), ('x-default', '/')], og_type='profile', jsonld=ld)
-        page += nav('es', True, '/') + '<main id="contenuto">' + body + '</main>' + footer('es') + COPY_JS + '</body>\n</html>\n'
+        page += nav('es', True, '/') + '<main id="contenuto">' + body + '</main>' + JS_TEL + footer('es') + COPY_JS + '</body>\n</html>\n'
         write('/es/', page); urls.append(('/es/', oggi))
 
     EN_COPPIE.clear(); EN_COPPIE.update(coppie_en(EN_MAP))

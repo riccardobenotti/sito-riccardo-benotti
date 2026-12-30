@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cloud.umami.is 'sha256-WUkUJ+W3LOUaRHJQX8s6YaJB6HZgZS7hrtE59vA9C5A=' 'sha256-g6lyS2F/Iy3FZ2HjhGoNe6nuOU8gjbjZlMfrHeE9JzI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cloud.umami.is 'sha256-5RNZDht6Obq4kh/6prdbDblAv18DnW8qAvht4T/dqXc=' 'sha256-WUkUJ+W3LOUaRHJQX8s6YaJB6HZgZS7hrtE59vA9C5A=' 'sha256-g6lyS2F/Iy3FZ2HjhGoNe6nuOU8gjbjZlMfrHeE9JzI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="msvalidate.01" content="30EC3B24ACA589BA91D97B8485001137">
 <title>Riccardo Benotti – Journalist and author</title>
@@ -32,7 +32,7 @@
 <link rel="manifest" href="/site.webmanifest?v=2">
 <link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=2661b881">
+<link rel="stylesheet" href="/style.css?v=026e7619">
 <link rel="alternate" type="application/rss+xml" title="Leone, il filo del giorno" href="https://riccardobenotti.it/filo/feed.xml">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -349,7 +349,7 @@
             </div>
           </li>
         </ul>
-        <ul class="voci griglia">
+        <ul class="voci griglia" data-tel="0">
           <li class="voce">
             <span class="y">2026</span>
             <div>
@@ -447,7 +447,7 @@
 
         <h3 class="titoletto">Talks and courses</h3>
         <p class="nota-sel">A selection of conference papers, courses and training sessions.</p>
-        <ul class="voci righe">
+        <ul class="voci righe" data-tel="1">
           <li class="voce">
             <span class="y">2026</span>
             <div>
@@ -567,7 +567,7 @@
 
         <h3 class="titoletto">On TV and video</h3>
         <p class="nota-sel">Television appearances, book presentations and talks available on YouTube (in Italian).</p>
-        <ul class="voci video">
+        <ul class="voci video" data-tel="2">
           <li class="voce">
             <a class="vid-th" href="https://www.youtube.com/watch?v=D5MZ6gDz7L4" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/D5MZ6gDz7L4/mqdefault.jpg" width="320" height="180" alt="" loading="lazy" referrerpolicy="no-referrer"></a>
             <div>
@@ -690,7 +690,7 @@
         </dl>
         </details>
         <h3 class="titoletto">Published</h3>
-        <ul class="voci righe">
+        <ul class="voci righe" data-tel="1">
           <li class="voce">
             <span class="y">2026</span>
             <div>
@@ -720,7 +720,7 @@
           </li>
         </ul>
         <details class="altri">
-          <summary>2 more: in press and preprint</summary>
+          <summary>2 more papers</summary>
         <ul class="voci righe">
           <li class="voce">
             <span class="y">2026</span>
@@ -795,7 +795,7 @@
     </div>
   </section>
 </div>
-</main><footer>
+</main><script>(function(){if(!matchMedia("(max-width:760px)").matches)return;document.querySelectorAll("ul[data-tel]").forEach(function(u){var d=u.nextElementSibling,n=+u.dataset.tel;if(!d||!d.matches("details.altri"))return;var g=d.querySelector("ul"),t=d.querySelector("summary"),v=[].slice.call(u.children,n);v.reverse().forEach(function(x){g.insertBefore(x,g.firstChild)});t.textContent=t.textContent.replace(/\d+/,function(k){return +k+v.length});if(!u.children.length)u.hidden=true})})()</script><footer>
   <div class="wrap">
     <div>
       <p class="firma">Riccardo Benotti</p>

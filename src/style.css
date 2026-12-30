@@ -1308,3 +1308,6 @@ details.altri > .libri { padding-bottom: 1.3rem; }
 details.altri > .voci.video { padding-bottom: 1.4rem; }
 details.altri > .scheda { margin-top: 0; padding-bottom: 1.1rem; }
 @media (prefers-reduced-motion: reduce) { details.altri > summary::after { transition: none; } }
+.voci[hidden] { display: none; }
+@media (max-width: 760px) { .primo-piano + .voci[hidden] + details.altri { margin-top: -0.6rem; } }
+@media (max-width: 760px) { #top .nota-sel:not(:has(a)) { display: none; } }

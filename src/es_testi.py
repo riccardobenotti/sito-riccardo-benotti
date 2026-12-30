@@ -168,7 +168,7 @@ ES = [
 '<p><i>Artificial Intelligence and Journalism. Beyond Automation: Ethical Criteria and Alternative Integration Models.</i> La variable decisiva en la adopción de la IA en las redacciones es el gobierno editorial, no la tecnología. El artículo propone cinco variables y tres modelos de integración: instrumental, gobernado y basado en la ética.</p>',
 '<p>Problemi dell’informazione, n.º 3, diciembre de 2026, pp. 351–365. DOI 10.1445/122524</p>',
 '<p>IUSVEducation, n.º 30, noviembre de 2026, pp. 36–49. ISSN 2283-642X</p>',
-'<summary>Otros <!--n--> trabajos: en prensa y preprint</summary>',
+'<summary>Otros <!--n--> trabajos</summary>',
 '<p>Aceptado, pendiente de publicación.</p>',
 '<h2 class="sez">Contacto</h2>',
 '<h3 class="titoletto">Para quien organiza un encuentro</h3>',
