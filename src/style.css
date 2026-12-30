@@ -1286,3 +1286,11 @@ details.altri-card summary { cursor: pointer; font-weight: 600; padding: 0.7rem 
 .firma-lingue a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .firma-lingue img { width: 1.25em; height: auto; aspect-ratio: 3 / 2; border-radius: 2px; flex: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent); }
 @media (max-width: 480px) { .firma-lingue { gap: 0.8rem; } .firma-art:has(.firma-lingue) > a { margin-right: 0.6rem; } }
+/* Pagine del Filo senza firma: sotto il titolo. Home: sotto il motto (telefono) e nel menu (computer) */
+.pagina-lingue { margin: -1rem 0 0.35rem; color: var(--ink-soft); }
+.pagina-lingue a, .home-lingue a { color: inherit; }
+.home-lingue { display: none; }
+.menu .lang:has(img) { white-space: nowrap; }
+.menu .lang img { display: inline-block; width: 1.25em; height: auto; aspect-ratio: 3 / 2; margin-right: 0.45em; vertical-align: -0.08em; border-radius: 2px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent); }
+@media (max-width: 760px) { .testata-home .home-lingue { display: block; grid-column: 1 / -1; grid-row: 3; margin: 0.35rem 0 0; font-size: 0.95rem; color: var(--ink-soft); } }
+@media (min-width: 761px) and (max-width: 960px) { .menu .lang img { display: none; } .testata-home .home-lingue { display: block; flex-basis: 100%; margin: -0.6rem 0 0; } }
