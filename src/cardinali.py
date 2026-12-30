@@ -50,7 +50,7 @@ def cardinali(puntate):
         sezioni += f'''
     <section class="viaggio cardinale" id="{c["nome"].lower().replace(" ", "-")}">{foto}
       <h3>Cardinale {html.escape(c["nome"])}</h3>
-      <span class="label">{g} {data_it(c["data"])} · {c["eta"]} anni</span>
+      <span class="label">{g} {data_it(c["data"])} · <span class="nb">{c["eta"]} anni</span></span>
       <p>Il cardinale {html.escape(c["nome"])}, {html.escape(c["ruolo"])}, è morto {g} {data_it(c["data"])} all’età di {c["eta"]} anni.{el}{nota}</p>{_puntate_html(c["puntate"], per_data)}
       <ul class="fonti-cardinale">{_fonti_html(c["fonti"])}{scheda}</ul>
     </section>'''

@@ -1318,3 +1318,4 @@ details.altri > .scheda { margin-top: 0; padding-bottom: 1.1rem; }
 .card-foto figcaption { margin-top: 0.35rem; font-size: 0.72rem; line-height: 1.35; color: var(--ink-soft); }
 @media (min-width: 761px) { .cardinale:has(.card-foto) { padding-left: 9.5rem; } .card-foto { margin-left: -9.5rem; } }
 @media (max-width: 760px) { .card-foto { width: 6rem; margin-right: 1rem; } }
+.nb { white-space: nowrap; }

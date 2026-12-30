@@ -15,7 +15,9 @@
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/02/21/0151/00292.html"
     ]
    ],
-   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_pengo_p.html"
+   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_pengo_p.html",
+   "foto": "pengo.webp",
+   "credito": "Vatican Media"
   },
   {
    "nome": "Jean-Baptiste Pham Minh Mân",
@@ -31,7 +33,9 @@
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/03/26/0234/00462.html"
     ]
    ],
-   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_pham-minh-man_jb.html"
+   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_pham-minh-man_jb.html",
+   "foto": "pham.webp",
+   "credito": "Vatican Media"
   },
   {
    "nome": "Paul Emil Tscherrig",
@@ -54,7 +58,9 @@
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/05/15/0412/00808.html"
     ]
    ],
-   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_tscherrig_ep.html"
+   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_tscherrig_ep.html",
+   "foto": "tscherrig.webp",
+   "credito": "Vatican Media"
   },
   {
    "nome": "Camillo Ruini",
@@ -76,7 +82,9 @@
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/06/18/0531/01004.html"
     ]
    ],
-   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_ruini_c.html"
+   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_ruini_c.html",
+   "foto": "ruini.webp",
+   "credito": "Vatican Media"
   },
   {
    "nome": "Júlio Duarte Langa",
@@ -92,7 +100,9 @@
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/08/05/0620/01149.html"
     ]
    ],
-   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_langa_jd.html"
+   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_langa_jd.html",
+   "foto": "langa.webp",
+   "credito": "Vatican Media"
   },
   {
    "nome": "Paolo Romeo",
@@ -108,7 +118,9 @@
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/26/0841/01558.html"
     ]
    ],
-   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_romeo_p.html"
+   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_romeo_p.html",
+   "foto": "romeo.webp",
+   "credito": "Vatican Media"
   },
   {
    "nome": "Justin Rigali",
@@ -125,7 +137,9 @@
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/26/1050/01941.html"
     ]
    ],
-   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_rigali_jf.html"
+   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_rigali_jf.html",
+   "foto": "rigali.webp",
+   "credito": "Vatican Media"
   },
   {
    "nome": "Julián Herranz Casado",
@@ -166,7 +180,9 @@
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/30/1058/01060.html"
     ]
    ],
-   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_arizmendiesquivel_f.html"
+   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_arizmendiesquivel_f.html",
+   "foto": "arizmendi.webp",
+   "credito": "Vatican Media"
   }
  ],
  "fonti_eta": [
