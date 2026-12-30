@@ -14,7 +14,8 @@
      "Sala Stampa della Santa Sede, Bollettino n. 151: telegramma del Papa per la morte del cardinale Polycarp Pengo",
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/02/21/0151/00292.html"
     ]
-   ]
+   ],
+   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_pengo_p.html"
   },
   {
    "nome": "Jean-Baptiste Pham Minh Mân",
@@ -29,7 +30,8 @@
      "Sala Stampa della Santa Sede, Bollettino n. 234: telegramma del Papa per la morte del cardinale Jean-Baptiste Pham Minh Mân",
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/03/26/0234/00462.html"
     ]
-   ]
+   ],
+   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_pham-minh-man_jb.html"
   },
   {
    "nome": "Paul Emil Tscherrig",
@@ -51,7 +53,8 @@
      "Sala Stampa della Santa Sede, Bollettino n. 412: Cappella Papale per le esequie del cardinale Paul Emil Tscherrig",
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/05/15/0412/00808.html"
     ]
-   ]
+   ],
+   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_tscherrig_ep.html"
   },
   {
    "nome": "Camillo Ruini",
@@ -72,7 +75,8 @@
      "Sala Stampa della Santa Sede, Bollettino n. 531: Cappella Papale per le esequie del cardinale Camillo Ruini",
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/06/18/0531/01004.html"
     ]
-   ]
+   ],
+   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_ruini_c.html"
   },
   {
    "nome": "Júlio Duarte Langa",
@@ -87,7 +91,8 @@
      "Sala Stampa della Santa Sede, Bollettino n. 620: telegramma del Papa per la morte del cardinale Júlio Duarte Langa",
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/08/05/0620/01149.html"
     ]
-   ]
+   ],
+   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_langa_jd.html"
   },
   {
    "nome": "Paolo Romeo",
@@ -102,7 +107,8 @@
      "Sala Stampa della Santa Sede, Bollettino n. 841: telegramma del Papa per la morte del cardinale Paolo Romeo",
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/10/26/0841/01558.html"
     ]
-   ]
+   ],
+   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_romeo_p.html"
   },
   {
    "nome": "Justin Rigali",
@@ -118,7 +124,8 @@
      "Sala Stampa della Santa Sede, Bollettino n. 1050: telegramma del Papa per la morte del cardinale Justin Rigali",
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/26/1050/01941.html"
     ]
-   ]
+   ],
+   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_rigali_jf.html"
   },
   {
    "nome": "Julián Herranz Casado",
@@ -140,7 +147,10 @@
      "Sala Stampa della Santa Sede, Bollettino n. 1059: Cappella Papale per le esequie del cardinale Julián Herranz Casado",
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/30/1059/01959.html"
     ]
-   ]
+   ],
+   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_herranz_j.html",
+   "foto": "herranz.webp",
+   "credito": "Vatican Media - Romano Siciliani"
   },
   {
    "nome": "Felipe Arizmendi Esquivel",
@@ -155,7 +165,8 @@
      "Sala Stampa della Santa Sede, Bollettino n. 1058: telegramma del Papa per la morte del cardinale Felipe Arizmendi Esquivel",
      "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/12/30/1058/01060.html"
     ]
-   ]
+   ],
+   "scheda": "https://press.vatican.va/content/salastampa/it/documentation/cardinali_biografie/cardinali_bio_arizmendiesquivel_f.html"
   }
  ],
  "fonti_eta": [

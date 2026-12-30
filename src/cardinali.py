@@ -43,12 +43,16 @@ def cardinali(puntate):
         g = GIORNI[datetime.date.fromisoformat(c['data']).weekday()]
         nota = f' {html.escape(c["nota"])}' if c.get('nota') else ''
         el = ' Aveva meno di 80 anni ed era quindi tra i cardinali elettori.' if c.get('elettore') else ''
+        # ritratto (facoltativo): file in public/img/cardinali/, 400x500, con il credito
+        foto = (f'''
+      <figure class="card-foto"><img src="/img/cardinali/{c["foto"]}" width="400" height="500" loading="lazy" decoding="async" alt="Il cardinale {html.escape(c["nome"])}"><figcaption>Foto {html.escape(c["credito"])}</figcaption></figure>''' if c.get('foto') else '')
+        scheda = f'<li><a href="{c["scheda"]}">Sala Stampa della Santa Sede, scheda biografica del cardinale</a></li>' if c.get('scheda') else ''
         sezioni += f'''
-    <section class="viaggio" id="{c["nome"].lower().replace(" ", "-")}">
+    <section class="viaggio cardinale" id="{c["nome"].lower().replace(" ", "-")}">{foto}
       <h3>Cardinale {html.escape(c["nome"])}</h3>
       <span class="label">{g} {data_it(c["data"])} · {c["eta"]} anni</span>
       <p>Il cardinale {html.escape(c["nome"])}, {html.escape(c["ruolo"])}, è morto {g} {data_it(c["data"])} all’età di {c["eta"]} anni.{el}{nota}</p>{_puntate_html(c["puntate"], per_data)}
-      <ul class="fonti-cardinale">{_fonti_html(c["fonti"])}</ul>
+      <ul class="fonti-cardinale">{_fonti_html(c["fonti"])}{scheda}</ul>
     </section>'''
     elenco = ', '.join(f'{c["nome"]} ({data_it(c["data"])[:-5]})' for c in sorted(morti, key=lambda c: c['data']))
     bric, bld = _briciole([('Home', '/'), (SERIE, '/filo/'), ('Cardinali morti nel 2026', None)])
