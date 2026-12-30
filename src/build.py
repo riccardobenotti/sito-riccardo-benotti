@@ -233,6 +233,11 @@ def home_settimana():
                      f'\n    <div class="sett-due{' sett-modulo' if NL_ON and NL_MODULO else ''}">{podcast_box_home()}{newsletter_home()}</div>{numeri_home("it")}')
 
 
+def conta_altri(b):
+    """Home: nei gruppi da aprire («Altri 9 articoli») il numero si conta da solo, al posto del segnaposto <!--n-->."""
+    return re.sub(r'<details class="altri">.*?</details>', lambda m: m[0].replace('<!--n-->', str(len(re.findall(r'<li class="(?:voce|libro)">', m[0])))), b, flags=re.S)
+
+
 def home_mese():
     return _sez_filo('mese', 'il filo del mese', '/filo/mese/', mese_home())
 
@@ -571,7 +576,7 @@ def main():
     ES_ALT.clear(); ES_ALT.update(calcola_es_alt(puntate, ES_MAP))
 
     # Home IT
-    body = (SRC / 'body_it.html').read_text().replace('{{FILO}}</section>', home_items(puntate) + '</section>' + home_settimana() + home_mese()).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('it')).replace('{{N_PUNTATE}}', str(len(puntate)))
+    body = conta_altri((SRC / 'body_it.html').read_text()).replace('{{FILO}}</section>', home_items(puntate) + '</section>' + home_settimana() + home_mese()).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('it')).replace('{{N_PUNTATE}}', str(len(puntate)))
     page = head('it', 'Riccardo Benotti – Giornalista e autore',
                 'Riccardo Benotti, giornalista professionista e autore, caposervizio del SIR. Segue il Papa e la Santa Sede e studia l’intelligenza artificiale nel giornalismo.',
                 '/', alt=[('it', '/'), ('en', '/en/'), ('x-default', '/')], og_type='profile', jsonld=ld_home(), extra=CSS_SPOTIFY_HOME)
@@ -579,7 +584,7 @@ def main():
     write('/', page); urls.append(('/', oggi))
 
     # Home EN
-    body = (SRC / 'body_en.html').read_text()
+    body = conta_altri((SRC / 'body_en.html').read_text())
     punt_en0 = [puntata_en(x, EN_MAP[x['slug']]) for x in puntate if x['slug'] in EN_MAP]
     body = (body.replace('{{FILO_EN}}', home_items_en(punt_en0)).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('en'))
             .replace('{{N_PUNTATE_EN}}', str(len(punt_en0))).replace('{{N_PUNTATE}}', str(len(puntate))))
@@ -594,7 +599,7 @@ def main():
     # Home ES
     punt_es0 = [puntata_es(x, ES_MAP[x['slug']]) for x in puntate if x['slug'] in ES_MAP]
     if punt_es0:
-        body = (SRC / 'body_es.html').read_text()
+        body = conta_altri((SRC / 'body_es.html').read_text())
         body = (body.replace('{{FILO_ES}}', home_items_es(punt_es0)).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('es'))
                 .replace('{{N_PUNTATE}}', str(len(puntate))))
         ld = {"@context": "https://schema.org", "@graph": [{**person_ld(), "jobTitle": "Jefe de sección",
