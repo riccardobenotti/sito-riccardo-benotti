@@ -1,0 +1,16 @@
+name: Prova macchine
+on:
+  push:
+    branches: [prova-macchine]
+permissions: {}
+jobs:
+  prova:
+    strategy:
+      fail-fast: false
+      matrix:
+        m: [ubuntu-slim, ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.m }}
+    timeout-minutes: 3
+    steps:
+      - shell: bash
+        run: python3 --version || true; git --version; tar --version | head -1; node --version || true
