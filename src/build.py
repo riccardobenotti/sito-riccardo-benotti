@@ -469,7 +469,7 @@ def ld_home():
                                         "isPartOf": {"@type": "Periodical", "name": "Mediascapes journal", "issn": "2282-2542"}}},
               "pageStart": "181", "pageEnd": "198", "isAccessibleForFree": True,
               "license": "https://creativecommons.org/licenses/by/4.0/",
-              "url": "https://rosa.uniroma1.it/rosa03/mediascapes/article/view/19572"})
+              "url": "https://rosa.uniroma1.it/rosa03/mediascapes/article/view/19572", "sameAs": "https://www.wikidata.org/wiki/Q143390795"})
     g.append({"@type": "ScholarlyArticle", "name": "Intelligenza artificiale e giornalismo. Oltre l'automazione: criteri etici e modelli alternativi di integrazione",
               "alternateName": "Artificial Intelligence and Journalism. Beyond Automation: Ethical Criteria and Alternative Integration Models",
               "author": {"@id": SITE + "/#riccardo-benotti"}, "datePublished": "2026-12", "inLanguage": "it",
@@ -478,7 +478,7 @@ def ld_home():
                            "isPartOf": {"@type": "Periodical", "name": "Problemi dell'informazione", "issn": "0390-5195"}},
               "pageStart": "351", "pageEnd": "365",
               "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1445/122524"},
-              "url": "https://doi.org/10.1445/122524", "sameAs": "https://doi.org/10.1445/122524"})
+              "url": "https://doi.org/10.1445/122524", "sameAs": ["https://doi.org/10.1445/122524", "https://www.wikidata.org/wiki/Q142434962"]})
     g.append({"@type": "ScholarlyArticle", "name": "Educare al discernimento algoritmico. Responsabilità, relazione e giudizio professionale nel giornalismo cattolico",
               "alternateName": "Educating for Algorithmic Discernment: Responsibility, Relationship, and Professional Judgment in Catholic Journalism",
               "author": {"@id": SITE + "/#riccardo-benotti"}, "datePublished": "2026-11", "inLanguage": "it",
@@ -486,7 +486,7 @@ def ld_home():
               "isPartOf": {"@type": "PublicationIssue", "issueNumber": "30", "datePublished": "2026-11",
                            "isPartOf": {"@type": "Periodical", "name": "IUSVEducation", "issn": "2283-642X"}},
               "pageStart": "36", "pageEnd": "49",
-              "url": "https://iusveducation.it/educare-al-discernimento-algoritmico-responsabilita-relazione-e-giudizio-professionale-nel-giornalismo-cattolico/"})
+              "url": "https://iusveducation.it/educare-al-discernimento-algoritmico-responsabilita-relazione-e-giudizio-professionale-nel-giornalismo-cattolico/", "sameAs": "https://www.wikidata.org/wiki/Q142434940"})
     return {"@context": "https://schema.org", "@graph": g}
 
 
