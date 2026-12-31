@@ -179,9 +179,51 @@
   }
  ]
 }</script>
+<link rel="preload" as="image" media="(min-width: 761px)" imagesrcset="/img/filo/anno-2026-800.webp 800w, /img/filo/anno-2026-1200.webp 1200w, /img/filo/anno-2026-1600.webp 1600w, /img/filo/anno-2026-2400.webp 2400w" imagesizes="100vw">
+<link rel="preload" as="image" media="(max-width: 760px)" imagesrcset="/img/filo/anno-2026-v-800.webp 800w, /img/filo/anno-2026-v-1200.webp 1200w" imagesizes="100vw">
+<style>
+section.an-cop,header.an-cop{padding:0;margin:0;border:0}
+.an-cop{position:relative;background:#101C2A;color:#F3F1EC;overflow:hidden;isolation:isolate}
+.an-cop picture{display:block}
+.an-cop img{display:block;width:100%;height:100%;object-fit:cover}
+.an-in{max-width:74rem;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.an-serie{display:flex;align-items:center;gap:0.7rem;margin:0;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.15;color:#E3C67F}
+.an-serie .filo-nodo{width:2.4rem}
+.an-serie .filo-nodo path{stroke:#E3C67F}
+.an-serie a{color:inherit;text-decoration:none}
+.an-cop h1,.an-cop h2{font-family:var(--display);font-weight:600;color:#fff;letter-spacing:-0.022em;line-height:0.98;margin:0;text-wrap:balance;border:0;padding:0}
+.an-cop h2 a{color:inherit;text-decoration:none}
+.an-dek{font-family:var(--display);margin:0;color:#F3F1EC;text-wrap:balance}
+.an-vai{display:inline-flex;align-items:center;gap:0.55rem;font-weight:700;font-size:1.02rem;color:#101C2A;background:#E3C67F;border-radius:3px;padding:0.72rem 1.15rem;text-decoration:none}
+.an-vai:hover{background:#F0DCA6}
+.an-cop a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.an-cr{font-size:0.8rem;line-height:1.4;color:#C9D2DA;margin:0}
+.an-home h2 a::after{content:"";position:absolute;inset:0;z-index:1}
+.an-home .an-vai,.an-home .an-serie a{position:relative;z-index:2}
+@media (min-width:761px){
+ .an-cop{height:clamp(33rem,78vh,50rem)}
+ .an-home{height:clamp(31rem,70vh,43rem)}
+ .an-cop picture{position:absolute;inset:0;z-index:-2}
+ .an-cop img{object-position:50% 12%}
+ .an-cop::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,20,31,.94) 0%,rgba(11,20,31,.88) 26%,rgba(11,20,31,.62) 40%,rgba(11,20,31,.12) 54%,rgba(11,20,31,0) 64%)}
+ .an-in{height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(1rem,2.2vh,1.5rem);align-items:flex-start}
+ .an-cop h1,.an-cop h2{font-size:clamp(3.1rem,6.3vw,5.5rem);max-width:6.6em}
+ html[lang=en] .an-cop h1,html[lang=en] .an-cop h2{font-size:clamp(2.7rem,5.35vw,4.8rem)}
+ .an-dek{font-size:clamp(1.12rem,1.55vw,1.32rem);line-height:1.45;max-width:24em}
+ .an-cr{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:0.7rem;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9);z-index:2}
+}
+@media (max-width:760px){
+ .an-cop picture{position:relative;height:min(112vw,66vh)}
+ .an-cop picture::after{content:"";position:absolute;inset:auto 0 -1px;height:34%;background:linear-gradient(180deg,rgba(16,28,42,0),#101C2A)}
+ .an-cop img{object-position:50% 12%}
+ .an-in{position:relative;z-index:1;margin-top:-2.6rem;padding-bottom:1.5rem;display:grid;gap:0.85rem;justify-items:start}
+ .an-cop h1,.an-cop h2{font-size:clamp(2.7rem,13.4vw,3.7rem)}
+ .an-dek{font-size:1.12rem;line-height:1.45}
+}
+</style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5dbe16ea38a5458b937287b9e55afe86"}'></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="0d3330b8-92c9-42f3-9a3a-1fcf07b22b20" data-domains="riccardobenotti.it" data-exclude-hash="true" data-performance="true" data-errors="true"></script>
-<script defer src="/statistiche.js?v=ec74e7ef"></script>
+<script defer src="/statistiche.js?v=a54934bd"></script>
 </head>
 <body>
 <a class="salta" href="#contenuto">Skip to content</a>
@@ -211,7 +253,8 @@
   </div>
 </nav>
 <script>(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');if(!b||!m)return;m.classList.add('js');function imposta(o){b.setAttribute('aria-expanded',String(o));m.classList.toggle('aperto',o);}b.addEventListener('click',function(){imposta(b.getAttribute('aria-expanded')!=='true');});m.addEventListener('click',function(e){if(e.target.closest('a'))imposta(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){imposta(false);b.focus();}});})();</script>
-<main id="contenuto"><div class="wrap" id="top">
+<main id="contenuto"><section class="an-cop an-home" aria-label="Leo, the Thread of the Year"><picture><source media="(max-width: 760px)" srcset="/img/filo/anno-2026-v-800.webp 800w, /img/filo/anno-2026-v-1200.webp 1200w" sizes="100vw"><img src="/img/filo/anno-2026-1600.webp" srcset="/img/filo/anno-2026-800.webp 800w, /img/filo/anno-2026-1200.webp 1200w, /img/filo/anno-2026-1600.webp 1600w, /img/filo/anno-2026-2400.webp 2400w" sizes="100vw" width="1600" height="1067" alt="Leo XIV in prayer before the graves of migrants in the cemetery of Lampedusa, 4 July 2026" fetchpriority="high"></picture><div class="an-in"><p class="an-serie"><svg class="filo-nodo" viewBox="0 0 56 16" aria-hidden="true"><path d="M1 9.5 H19 C 23 9.5 25.5 7.6 26.6 5.2 C 27.8 2.6 31.4 2.8 31.6 5.6 C 31.8 8.4 28.2 9.9 25.2 9.2 C 23 8.7 22.5 10.4 24.6 10.7 C 29 11.3 34 9.5 37 9.5 H55"/></svg><span>Leo, the Thread of the Year</span></p><h2><a href="/en/filo/year/2026/">2026, the year without an alibi</a></h2><p class="an-dek">Leo XIV’s 2026 begins with Caracas and ends with Havana. In between is a Pope who takes away the excuses of those who use God to wage war, of those who hide behind an algorithm, of a Church that closed its door to victims.</p><a class="an-vai" href="/en/filo/year/2026/">Read the editorial <span aria-hidden="true">→</span></a><p class="an-cr">Photo Vatican Media</p></div></section>
+<div class="wrap" id="top">
   <aside class="nov-striscia" aria-label="The new book">
     <a href="#books"><img src="/img/cover-disegno-leone.webp" width="300" height="424" alt=""><span class="nov-s-testo"><span class="nov-s-lab">The new book</span> <strong>Il disegno di Leone</strong> <span class="nov-s-data">Out on 29 January<span class="piu"> 2027</span></span></span></a>
     <a class="nov-s-btn" href="https://amzn.eu/d/0iAHLnCG" rel="noopener">Pre-order<span class="piu"> on Amazon</span></a>

@@ -620,6 +620,7 @@ def _indice_mese(lang, voci, alt):
     <h1>{T["h1"]}</h1>
     {SEGNO}
     <p class="intro">{intro}</p>
+    {riga_anno(lang)}
     <ol class="lista-mese filo-linea">{righe}
     </ol>
   </main>

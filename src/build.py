@@ -586,8 +586,8 @@ def main():
     body = conta_altri((SRC / 'body_it.html').read_text()).replace('{{FILO}}</section>', home_items(puntate) + '</section>' + home_settimana() + home_mese()).replace('{{SEGNO}}', SEGNO_HOME).replace('{{CONTATTO}}', contatto('it')).replace('{{N_PUNTATE}}', str(len(puntate)))
     page = head('it', 'Riccardo Benotti – Giornalista e autore',
                 'Riccardo Benotti, giornalista professionista e autore, caposervizio del SIR. Segue il Papa e la Santa Sede e studia l’intelligenza artificiale nel giornalismo.',
-                '/', alt=[('it', '/'), ('en', '/en/'), ('x-default', '/')], og_type='profile', jsonld=ld_home(), extra=CSS_SPOTIFY_HOME)
-    page += nav('it', True, '/en/') + '<main id="contenuto">' + body + '</main>' + JS_TEL + footer('it') + COPY_JS + newsletter_js() + '</body>\n</html>\n'
+                '/', alt=[('it', '/'), ('en', '/en/'), ('x-default', '/')], og_type='profile', jsonld=ld_home(), extra=CSS_SPOTIFY_HOME + anno_home('it')[1])
+    page += nav('it', True, '/en/') + '<main id="contenuto">' + anno_home('it')[0] + body + '</main>' + JS_TEL + footer('it') + COPY_JS + newsletter_js() + '</body>\n</html>\n'
     write('/', page); urls.append(('/', oggi))
 
     # Home EN
@@ -599,8 +599,8 @@ def main():
           "description": "Italian journalist and author, senior editor at SIR – Servizio Informazione Religiosa, the news agency of the Italian Bishops' Conference, accredited to the Holy See Press Office."}]}
     page = head('en', 'Riccardo Benotti – Journalist and author',
                 'Riccardo Benotti, Italian journalist and author, senior editor at SIR. He covers the Pope and the Holy See and studies how AI is changing journalism.',
-                '/en/', alt=[('it', '/'), ('en', '/en/'), ('x-default', '/')], og_type='profile', jsonld=ld)
-    page += nav('en', True, '/') + '<main id="contenuto">' + body + '</main>' + JS_TEL + footer('en') + COPY_JS + '</body>\n</html>\n'
+                '/en/', alt=[('it', '/'), ('en', '/en/'), ('x-default', '/')], og_type='profile', jsonld=ld, extra=anno_home('en')[1])
+    page += nav('en', True, '/') + '<main id="contenuto">' + anno_home('en')[0] + body + '</main>' + JS_TEL + footer('en') + COPY_JS + '</body>\n</html>\n'
     write('/en/', page); urls.append(('/en/', oggi))
 
     # Home ES
@@ -613,14 +613,15 @@ def main():
               "description": "Periodista y autor italiano, jefe de sección del SIR – Servizio Informazione Religiosa, la agencia de noticias de la Conferencia Episcopal Italiana, acreditado ante la Oficina de Prensa de la Santa Sede."}]}
         page = head('es', 'Riccardo Benotti – Periodista y autor',
                     'Riccardo Benotti, periodista y autor italiano, jefe de sección del SIR. Sigue al Papa y a la Santa Sede y estudia cómo la IA cambia el periodismo.',
-                    '/es/', alt=[('it', '/'), ('en', '/en/'), ('es', '/es/'), ('x-default', '/')], og_type='profile', jsonld=ld)
-        page += nav('es', True, '/') + '<main id="contenuto">' + body + '</main>' + JS_TEL + footer('es') + COPY_JS + '</body>\n</html>\n'
+                    '/es/', alt=[('it', '/'), ('en', '/en/'), ('es', '/es/'), ('x-default', '/')], og_type='profile', jsonld=ld, extra=anno_home('es')[1])
+        page += nav('es', True, '/') + '<main id="contenuto">' + anno_home('es')[0] + body + '</main>' + JS_TEL + footer('es') + COPY_JS + '</body>\n</html>\n'
         write('/es/', page); urls.append(('/es/', oggi))
 
     EN_COPPIE.clear(); EN_COPPIE.update(coppie_en(EN_MAP))
     TEMI = calcola_temi(puntate)
     urls += archivio(puntate)
     urls += filo_mese(puntate)
+    urls += filo_anno(puntate)
     u_en, punt_en = filo_en(puntate, EN_MAP)
     urls += u_en
     en_coppie = {p['url_it']: p['url'] for p in punt_en}
@@ -645,6 +646,9 @@ def main():
     # editoriali del filo del mese tradotti
     en_coppie.update(MESE_EN)
     es_coppie.update(MESE_ES)
+    # editoriale dell'anno
+    en_coppie.update(ANNO_EN)
+    es_coppie.update(ANNO_ES)
     urls += libri()
     urls += podcast()
     urls += newsletter()
@@ -722,6 +726,13 @@ def main():
                 news += (f'  <url><loc>{SITE}{base}{v.get("slug", v["mese"])}/</loc><news:news><news:publication><news:name>Riccardo Benotti</news:name>'
                          f'<news:language>{lang}</news:language></news:publication><news:publication_date>{v["pubblicato"]}</news:publication_date>'
                          f'<news:title>{html.escape(v["titolo"])}</news:title></news:news></url>\n')
+    # e l'editoriale dell'anno
+    for v in (json.loads((ROOT / 'data' / 'anno.json').read_text()) if (ROOT / 'data' / 'anno.json').exists() else []):
+        if adesso - datetime.datetime.fromisoformat(v['pubblicato']) <= datetime.timedelta(hours=48):
+            for lang in [x for x in ('it', 'en', 'es') if x in v]:
+                news += (f'  <url><loc>{SITE}{ANNO_T[lang]["base"]}{v["anno"]}/</loc><news:news><news:publication><news:name>Riccardo Benotti</news:name>'
+                         f'<news:language>{lang}</news:language></news:publication><news:publication_date>{v["pubblicato"]}</news:publication_date>'
+                         f'<news:title>{html.escape(typo(v[lang]["titolo"]))}</news:title></news:news></url>\n')
     write('/sitemap-news.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
           'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + news + '</urlset>\n')
     # scheda per assistenti IA (llms.txt)
@@ -739,6 +750,7 @@ EN_MAP = {}
 EN_COPPIE = {}
 exec((SRC / 'archivio.py').read_text())
 exec((SRC / 'mese.py').read_text())
+exec((SRC / 'anno.py').read_text())
 exec((SRC / 'filo_en.py').read_text())
 exec((SRC / 'filo_es.py').read_text())
 exec((SRC / 'temi.py').read_text())

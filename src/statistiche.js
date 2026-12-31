@@ -10,6 +10,7 @@
     [/^\/$/, 'Home'],
     [/^\/filo\/\d{4}-\d\d-\d\d/, 'Puntata'],
     [/^\/filo\/(mese|month|mes)\/\d/, 'Editoriale del mese'],
+    [/^\/filo\/(anno|year|anual)\/\d/, 'Editoriale dell’anno'],
     [/^\/filo\/(leone-xiv-in-numeri|leon-xiv-en-cifras)\//, 'Leone XIV in numeri'],
     [/^\/filo\/temi\/./, 'Tema'],
     [/^\/filo\/viaggi\/./, 'Viaggio'],
