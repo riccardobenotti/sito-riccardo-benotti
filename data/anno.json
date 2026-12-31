@@ -121,7 +121,7 @@
     "Dentro la Chiesa vale la stessa regola. Alla Fraternità San Pio X, che a luglio ha consacrato quattro vescovi senza mandato, la Dottrina della Fede nega lo stato di necessità, che nel diritto è la scusa più nobile. Ma l'alibi più scomodo è un altro. L'8 gennaio, parlando degli abusi ai cardinali, il Papa dice che tante volte lo scandalo nella Chiesa \"è perché la porta è stata chiusa\". Poi riferisce la confidenza di una vittima: la cosa più dolorosa era che \"nessun vescovo voleva ascoltarla\". A novembre, sul volo da Lima, si rivolge ai vescovi e a chi lavora nelle diocesi, e dice voi: \"Dovete essere voi ad assumervi realmente la responsabilità\". L'11 dicembre parla di chi ha \"lasciato una porta chiusa\", e dice noi: \"Tutti noi che abbiamo responsabilità di governo dobbiamo porci questa domanda\". **Per rispondere di una porta rimasta chiusa non occorre averla chiusa di persona. Basta averla potuta aprire e non averlo fatto.**",
     "A contare i risultati, l'anno è magro. A febbraio scade il New START. A giugno il Papa accoglie \"con soddisfazione\" l'accordo tra Stati Uniti e Iran, che regge tre settimane. A luglio arriva lo scisma lefebvriano. Nella notte tra il 29 e il 30 dicembre, a poche ore dalla tregua di Capodanno, missili e droni russi colpiscono Kiev e altre città ucraine. Qualcosa si ottiene, la tregua che apre un corridoio per i civili di Oleshky, nell'Ucraina occupata, e quella di Natale, breve e imperfetta. Nessuno può dire quanto vi abbia contribuito il Papa. Eppure anche un appello inascoltato lascia un segno. **Non ferma una guerra, ma toglie a chi la fa la possibilità di dire che nessuno glielo aveva chiesto.**",
     "Resta l'obiezione dei nomi. Un Papa che chiede a tutti di rispondere può lasciare in bianco la riga del responsabile? Nei quasi seicento testi del 2026 raccolti in italiano sul sito della Santa Sede la parola alibi compare, salvo sviste, una volta sola. È il 10 dicembre, e il Papa parla ai giuristi cattolici del loro mestiere. Ma la frase tocca proprio questo punto. La prudenza, dice Leone XIV, \"può venire ridotta a un alibi per l'omissione\", mentre quella vera \"non è la virtù di chi si astiene: è il coraggio di decidere bene\".",
-    "Il 9 gennaio, sei giorni dopo Caracas, Leone XIV dice ai diplomatici che \"è stato infranto il principio\" che vietava di violare con la forza i confini altrui. C'è l'atto, manca il soggetto, eppure un mese prima dell'attacco, parlando del Venezuela, gli Stati Uniti li aveva nominati. Ad aprile non fa il nome di Trump, ma la minaccia contro un popolo intero, quello iraniano, la nomina e la giudica: \"Questo veramente non è accettabile\". Il 30 dicembre, due giorni dopo L'Avana, chiama al dialogo \"le autorità degli Stati Uniti d'America e di Cuba\". C'è il soggetto, manca l'atto. La diplomazia ha una buona ragione: chi accusa una parte rischia di non poterle chiedere più niente. A ottobre, dal Gemelli, tre giorni dopo l'intervento al polmone, il Papa ha potuto chiedere a Putin la tregua di Oleshky. Ma torna in mente la frase che lui stesso ha scritto sulle armi autonome. **Si può \"separare l'atto dal soggetto responsabile\" anche con le parole?**",
+    "Il 9 gennaio, sei giorni dopo Caracas, Leone XIV dice ai diplomatici che \"è stato infranto il principio\" che vietava di violare con la forza i confini altrui. C'è l'atto, manca il soggetto, eppure un mese prima dell'attacco, parlando del Venezuela, gli Stati Uniti li aveva nominati. Ad aprile non fa il nome di Trump, ma la minaccia contro un popolo intero, quello iraniano, la nomina e la giudica: \"Questo veramente non è accettabile\". Due settimane dopo, in aereo, parla degli \"attacchi di Israele e Stati Uniti contro l'Iran\". Nei testi ufficiali dell'anno è l'unica volta in cui l'atto e il soggetto stanno nella stessa frase. Il 30 dicembre, due giorni dopo L'Avana, chiama al dialogo \"le autorità degli Stati Uniti d'America e di Cuba\". C'è il soggetto, manca l'atto. La diplomazia ha una buona ragione: chi accusa una parte rischia di non poterle chiedere più niente. A ottobre, dal Gemelli, tre giorni dopo l'intervento al polmone, il Papa ha potuto chiedere a Putin la tregua di Oleshky. Ma torna in mente la frase che lui stesso ha scritto sulle armi autonome. **Si può \"separare l'atto dal soggetto responsabile\" anche con le parole?**",
     "Il filo dell'anno è un avverbio, altrove. Il 23 dicembre, nella catechesi di Natale, Leone XIV definisce \"erronea e sconfortante\" l'idea di \"un Dio remoto, ripiegato su sé stesso, indifferente ed estraneo alle vicende umane\". Due giorni dopo, in San Pietro, ricorda che il Verbo \"ha posto la sua tenda\" in mezzo a noi. **Un Dio lontano avrebbe un alibi. Quello di Betlemme vi ha rinunciato.**"
    ],
    "fonti": [
@@ -147,6 +147,12 @@
      "29 marzo",
      "Omelia della Domenica delle Palme",
      "https://www.vatican.va/content/leo-xiv/it/homilies/2026/documents/20260329-palme.html",
+     "it"
+    ],
+    [
+     "23 aprile",
+     "Conferenza stampa sul volo di ritorno dalla Guinea Equatoriale",
+     "https://www.vatican.va/content/leo-xiv/it/speeches/2026/april/documents/20260423-guinea-volo-ritorno.html",
      "it"
     ],
     [
@@ -321,8 +327,242 @@
     [
      "in San Pietro",
      "2026-12-25"
+    ],
+    [
+     "in aereo, parla",
+     "2026-04-23"
     ]
-   ]
+   ],
+   "dati": {
+    "titolo": "Il 2026 contato giorno per giorno",
+    "intro": "L’editoriale legge l’anno nelle parole del Papa. Qui l’anno è contato sull’archivio quotidiano del pontificato: 364 giornate, dal 1° gennaio al 30 dicembre, e i 584 testi pubblicati in italiano dalla Santa Sede.",
+    "numeri": {
+     "titolo": "Il 2026 in cifre",
+     "sotto": "Viaggi, nomine, udienze e testi di Leone XIV, contati sugli atti ufficiali fino al 30 dicembre.",
+     "celle": [
+      [
+       "5",
+       "viaggi apostolici, in 10 Paesi"
+      ],
+      [
+       "35",
+       "giornate in viaggio"
+      ],
+      [
+       "255",
+       "giorni con almeno un discorso, un’omelia, una catechesi o un Angelus"
+      ],
+      [
+       "248",
+       "vescovi nominati, 87 per trasferimento"
+      ],
+      [
+       "817",
+       "udienze a persone e gruppi"
+      ],
+      [
+       "39",
+       "udienze a capi di Stato e di governo"
+      ],
+      [
+       "41",
+       "udienze generali"
+      ],
+      [
+       "57",
+       "Angelus e Regina Caeli"
+      ],
+      [
+       "13",
+       "colloqui telefonici resi noti"
+      ]
+     ],
+     "testi_titolo": "Quasi seicento testi",
+     "testi_sotto": "pubblicati sul Bollettino e su vatican.va",
+     "testi": [
+      [
+       "Discorsi",
+       299,
+       "#D2AE5C"
+      ],
+      [
+       "Omelie",
+       83,
+       "#A98E53"
+      ],
+      [
+       "Catechesi e Angelus",
+       97,
+       "#8FA3B3"
+      ],
+      [
+       "Messaggi e lettere",
+       113,
+       "#7D8C99"
+      ]
+     ],
+     "nota": "I viaggi: Monaco, quattro Paesi africani, Spagna, Francia, tre Paesi latinoamericani. Messaggi e lettere comprendono i videomessaggi. A questi testi si aggiunge l’enciclica Magnifica humanitas. Le udienze sono le voci dell’elenco \"Le Udienze\" del Bollettino."
+    },
+    "nomi": {
+     "titolo": "Una sola volta l’atto e il soggetto stanno insieme",
+     "testo": [
+      "L’obiezione dei nomi si può misurare. Nei testi del 2026 uno Stato di oggi compare come autore di un attacco militare in una sola frase. È il 23 aprile, sull’aereo che torna dalla Guinea Equatoriale, e il Papa risponde a una domanda sull’Iran.",
+      "L’Ucraina è nominata in 26 testi, la Russia in cinque e mai come autrice della guerra. Compare per il trattato New START, per i civili uccisi, per la fede del suo popolo, per l’invito a trattare e per la tregua di Natale."
+     ],
+     "tab": "Cinque frasi del 2026",
+     "col": [
+      "L’atto",
+      "Il soggetto"
+     ],
+     "si": "c’è",
+     "no": "manca",
+     "righe": [
+      [
+       "9 gennaio",
+       "ai diplomatici, dopo Caracas",
+       "è stato infranto il principio",
+       1,
+       0
+      ],
+      [
+       "22 febbraio",
+       "all’Angelus, a quattro anni dall’inizio",
+       "guerra contro l’Ucraina",
+       1,
+       0
+      ],
+      [
+       "23 aprile",
+       "in aereo, sull’Iran",
+       "attacchi di Israele e Stati Uniti",
+       1,
+       1
+      ],
+      [
+       "2 dicembre",
+       "in udienza, sui cristiani palestinesi",
+       "attacchi di matrice razzista e anticristiana",
+       1,
+       0
+      ],
+      [
+       "30 dicembre",
+       "in udienza, due giorni dopo L’Avana",
+       "le autorità degli Stati Uniti d’America e di Cuba",
+       0,
+       1
+      ]
+     ],
+     "nota": "Ricerca frase per frase nei testi in italiano su vatican.va. Restano fuori le parole dette ai giornalisti che la Santa Sede non ha pubblicato."
+    },
+    "telefono": {
+     "titolo": "Quattro colloqui con Kiev, nessuno con Washington",
+     "testo": [
+      "La Sala Stampa ha reso noti tredici colloqui telefonici del Papa. Con il presidente ucraino sono quattro, con quello israeliano due, con il palestinese e con il russo uno. Tra quelli resi noti non c’è la Casa Bianca. Il 7 maggio arriva però in udienza il segretario di Stato Marco Rubio."
+     ],
+     "righe": [
+      [
+       "Ucraina",
+       4
+      ],
+      [
+       "Israele",
+       2
+      ],
+      [
+       "Palestina",
+       1
+      ],
+      [
+       "Russia",
+       1
+      ],
+      [
+       "Canada",
+       1
+      ],
+      [
+       "Colombia",
+       1
+      ],
+      [
+       "Messico",
+       1
+      ],
+      [
+       "Consiglio europeo",
+       1
+      ],
+      [
+       "Tawadros II, papa copto",
+       1
+      ]
+     ]
+    },
+    "vescovi": {
+     "titolo": "Quattro nuovi vescovi su dieci sono per le Americhe",
+     "testo": [
+      "Sono 98 su 248. Il Brasile ne riceve 23, più dell’Italia, che ne ha 20. Agli Stati Uniti ne vanno 13, erano stati 18 nei primi otto mesi di pontificato. Più di uno su tre era già vescovo e cambia sede."
+     ],
+     "righe": [
+      [
+       "Americhe",
+       98,
+       "Brasile 23, Messico 14, Stati Uniti 13, Canada 11"
+      ],
+      [
+       "Europa",
+       53,
+       "Italia 20, Polonia 5, Francia 4"
+      ],
+      [
+       "Africa",
+       51,
+       "Kenya 7, Sudafrica 5, Tanzania 4"
+      ],
+      [
+       "Asia",
+       38,
+       "Filippine 9, India 7, Cina 6"
+      ],
+      [
+       "Oceania",
+       5,
+       "Australia 5"
+      ]
+     ],
+     "nota": "Per altri 3 vescovi la voce del Bollettino non permette di attribuire il Paese con certezza."
+    },
+    "cal": {
+     "titolo": "Un anno, una casella al giorno",
+     "testo": [
+      "La pausa più lunga dura sei giorni, dal 20 al 25 luglio, nel riposo di Castel Gandolfo. Dopo l’intervento al polmone del 13 ottobre ne bastano cinque per rivedere il Papa affacciato all’Angelus. Ogni casella apre la puntata di quel giorno."
+     ],
+     "leg": [
+      [
+       "v",
+       "In viaggio apostolico"
+      ],
+      [
+       "t",
+       "Un discorso, un’omelia, una catechesi o un Angelus"
+      ],
+      [
+       "o",
+       "Ricoverato al Gemelli"
+      ],
+      [
+       "n",
+       "Nessuno di questi testi"
+      ]
+     ],
+     "oggi": "giornata in corso",
+     "aria": "Calendario del 2026",
+     "niente": "nessuna puntata",
+     "nota": "I 255 giorni con almeno un testo comprendono 34 delle 35 giornate in viaggio e il 14 ottobre, quando la Santa Sede pubblica l’omelia per la conclusione dell’incontro sull’Amoris laetitia con il Papa ricoverato."
+    },
+    "fonte": "Fonte: archivio del pontificato di Leone XIV curato dall’autore, con dati certificati sul Bollettino della Sala Stampa della Santa Sede e su vatican.va. Dati al 30 dicembre 2026."
+   }
   },
   "en": {
    "titolo": "2026, the year without an alibi",
@@ -331,7 +571,7 @@
    "sommario": "Leo XIV's 2026 begins with Caracas and ends with Havana. In between is a Pope who takes away the excuses of those who use God to wage war, of those who hide behind an algorithm, of a Church that closed its door to victims. And who leaves open a question about his own words.",
    "parole_chiave": "Pope 2026 year in review, year-end editorial, Magnifica Humanitas, artificial intelligence, war, migrants, Lampedusa, abuse, Vatican diplomacy, Cuba, Venezuela, Iran, Ukraine",
    "didascalia": "Leo XIV in prayer before the graves of migrants in the cemetery of Lampedusa, 4 July 2026",
-   "nota": "Papal quotations follow the official English texts of the Holy See. The words of 7 April, spoken to journalists, are in our translation.",
+   "nota": "Papal quotations follow the official English texts of the Holy See. The words of 7 and 23 April, spoken to journalists, are in our translation.",
    "paragrafi": [
     "On 3 January, US special forces capture President Nicolás Maduro in Caracas. On 28 December, four US fighter jets bomb the port of Havana. The year of the first Pope born in the United States begins and ends like this, with his country of origin using force in someone else's home. Both times Leo XIV asks for sovereignty to be respected. Both times he does not mention the attack. The names the Pope leaves out will need a word of their own, because they are the most serious objection. But between Caracas and Havana lies a whole year, and in that year Leo XIV has taken away everyone's most convenient excuse.",
     "The excuse has a Latin name, alibi, which means \"elsewhere\". It is the defence of those who, faced with harm done, reply that they were not there. One of the oldest is in Genesis, and the Pope rereads it on 18 March. \"Where is Abel, your brother?\", God asks. \"I do not know\", Cain replies. \"Am I my brother's keeper?\" In May, in his first encyclical, Magnifica Humanitas, Leo XIV writes that \"no one is without responsibility\". We all have our own areas for action, and it is \"there\", he specifies, \"and nowhere else\", that we are called to choose. On 4 July he repeats the sentence on Lampedusa. It is the day the United States turns two hundred and fifty, and the Pope born in Chicago sends a letter of good wishes. **To the graves of the migrants he goes in person.**",
@@ -341,7 +581,7 @@
     "Within the Church the same rule applies. To the Society of Saint Pius X, which in July consecrated four bishops without a mandate, the Dicastery for the Doctrine of the Faith denies the state of necessity, which in law is the noblest of excuses. But the most uncomfortable alibi is another one. On 8 January, speaking to the cardinals about abuse, the Pope says that often the scandal in the Church \"arises from the door being closed\". Then he passes on what a victim confided to him: the most painful thing was that \"no bishop wanted to listen to her\". In November, on the flight from Lima, he turns to the bishops and to those who work in the dioceses, and he says you: \"You must be the ones who truly take responsibility\". On 11 December he speaks of those who have \"left a door closed\", and he says we: \"All of us who hold governing responsibilities must ask ourselves this question\". **To answer for a door left closed, you need not have closed it yourself. It is enough to have been able to open it and not to have done so.**",
     "Measured by results, it is a lean year. In February the New START treaty expires. In June the Pope welcomes \"with satisfaction\" the agreement between the United States and Iran, which holds for three weeks. In July comes the Lefebvrian schism. In the night between 29 and 30 December, a few hours before the New Year truce, Russian missiles and drones strike Kyiv and other Ukrainian cities. Something is achieved: the truce that opens a corridor for the civilians of Oleshky, in occupied Ukraine, and the Christmas one, brief and imperfect. No one can say how much the Pope contributed to them. Yet even an unheeded appeal leaves a mark. **It does not stop a war, but it takes away from those who wage it the chance to say that nobody had asked them to stop.**",
     "There remains the objection about the names. Can a Pope who asks everyone to answer for themselves leave blank the line where the person responsible should be? In the nearly six hundred texts from 2026 collected in Italian on the Holy See's website the word alibi appears, oversights aside, only once. It is 10 December, and the Pope is speaking to Catholic jurists about their profession. But the sentence touches this very point. Prudence, says Leo XIV, \"can be reduced to an excuse for inaction\" (in the Italian original the word is alibi), while true prudence \"is not the virtue of those who abstain: it is the courage to decide well\".",
-    "On 9 January, six days after Caracas, Leo XIV tells the diplomats that \"the principle\" that forbade the use of force to violate the borders of others \"has been completely undermined\". The act is there, the subject is missing, and yet a month before the attack, speaking of Venezuela, he had named the United States. In April he does not name Trump, but the threat against an entire people, the people of Iran, he names and judges: \"This truly is not acceptable\". On 30 December, two days after Havana, he calls to dialogue \"the authorities in the United States of America and Cuba\". The subject is there, the act is missing. Diplomacy has a good reason: whoever accuses one side risks being unable to ask anything more of it. In October, from the Gemelli hospital, three days after the operation on his lung, the Pope was able to ask Putin for the Oleshky truce. But the sentence he himself wrote about autonomous weapons comes back to mind. **Can \"separating an action from the person responsible for it\" be done with words too?**",
+    "On 9 January, six days after Caracas, Leo XIV tells the diplomats that \"the principle\" that forbade the use of force to violate the borders of others \"has been completely undermined\". The act is there, the subject is missing, and yet a month before the attack, speaking of Venezuela, he had named the United States. In April he does not name Trump, but the threat against an entire people, the people of Iran, he names and judges: \"This truly is not acceptable\". Two weeks later, on a flight, he speaks of the \"attacks by Israel and the United States against Iran\". In the official texts of the year it is the only time that the act and the subject stand in the same sentence. On 30 December, two days after Havana, he calls to dialogue \"the authorities in the United States of America and Cuba\". The subject is there, the act is missing. Diplomacy has a good reason: whoever accuses one side risks being unable to ask anything more of it. In October, from the Gemelli hospital, three days after the operation on his lung, the Pope was able to ask Putin for the Oleshky truce. But the sentence he himself wrote about autonomous weapons comes back to mind. **Can \"separating an action from the person responsible for it\" be done with words too?**",
     "The thread of the year is an adverb, elsewhere. On 23 December, in the Christmas catechesis, Leo XIV calls \"erroneous and disheartening\" the idea of \"a remote God, withdrawn into Himself, indifferent and detached from human affairs\". Two days later, in St Peter's, he recalls that the Word \"pitched his tent\" among us. **A distant God would have an alibi. The God of Bethlehem gave his up.**"
    ],
    "fonti": [
@@ -368,6 +608,12 @@
      "Homily for Palm Sunday",
      "https://www.vatican.va/content/leo-xiv/en/homilies/2026/documents/20260329-palme.html",
      "en"
+    ],
+    [
+     "23 April",
+     "Press conference on the return flight from Equatorial Guinea",
+     "https://www.vatican.va/content/leo-xiv/it/speeches/2026/april/documents/20260423-guinea-volo-ritorno.html",
+     "it"
     ],
     [
      "15 May",
@@ -541,8 +787,242 @@
     [
      "in St Peter's",
      "2026-12-25"
+    ],
+    [
+     "on a flight, he speaks",
+     "2026-04-23"
     ]
-   ]
+   ],
+   "dati": {
+    "titolo": "2026 counted day by day",
+    "intro": "The editorial reads the year in the Pope’s words. Here the year is counted, using the author’s daily archive of the pontificate: 364 days, from 1 January to 30 December, and the 584 texts published in Italian by the Holy See.",
+    "numeri": {
+     "titolo": "2026 in figures",
+     "sotto": "Leo XIV’s journeys, appointments, audiences and texts, counted from the official acts up to 30 December.",
+     "celle": [
+      [
+       "5",
+       "apostolic journeys, to 10 countries"
+      ],
+      [
+       "35",
+       "days spent travelling"
+      ],
+      [
+       "255",
+       "days with at least one address, homily, catechesis or Angelus"
+      ],
+      [
+       "248",
+       "bishops appointed, 87 by transfer"
+      ],
+      [
+       "817",
+       "audiences with individuals and groups"
+      ],
+      [
+       "39",
+       "audiences with heads of state and of government"
+      ],
+      [
+       "41",
+       "general audiences"
+      ],
+      [
+       "57",
+       "Angelus and Regina Caeli prayers"
+      ],
+      [
+       "13",
+       "telephone conversations made public"
+      ]
+     ],
+     "testi_titolo": "Almost six hundred texts",
+     "testi_sotto": "published in the Bulletin and on vatican.va",
+     "testi": [
+      [
+       "Addresses",
+       299,
+       "#D2AE5C"
+      ],
+      [
+       "Homilies",
+       83,
+       "#A98E53"
+      ],
+      [
+       "Catecheses and Angelus",
+       97,
+       "#8FA3B3"
+      ],
+      [
+       "Messages and letters",
+       113,
+       "#7D8C99"
+      ]
+     ],
+     "nota": "The journeys: Monaco, four African countries, Spain, France, three Latin American countries. Messages and letters include video messages. The encyclical Magnifica Humanitas comes on top of these. Audiences are the entries in the Bulletin’s “Audiences” list."
+    },
+    "nomi": {
+     "titolo": "Only once do the act and the subject stand together",
+     "testo": [
+      "The objection about the names can be measured. In the texts of 2026 a present-day state appears as the author of a military attack in a single sentence. It is 23 April, on the plane back from Equatorial Guinea, and the Pope is answering a question about Iran.",
+      "Ukraine is named in 26 texts, Russia in five, and never as the author of the war. It appears for the New START treaty, for civilians killed, for the faith of its people, for the invitation to negotiate and for the Christmas truce."
+     ],
+     "tab": "Five sentences from 2026",
+     "col": [
+      "The act",
+      "The subject"
+     ],
+     "si": "present",
+     "no": "missing",
+     "righe": [
+      [
+       "9 January",
+       "to the diplomats, after Caracas",
+       "the principle […] has been completely undermined",
+       1,
+       0
+      ],
+      [
+       "22 February",
+       "at the Angelus, four years on",
+       "war against Ukraine",
+       1,
+       0
+      ],
+      [
+       "23 April",
+       "on a flight, about Iran",
+       "attacks by Israel and the United States",
+       1,
+       1
+      ],
+      [
+       "2 December",
+       "at the audience, on Palestinian Christians",
+       "attacks motivated by racism and anti-Christian sentiment",
+       1,
+       0
+      ],
+      [
+       "30 December",
+       "at the audience, two days after Havana",
+       "the authorities in the United States of America and Cuba",
+       0,
+       1
+      ]
+     ],
+     "nota": "Sentence-by-sentence search of the Italian texts on vatican.va. Words spoken to journalists that the Holy See has not published are left out."
+    },
+    "telefono": {
+     "titolo": "Four conversations with Kyiv, none with Washington",
+     "testo": [
+      "The Press Office has made public thirteen telephone conversations of the Pope. There are four with the Ukrainian president, two with the Israeli one, one each with the Palestinian and the Russian. The White House is not among those made public. On 7 May, however, Secretary of State Marco Rubio comes for an audience."
+     ],
+     "righe": [
+      [
+       "Ukraine",
+       4
+      ],
+      [
+       "Israel",
+       2
+      ],
+      [
+       "Palestine",
+       1
+      ],
+      [
+       "Russia",
+       1
+      ],
+      [
+       "Canada",
+       1
+      ],
+      [
+       "Colombia",
+       1
+      ],
+      [
+       "Mexico",
+       1
+      ],
+      [
+       "European Council",
+       1
+      ],
+      [
+       "Tawadros II, Coptic pope",
+       1
+      ]
+     ]
+    },
+    "vescovi": {
+     "titolo": "Four new bishops in ten are for the Americas",
+     "testo": [
+      "They are 98 out of 248. Brazil receives 23, more than Italy, which has 20. The United States gets 13, against 18 in the first eight months of the pontificate. More than one in three was already a bishop and moves to another see."
+     ],
+     "righe": [
+      [
+       "Americas",
+       98,
+       "Brazil 23, Mexico 14, United States 13, Canada 11"
+      ],
+      [
+       "Europe",
+       53,
+       "Italy 20, Poland 5, France 4"
+      ],
+      [
+       "Africa",
+       51,
+       "Kenya 7, South Africa 5, Tanzania 4"
+      ],
+      [
+       "Asia",
+       38,
+       "Philippines 9, India 7, China 6"
+      ],
+      [
+       "Oceania",
+       5,
+       "Australia 5"
+      ]
+     ],
+     "nota": "For another 3 bishops the entry in the Bulletin does not allow the country to be assigned with certainty."
+    },
+    "cal": {
+     "titolo": "A year, one square a day",
+     "testo": [
+      "The longest pause lasts six days, from 20 to 25 July, during the rest at Castel Gandolfo. After the lung operation of 13 October, five days are enough to see the Pope back at the window for the Angelus. Each square opens that day’s instalment."
+     ],
+     "leg": [
+      [
+       "v",
+       "On an apostolic journey"
+      ],
+      [
+       "t",
+       "An address, homily, catechesis or Angelus"
+      ],
+      [
+       "o",
+       "In the Gemelli hospital"
+      ],
+      [
+       "n",
+       "None of these texts"
+      ]
+     ],
+     "oggi": "day in progress",
+     "aria": "Calendar of 2026",
+     "niente": "no instalment",
+     "nota": "The 255 days with at least one text include 34 of the 35 days spent travelling and 14 October, when the Holy See published the homily for the close of the meeting on Amoris Laetitia while the Pope was in hospital."
+    },
+    "fonte": "Source: archive of Leo XIV’s pontificate kept by the author, with data certified against the Bulletin of the Holy See Press Office and vatican.va. Data as of 30 December 2026."
+   }
   },
   "es": {
    "titolo": "2026, el año sin coartada",
@@ -561,7 +1041,7 @@
     "Dentro de la Iglesia vale la misma regla. A la Fraternidad San Pío X, que en julio consagró a cuatro obispos sin mandato, la Doctrina de la Fe le niega el estado de necesidad, que en el derecho es la excusa más noble. Pero la coartada más incómoda es otra. El 8 de enero, al hablar de los abusos a los cardenales, el Papa dice que muchas veces el escándalo en la Iglesia «está en que la puerta fue cerrada». Después refiere la confidencia de una víctima: lo más doloroso era que «ningún obispo quería escucharla». En noviembre, en el vuelo desde Lima, se dirige a los obispos y a quienes trabajan en las diócesis, y dice ustedes: «Tienen que ser ustedes los que realmente tomen la responsabilidad». El 11 de diciembre habla de quien reconoce «haber dejado una puerta cerrada», y dice nosotros: «Todos nosotros, que tenemos responsabilidades de gobierno, debemos plantearnos esta pregunta». **Para responder de una puerta que quedó cerrada no hace falta haberla cerrado en persona. Basta con haber podido abrirla y no haberlo hecho.**",
     "Si se cuentan los resultados, el año es escaso. En febrero expira el New START. En junio el Papa acoge «con satisfacción» el acuerdo entre Estados Unidos e Irán, que aguanta tres semanas. En julio llega el cisma lefebvriano. En la noche del 29 al 30 de diciembre, a pocas horas de la tregua de Año Nuevo, misiles y drones rusos golpean Kiev y otras ciudades ucranianas. Algo se consigue, la tregua que abre un corredor para los civiles de Oleshky, en la Ucrania ocupada, y la de Navidad, breve e imperfecta. Nadie puede decir cuánto ha contribuido a ellas el Papa. Y, sin embargo, también un llamamiento desoído deja huella. **No detiene una guerra, pero quita a quien la hace la posibilidad de decir que nadie se lo había pedido.**",
     "Queda la objeción de los nombres. ¿Puede un Papa que pide a todos que respondan dejar en blanco la línea del responsable? En los casi seiscientos textos de 2026 recogidos en italiano en la web de la Santa Sede la palabra alibi, coartada, aparece, salvo error, una sola vez. Es el 10 de diciembre, y el Papa habla a los juristas católicos de su oficio. Pero la frase toca precisamente este punto. La prudencia, dice León XIV, «puede quedar reducida a una coartada para la omisión», mientras que la verdadera «no es la virtud de quien se abstiene: es el valor de decidir bien».",
-    "El 9 de enero, seis días después de Caracas, León XIV dice a los diplomáticos que «se ha roto el principio» que prohibía violar por la fuerza las fronteras ajenas. Está el acto, falta el sujeto, y eso que un mes antes del ataque, al hablar de Venezuela, sí había nombrado a Estados Unidos. En abril no menciona el nombre de Trump, pero la amenaza contra un pueblo entero, el iraní, la nombra y la juzga: «Esto verdaderamente no es aceptable». El 30 de diciembre, dos días después de La Habana, llama al diálogo a «las autoridades de los Estados Unidos de América y de Cuba». Está el sujeto, falta el acto. La diplomacia tiene una buena razón: quien acusa a una parte corre el riesgo de no poder pedirle nada más. En octubre, desde el Gemelli, tres días después de la operación de pulmón, el Papa pudo pedir a Putin la tregua de Oleshky. Pero vuelve a la mente la frase que él mismo escribió sobre las armas autónomas. **¿Se puede «separar el acto del sujeto responsable» también con las palabras?**",
+    "El 9 de enero, seis días después de Caracas, León XIV dice a los diplomáticos que «se ha roto el principio» que prohibía violar por la fuerza las fronteras ajenas. Está el acto, falta el sujeto, y eso que un mes antes del ataque, al hablar de Venezuela, sí había nombrado a Estados Unidos. En abril no menciona el nombre de Trump, pero la amenaza contra un pueblo entero, el iraní, la nombra y la juzga: «Esto verdaderamente no es aceptable». Dos semanas después, en el avión, habla de «los ataques de Israel y Estados Unidos contra Irán». En los textos oficiales del año es la única vez en que el acto y el sujeto están en la misma frase. El 30 de diciembre, dos días después de La Habana, llama al diálogo a «las autoridades de los Estados Unidos de América y de Cuba». Está el sujeto, falta el acto. La diplomacia tiene una buena razón: quien acusa a una parte corre el riesgo de no poder pedirle nada más. En octubre, desde el Gemelli, tres días después de la operación de pulmón, el Papa pudo pedir a Putin la tregua de Oleshky. Pero vuelve a la mente la frase que él mismo escribió sobre las armas autónomas. **¿Se puede «separar el acto del sujeto responsable» también con las palabras?**",
     "El hilo del año cabe en tres palabras, en otro lugar. El 23 de diciembre, en la catequesis de Navidad, León XIV llama «errónea y desalentadora» a la idea de «un Dios remoto, replegado sobre sí mismo, indiferente y ajeno a los acontecimientos humanos». Dos días después, en San Pedro, recuerda que el Verbo «puso su tienda» entre nosotros. **Un Dios lejano tendría una coartada. El de Belén renunció a ella.**"
    ],
    "fonti": [
@@ -587,6 +1067,12 @@
      "29 de marzo",
      "Homilía del Domingo de Ramos",
      "https://www.vatican.va/content/leo-xiv/es/homilies/2026/documents/20260329-palme.html",
+     "es"
+    ],
+    [
+     "23 de abril",
+     "Conferencia de prensa en el vuelo de regreso de Guinea Ecuatorial",
+     "https://www.vatican.va/content/leo-xiv/es/speeches/2026/april/documents/20260423-guinea-volo-ritorno.html",
      "es"
     ],
     [
@@ -761,8 +1247,243 @@
     [
      "en San Pedro",
      "2026-12-25"
+    ],
+    [
+     "en el avión, habla",
+     "2026-04-23"
     ]
-   ]
-  }
+   ],
+   "dati": {
+    "titolo": "El 2026 contado día a día",
+    "intro": "El editorial lee el año en las palabras del Papa. Aquí el año está contado con el archivo diario del pontificado: 364 jornadas, del 1 de enero al 30 de diciembre, y los 584 textos publicados en italiano por la Santa Sede.",
+    "numeri": {
+     "titolo": "El 2026 en cifras",
+     "sotto": "Viajes, nombramientos, audiencias y textos de León XIV, contados en los actos oficiales hasta el 30 de diciembre.",
+     "celle": [
+      [
+       "5",
+       "viajes apostólicos, a 10 países"
+      ],
+      [
+       "35",
+       "jornadas de viaje"
+      ],
+      [
+       "255",
+       "días con al menos un discurso, una homilía, una catequesis o un Ángelus"
+      ],
+      [
+       "248",
+       "obispos nombrados, 87 por traslado"
+      ],
+      [
+       "817",
+       "audiencias a personas y grupos"
+      ],
+      [
+       "39",
+       "audiencias a jefes de Estado y de Gobierno"
+      ],
+      [
+       "41",
+       "audiencias generales"
+      ],
+      [
+       "57",
+       "Ángelus y Regina Caeli"
+      ],
+      [
+       "13",
+       "conversaciones telefónicas dadas a conocer"
+      ]
+     ],
+     "testi_titolo": "Casi seiscientos textos",
+     "testi_sotto": "publicados en el Boletín y en vatican.va",
+     "testi": [
+      [
+       "Discursos",
+       299,
+       "#D2AE5C"
+      ],
+      [
+       "Homilías",
+       83,
+       "#A98E53"
+      ],
+      [
+       "Catequesis y Ángelus",
+       97,
+       "#8FA3B3"
+      ],
+      [
+       "Mensajes y cartas",
+       113,
+       "#7D8C99"
+      ]
+     ],
+     "nota": "Los viajes: Mónaco, cuatro países africanos, España, Francia, tres países latinoamericanos. Los mensajes y cartas incluyen los videomensajes. A estos textos se suma la encíclica Magnifica humanitas. Las audiencias son las entradas de la lista «Le Udienze» del Boletín."
+    },
+    "nomi": {
+     "titolo": "Una sola vez el acto y el sujeto están juntos",
+     "testo": [
+      "La objeción de los nombres se puede medir. En los textos de 2026 un Estado de hoy aparece como autor de un ataque militar en una sola frase. Es el 23 de abril, en el avión que regresa de Guinea Ecuatorial, y el Papa responde a una pregunta sobre Irán.",
+      "Ucrania aparece en 26 textos, Rusia en cinco y nunca como autora de la guerra. Se la nombra por el tratado New START, por los civiles muertos, por la fe de su pueblo, por la invitación a negociar y por la tregua de Navidad."
+     ],
+     "tab": "Cinco frases de 2026",
+     "col": [
+      "El acto",
+      "El sujeto"
+     ],
+     "si": "está",
+     "no": "falta",
+     "righe": [
+      [
+       "9 de enero",
+       "a los diplomáticos, después de Caracas",
+       "se ha roto el principio",
+       1,
+       0
+      ],
+      [
+       "22 de febrero",
+       "en el Ángelus, a los cuatro años",
+       "guerra contra Ucrania",
+       1,
+       0
+      ],
+      [
+       "23 de abril",
+       "en el avión, sobre Irán",
+       "los ataques de Israel y Estados Unidos",
+       1,
+       1
+      ],
+      [
+       "2 de diciembre",
+       "en la audiencia, sobre los cristianos palestinos",
+       "ataques racistas y anticristianos",
+       1,
+       0
+      ],
+      [
+       "30 de diciembre",
+       "en la audiencia, dos días después de La Habana",
+       "las autoridades de los Estados Unidos de América y de Cuba",
+       0,
+       1
+      ]
+     ],
+     "nota": "Búsqueda frase por frase en los textos en italiano de vatican.va. Quedan fuera las palabras dichas a los periodistas que la Santa Sede no ha publicado."
+    },
+    "telefono": {
+     "titolo": "Cuatro conversaciones con Kiev, ninguna con Washington",
+     "testo": [
+      "La Oficina de Prensa ha dado a conocer trece conversaciones telefónicas del Papa. Con el presidente ucraniano son cuatro, con el israelí dos, con el palestino y con el ruso una. Entre las que se han dado a conocer no está la Casa Blanca. El 7 de mayo, sin embargo, acude en audiencia el secretario de Estado Marco Rubio."
+     ],
+     "righe": [
+      [
+       "Ucrania",
+       4
+      ],
+      [
+       "Israel",
+       2
+      ],
+      [
+       "Palestina",
+       1
+      ],
+      [
+       "Rusia",
+       1
+      ],
+      [
+       "Canadá",
+       1
+      ],
+      [
+       "Colombia",
+       1
+      ],
+      [
+       "México",
+       1
+      ],
+      [
+       "Consejo Europeo",
+       1
+      ],
+      [
+       "Tawadros II, papa copto",
+       1
+      ]
+     ]
+    },
+    "vescovi": {
+     "titolo": "Cuatro de cada diez nuevos obispos son para América",
+     "testo": [
+      "Son 98 de 248. Brasil recibe 23, más que Italia, que tiene 20. A Estados Unidos van 13, frente a los 18 de los primeros ocho meses de pontificado. Más de uno de cada tres ya era obispo y cambia de sede."
+     ],
+     "righe": [
+      [
+       "América",
+       98,
+       "Brasil 23, México 14, Estados Unidos 13, Canadá 11"
+      ],
+      [
+       "Europa",
+       53,
+       "Italia 20, Polonia 5, Francia 4"
+      ],
+      [
+       "África",
+       51,
+       "Kenia 7, Sudáfrica 5, Tanzania 4"
+      ],
+      [
+       "Asia",
+       38,
+       "Filipinas 9, India 7, China 6"
+      ],
+      [
+       "Oceanía",
+       5,
+       "Australia 5"
+      ]
+     ],
+     "nota": "En otros 3 obispos la entrada del Boletín no permite asignar el país con certeza."
+    },
+    "cal": {
+     "titolo": "Un año, una casilla al día",
+     "testo": [
+      "La pausa más larga dura seis días, del 20 al 25 de julio, en el descanso de Castel Gandolfo. Después de la operación de pulmón del 13 de octubre bastan cinco para volver a ver al Papa asomado al Ángelus. Cada casilla abre la entrega de ese día."
+     ],
+     "leg": [
+      [
+       "v",
+       "En viaje apostólico"
+      ],
+      [
+       "t",
+       "Un discurso, una homilía, una catequesis o un Ángelus"
+      ],
+      [
+       "o",
+       "Ingresado en el Gemelli"
+      ],
+      [
+       "n",
+       "Ninguno de estos textos"
+      ]
+     ],
+     "oggi": "jornada en curso",
+     "aria": "Calendario de 2026",
+     "niente": "sin entrega",
+     "nota": "Los 255 días con al menos un texto incluyen 34 de las 35 jornadas de viaje y el 14 de octubre, cuando la Santa Sede publica la homilía para la conclusión del encuentro sobre Amoris laetitia con el Papa ingresado."
+    },
+    "fonte": "Fuente: archivo del pontificado de León XIV elaborado por el autor, con datos certificados en el Boletín de la Oficina de Prensa de la Santa Sede y en vatican.va. Datos a 30 de diciembre de 2026."
+   }
+  },
+  "calendario": "tnttnttttttnnttnnttntnnnttnttttttntttntnntnttttnttnttnnnnttttntnnttnnttttttntnntttnttnvttnttntttntttttvvvvvvvvvvvntttnttntttnttttttnttttttnttttttnttntttntntvvvvvvvnttnttttttntttttttnntttnnnnnttnnnnnttnnnnnntnntnnntnnttnntnntnnttnntnttttntttttntttttttnttntttntnttttnttvvvvnttttttnttntttoooootnnttttttntnttttnttvvvvvvvvvvvvttttttnttttttnttnttttttttttnttttttntttttnntx"
  }
 ]
