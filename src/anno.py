@@ -4,13 +4,13 @@
 # «in_apertura»: true mette l'editoriale in cima alle tre home. Per toglierlo dalla home basta false: la pagina resta.
 ANNO_T = {
  'it': {'base': '/filo/anno/', 'serie': 'Leone, il filo dell’anno', 'cosa': 'il filo dell’anno', 'nome': 'Leone', 'leggi': 'Leggi l’editoriale',
-        'mesi_t': 'I dodici mesi del {}', 'mesi_s': 'Per ogni mese un editoriale, con le puntate da cui nasce.', 'mesi_n': 'Gli editoriali da gennaio a novembre e le puntate di dicembre.', 'mesi_dic': 'Le {} puntate di dicembre',
+        'mesi_t': 'Il {} di Leone XIV mese per mese', 'mesi_s': 'Per ogni mese un editoriale, con le puntate da cui nasce.', 'mesi_n': 'Gli editoriali da gennaio a novembre e le puntate di dicembre.', 'mesi_dic': 'Le {} puntate di dicembre',
         'fonti_t': 'I testi del Papa citati', 'fonti_s': 'Tutti sul sito della Santa Sede.', 'lingua_it': '', 'lettera': 'La lettera della domenica'},
  'en': {'base': '/en/filo/year/', 'serie': 'Leo, the Thread of the Year', 'cosa': 'the Thread of the Year', 'nome': 'Leo', 'leggi': 'Read the editorial',
-        'mesi_t': 'The twelve months of {}', 'mesi_s': 'An editorial for each month, with the instalments from which it grew.', 'mesi_n': 'The editorials from January to November and the December instalments.', 'mesi_dic': 'The {} instalments of December',
+        'mesi_t': 'Leo XIV’s {} month by month', 'mesi_s': 'An editorial for each month, with the instalments from which it grew.', 'mesi_n': 'The editorials from January to November and the December instalments.', 'mesi_dic': 'The {} instalments of December',
         'fonti_t': 'The Pope’s texts quoted here', 'fonti_s': 'All on the website of the Holy See.', 'lingua_it': 'in Italian', 'lettera': ''},
  'es': {'base': '/es/filo/anual/', 'serie': 'León, el hilo del año', 'cosa': 'el hilo del año', 'nome': 'León', 'leggi': 'Leer el editorial',
-        'mesi_t': 'Los doce meses de {}', 'mesi_s': 'Un editorial por cada mes, con las entregas de las que nace.', 'mesi_n': 'Los editoriales de enero a noviembre y las entregas de diciembre.', 'mesi_dic': 'Las {} entregas de diciembre',
+        'mesi_t': 'El {} de León XIV mes a mes', 'mesi_s': 'Un editorial por cada mes, con las entregas de las que nace.', 'mesi_n': 'Los editoriales de enero a noviembre y las entregas de diciembre.', 'mesi_dic': 'Las {} entregas de diciembre',
         'fonti_t': 'Los textos del Papa citados', 'fonti_s': 'Todos en la web de la Santa Sede.', 'lingua_it': 'en italiano', 'lettera': ''},
 }
 ANNO_EN, ANNO_ES = {}, {}
@@ -271,7 +271,7 @@ def _pagina_anno(v, lang, puntate, alt):
 <dialog class="fm-lb" aria-label="{T["foto_ingr"]}"><button type="button" aria-label="{T["chiudi"]}">×</button><figure><img src="" alt=""><figcaption></figcaption></figure></dialog>
 {JS_MESE.replace("__COPIATO__", T["copiato"])}{JS_DATI if t.get("dati") else ""}'''
     leone = {'it': LEONE_LD, 'en': LEONE_LD_EN, 'es': LEONE_LD_ES}[lang]
-    immagini = [f'{SITE}/img/filo/{v["hero"]}-2400.webp', f'{SITE}/img/{v["hero"]}-og.jpg'] + [
+    immagini = [f'{SITE}/img/{v["hero"]}-{r}.jpg' for r in ('16x9', '4x3', '1x1') if (PUB / 'img' / f'{v["hero"]}-{r}.jpg').exists()] + [f'{SITE}/img/filo/{v["hero"]}-2400.webp'] + [
         f'{SITE}/img/filo/{n}-1600.webp' if (PUB / 'img' / 'filo' / f'{n}-1600.webp').exists() else f'{SITE}/img/filo/{n}-1200.webp' for f in v['foto'] for n in f[2]]
     art = {"@type": "AnalysisNewsArticle", "@id": SITE + path + '#articolo', "headline": typo(t['titolo']),
            "alternativeHeadline": t['seo'].split(' | ')[0], "description": typo(t['descrizione_seo']), "abstract": typo(t['sommario']),
@@ -334,12 +334,67 @@ def riga_anno(lang):
     return f'<p class="ultima-p"><span class="label">{lab}</span> <a href="{ANNO_T[lang]["base"]}{v["anno"]}/">{html.escape(typo(v[lang]["titolo"]))}</a></p>'
 
 
+
+# --- Rimandi all'editoriale dell'anno da tutto il sito e nei feed: un solo passaggio, alla fine della costruzione ---
+RIM_T = {'it': ('Papa Leone XIV, il bilancio del {}', 'I numeri del {}', 'Il {} in un editoriale'),
+         'en': ('Pope Leo XIV, {} in review', '{} in figures', '{} in one editorial'),
+         'es': ('Papa León XIV, balance de {}', 'Las cifras de {}', 'El {} en un editorial')}
+
+
+def rimandi_anno():
+    """Aggiunge il collegamento nelle righe di rimandi che ci sono già: puntate ed editoriali di quell'anno, archivi dei mesi, temi e pagine di approfondimento."""
+    from email.utils import format_datetime, parsedate_to_datetime
+    f = ROOT / 'data' / 'anno.json'
+    if not f.exists():
+        return
+    v = json.loads(f.read_text())[0]
+    a, n = v['anno'], 0
+    for lang, cart in (('it', 'filo'), ('en', 'en/filo'), ('es', 'es/filo')):
+        if lang not in v:
+            continue
+        u = f'{ANNO_T[lang]["base"]}{a}/'
+        bil, num, ed = (x.format(a) for x in RIM_T[lang])
+        tit = html.escape(typo(v[lang]['titolo']))
+        for p in (PUB / cart).rglob('index.html'):
+            rel = p.parent.relative_to(PUB / cart).as_posix()
+            s = p.read_text()
+            if f'href="{u}' in s or rel.startswith(ANNO_T[lang]['base'].strip('/').split('/')[-1]):
+                continue
+            t = s
+            if rel == '.':  # indice della rubrica
+                t = s.replace('<p class="ultima-p">', riga_anno(lang) + '\n    <p class="ultima-p">', 1)
+            elif re.fullmatch(a + r'/\d\d', rel):  # archivio di un mese
+                t = re.sub(r'(<p class="intro">.*?)</p>', lambda m: f'{m[1]} {ed}: <a href="{u}">{tit}</a>.</p>', s, count=1, flags=re.S)
+            elif re.match(a + r'-\d\d-\d\d', rel) or re.fullmatch(r'[a-z]+/' + a + r'-\d\d', rel):  # puntata o editoriale del mese
+                t = re.sub(r'(<div class="meta puntata-meta">.*?)</div>', lambda m: f'{m[1]}<a href="{u}">{bil}</a></div>', s, count=1, flags=re.S)
+            elif '<p class="ultima-p">' in s and not re.match(r'20\d\d', rel):  # temi, numeri, viaggi, oggi, collegio
+                i = s.rindex('<p class="ultima-p">'); j = s.index('</p>', i)
+                dove, che = (u + '#numeri', num) if 'numer' in rel or 'cifras' in rel else (u, bil)
+                t = s[:j] + f' · <a href="{dove}">{che}</a>' + s[j:]
+            if t != s:
+                p.write_text(t); n += 1
+        # feed: l'editoriale al suo posto, in ordine di data
+        g = PUB / cart / 'feed.xml'
+        s = g.read_text()
+        dt = datetime.datetime.fromisoformat(v['pubblicato'])
+        img = PUB / 'img' / 'filo' / f'{v["hero"]}-1200.webp'
+        voce = (f'<item><title>{html.escape(typo(v[lang]["titolo"]))}. {html.escape(bil)}</title><link>{SITE}{u}</link><guid isPermaLink="true">{SITE}{u}</guid>'
+                f'<pubDate>{format_datetime(dt)}</pubDate><dc:creator>Riccardo Benotti</dc:creator>'
+                f'<description>{html.escape("<p>" + html.escape(typo(v[lang]["sommario"]), quote=False) + "</p>")}</description>'
+                f'<enclosure url="{SITE}/img/filo/{img.name}" type="image/webp" length="{img.stat().st_size}"/></item>\n')
+        for m in re.finditer(r'<item>.*?<pubDate>(.*?)</pubDate>', s, re.S):
+            if parsedate_to_datetime(m[1]) < dt:
+                g.write_text(s[:m.start()] + voce + s[m.start():])
+                break
+    print(f'Editoriale dell’anno: {n} pagine rimandano a {a}')
+
 # --- L'anno contato: approfondimento dall'archivio del pontificato (campo «dati» di ogni lingua, «calendario» comune) ---
 CSS_DATI = '''<style>
 section.an-dati{width:min(100vw - 2rem,72rem);margin:2.6rem 0 0 50%;transform:translateX(-50%);padding:1.5rem 0 0;border-top:2px solid var(--ink);--v:#AD7E1A;--t:#28669F;--o:#9E3340;--n:color-mix(in srgb,var(--ink) 11%,var(--paper))}
 .an-dati>h2{font-family:var(--display);font-weight:600;font-size:clamp(1.75rem,3.4vw,2.5rem);line-height:1.12;margin:0 0 0.5rem;border:0;padding:0;color:var(--ink);text-wrap:balance}
 .an-dati>.intro{max-width:44rem;color:var(--ink-soft);margin:0 0 1.5rem;font-size:1.05rem;line-height:1.6}
 .an-dati .fm-num{width:auto;margin:0 0 2.6rem;transform:none}
+.an-dati .fm-num h3{text-wrap:balance}
 .an-dati .fm-num .barra span{color:#101C2A}
 .an-blocco{display:grid;grid-template-columns:minmax(0,21rem) minmax(0,1fr);gap:1.4rem 3.2rem;padding:1.7rem 0 2rem;border-top:1px solid var(--rule)}
 .an-blocco h3{font-family:var(--display);font-weight:600;font-size:clamp(1.35rem,2.2vw,1.7rem);line-height:1.18;margin:0 0 0.8rem;color:var(--ink);text-wrap:balance}
@@ -478,5 +533,5 @@ def _anno_dati(v, lang, puntate):
     legenda = ''.join(f'<li><i style="background:var(--{k})"></i>{_t(t)} <b>{conta[k]}</b></li>' for k, t in b['leg'])
     cal = (f'<div class="an-blocco pieno"><div class="t"><h3>{_t(b["titolo"])}</h3>{par(b)}</div>'
            f'<div class="an-cal" role="group" aria-label="{b["aria"]}"><div class="an-griglia">{griglia}</div><ul class="an-leg">{legenda}</ul>{nota(b)}<div class="an-tip" aria-hidden="true"></div></div></div>')
-    return (f'<section class="an-dati" aria-labelledby="an-dati-t"><h2 id="an-dati-t">{_t(D["titolo"])}</h2><p class="intro">{_t(D["intro"])}</p>'
+    return (f'<section class="an-dati" id="numeri" aria-labelledby="an-dati-t"><h2 id="an-dati-t">{_t(D["titolo"])}</h2><p class="intro">{_t(D["intro"])}</p>'
             f'{num}{nomi}{tel}{ves}{cal}<p class="an-fonte">{_t(D["fonte"])}</p></section>')

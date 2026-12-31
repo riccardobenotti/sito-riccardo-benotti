@@ -323,7 +323,7 @@ def _numeri(it, lang='it'):
     leg = ''.join(f'<li><i style="background:{c}"></i>{html.escape(n)} <b>{v}</b></li>' for n, v, c in it['testi'])
     return (f'<figure class="fm-num" role="group" aria-label="{html.escape(TXT[lang]["box"].format(it["titolo"]))}"><div class="testa"><div><span class="occhiello">{TXT[lang]["numeri"]}</span><h3>{html.escape(it["titolo"])}</h3>'
             f'<p class="sotto">{html.escape(it["sotto"])}</p></div><dl>{celle}</dl></div>'
-            f'<div class="testi"><h4>{html.escape(it["testi_titolo"])}<small>{html.escape(it["testi_sotto"])}</small></h4><div>'
+            f'<div class="testi"><h4>{html.escape(it["testi_titolo"])} <small>{html.escape(it["testi_sotto"])}</small></h4><div>'
             f'<div class="barra" role="img" aria-label="{html.escape(", ".join(f"{n} {v}" for n, v, _ in it["testi"]))}">{barra}</div><ul class="leg">{leg}</ul></div></div>'
             f'<figcaption>{html.escape(it["nota"])}<span class="fonte">{html.escape(it["fonte"])}</span></figcaption></figure>')
 

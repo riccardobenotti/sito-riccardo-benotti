@@ -2,7 +2,7 @@
  {
   "anno": "2026",
   "pubblicato": "2026-12-31T11:22:00+01:00",
-  "modificato": "2026-12-31T12:21:00+01:00",
+  "modificato": "2026-12-31T13:51:00+01:00",
   "in_apertura": true,
   "hero": "anno-2026",
   "credito": "Vatican Media",
@@ -110,14 +110,44 @@
     "Lampedusa",
     "Q107338",
     "Place"
+   ],
+   [
+    "Magnifica humanitas",
+    "Q139027804",
+    "Thing"
+   ],
+   [
+    "Intelligenza artificiale",
+    "Q11660",
+    "Thing"
+   ],
+   [
+    "Migranti e rifugiati",
+    "Q177626",
+    "Thing"
+   ],
+   [
+    "Abusi nella Chiesa",
+    "Q573565",
+    "Thing"
+   ],
+   [
+    "Guerra",
+    "Q198",
+    "Thing"
+   ],
+   [
+    "Pace",
+    "Q454",
+    "Thing"
    ]
   ],
   "it": {
    "titolo": "2026, l'anno senza alibi",
-   "seo": "Papa Leone XIV, il 2026: l'anno senza alibi | Riccardo Benotti",
-   "descrizione_seo": "Il bilancio del 2026 di papa Leone XIV: da Caracas a L'Avana, la guerra, l'intelligenza artificiale, i migranti, gli abusi. L'editoriale di Riccardo Benotti.",
+   "seo": "Papa Leone XIV, il bilancio del 2026: l'anno senza alibi",
+   "descrizione_seo": "Il 2026 di papa Leone XIV in un editoriale e nei numeri: guerra, intelligenza artificiale, migranti, abusi, viaggi, nomine e udienze. Di Riccardo Benotti.",
    "sommario": "Il 2026 di Leone XIV comincia con Caracas e finisce con L'Avana. In mezzo c'è un Papa che toglie le scuse a chi usa Dio per fare la guerra, a chi si nasconde dietro un algoritmo, a una Chiesa che ha chiuso la porta alle vittime. E che lascia aperta una domanda sulle sue stesse parole.",
-   "parole_chiave": "bilancio 2026 Papa, editoriale di fine anno, Magnifica humanitas, intelligenza artificiale, guerra, migranti, Lampedusa, abusi, diplomazia vaticana, Cuba, Venezuela, Iran, Ucraina",
+   "parole_chiave": "Papa Leone XIV 2026, bilancio 2026 del Papa, numeri del 2026, viaggi del Papa nel 2026, editoriale di fine anno, Magnifica humanitas, intelligenza artificiale, guerra, migranti, Lampedusa, abusi, diplomazia vaticana, Cuba, Venezuela, Iran, Ucraina",
    "didascalia": "Leone XIV in preghiera davanti alle tombe dei migranti, nel cimitero di Lampedusa, il 4 luglio 2026",
    "paragrafi": [
     "Il 3 gennaio le forze speciali degli Stati Uniti catturano a Caracas il presidente Nicolás Maduro. Il 28 dicembre quattro caccia statunitensi bombardano il porto dell'Avana. L'anno del primo Papa nato negli Stati Uniti comincia e finisce così, con il suo Paese d'origine che usa la forza in casa d'altri. Tutte e due le volte Leone XIV chiede il rispetto della sovranità. Tutte e due le volte non nomina l'attacco. Sui nomi che il Papa tace bisognerà tornare, perché sono l'obiezione più seria. Ma tra Caracas e L'Avana c'è un anno intero, e in quell'anno Leone XIV ha tolto a tutti la scusa più comoda.",
@@ -345,8 +375,8 @@
     "titolo": "Il 2026 contato giorno per giorno",
     "intro": "L’editoriale legge l’anno nelle parole del Papa. Qui l’anno è contato sull’archivio quotidiano del pontificato: 364 giornate, dal 1° gennaio al 30 dicembre, e i 584 testi pubblicati in italiano dalla Santa Sede.",
     "numeri": {
-     "titolo": "Il 2026 in cifre",
-     "sotto": "Viaggi, nomine, udienze e testi di Leone XIV, contati sugli atti ufficiali fino al 30 dicembre.",
+     "titolo": "Il 2026 di Leone XIV in cifre",
+     "sotto": "Viaggi, nomine, udienze e testi, contati sugli atti ufficiali fino al 30 dicembre.",
      "celle": [
       [
        "5",
@@ -574,10 +604,10 @@
   },
   "en": {
    "titolo": "2026, the year without an alibi",
-   "seo": "Pope Leo XIV in 2026: the year without an alibi | Riccardo Benotti",
-   "descrizione_seo": "Pope Leo XIV's 2026 in review: from Caracas to Havana, war, artificial intelligence, migrants, abuse in the Church. The year-end editorial by Riccardo Benotti.",
+   "seo": "Pope Leo XIV, 2026 in review: the year without an alibi",
+   "descrizione_seo": "Pope Leo XIV's 2026 in one editorial and in numbers: war, artificial intelligence, migrants, abuse, journeys, new bishops. By Riccardo Benotti.",
    "sommario": "Leo XIV's 2026 begins with Caracas and ends with Havana. In between is a Pope who takes away the excuses of those who use God to wage war, of those who hide behind an algorithm, of a Church that closed its door to victims. And who leaves open a question about his own words.",
-   "parole_chiave": "Pope 2026 year in review, year-end editorial, Magnifica Humanitas, artificial intelligence, war, migrants, Lampedusa, abuse, Vatican diplomacy, Cuba, Venezuela, Iran, Ukraine",
+   "parole_chiave": "Pope Leo XIV 2026, 2026 year in review, Pope Leo XIV in numbers, papal journeys 2026, year-end editorial, Magnifica Humanitas, artificial intelligence, war, migrants, Lampedusa, abuse, Vatican diplomacy, Cuba, Venezuela, Iran, Ukraine",
    "didascalia": "Leo XIV in prayer before the graves of migrants in the cemetery of Lampedusa, 4 July 2026",
    "nota": "Papal quotations follow the official English texts of the Holy See. The words of 7 April are in our translation, those of 23 April follow Vatican News.",
    "paragrafi": [
@@ -806,8 +836,8 @@
     "titolo": "2026 counted day by day",
     "intro": "The editorial reads the year in the Pope’s words. Here the year is counted, using the author’s daily archive of the pontificate: 364 days, from 1 January to 30 December, and the 584 texts published in Italian by the Holy See.",
     "numeri": {
-     "titolo": "2026 in figures",
-     "sotto": "Leo XIV’s journeys, appointments, audiences and texts, counted from the official acts up to 30 December.",
+     "titolo": "Leo XIV’s 2026 in figures",
+     "sotto": "Journeys, appointments, audiences and texts, counted from the official acts up to 30 December.",
      "celle": [
       [
        "5",
@@ -1035,10 +1065,10 @@
   },
   "es": {
    "titolo": "2026, el año sin coartada",
-   "seo": "Papa León XIV en 2026: el año sin coartada | Riccardo Benotti",
-   "descrizione_seo": "Balance del 2026 del papa León XIV: de Caracas a La Habana, la guerra, la inteligencia artificial, los migrantes, los abusos. El editorial de Riccardo Benotti.",
+   "seo": "Papa León XIV, balance de 2026: el año sin coartada",
+   "descrizione_seo": "El 2026 del papa León XIV en un editorial y en cifras: guerra, inteligencia artificial, migrantes, abusos, viajes y nombramientos. De Riccardo Benotti.",
    "sommario": "El 2026 de León XIV empieza con Caracas y termina con La Habana. En medio hay un Papa que quita las excusas a quien usa a Dios para hacer la guerra, a quien se esconde detrás de un algoritmo, a una Iglesia que cerró la puerta a las víctimas. Y que deja abierta una pregunta sobre sus propias palabras.",
-   "parole_chiave": "balance 2026 Papa, editorial de fin de año, Magnifica humanitas, inteligencia artificial, guerra, migrantes, Lampedusa, abusos, diplomacia vaticana, Cuba, Venezuela, Irán, Ucrania",
+   "parole_chiave": "Papa León XIV 2026, balance de 2026 del Papa, cifras de 2026, viajes del Papa en 2026, editorial de fin de año, Magnifica humanitas, inteligencia artificial, guerra, migrantes, Lampedusa, abusos, diplomacia vaticana, Cuba, Venezuela, Irán, Ucrania",
    "didascalia": "León XIV en oración ante las tumbas de los migrantes, en el cementerio de Lampedusa, el 4 de julio de 2026",
    "nota": "Las citas del Papa siguen los textos oficiales en español de la Santa Sede cuando existen. Las del 7 de abril y del 10 de diciembre están traducidas aquí.",
    "paragrafi": [
@@ -1267,8 +1297,8 @@
     "titolo": "El 2026 contado día a día",
     "intro": "El editorial lee el año en las palabras del Papa. Aquí el año está contado con el archivo diario del pontificado: 364 jornadas, del 1 de enero al 30 de diciembre, y los 584 textos publicados en italiano por la Santa Sede.",
     "numeri": {
-     "titolo": "El 2026 en cifras",
-     "sotto": "Viajes, nombramientos, audiencias y textos de León XIV, contados en los actos oficiales hasta el 30 de diciembre.",
+     "titolo": "El 2026 de León XIV en cifras",
+     "sotto": "Viajes, nombramientos, audiencias y textos, contados en los actos oficiales hasta el 30 de diciembre.",
      "celle": [
       [
        "5",

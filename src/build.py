@@ -743,6 +743,7 @@ def main():
     k = (ROOT / 'data' / 'indexnow.key').read_text().strip()
     write(f'/{k}.txt', k)
     lingue_firma()
+    rimandi_anno()
     print(f'OK: {len(puntate)} puntate, {len(urls)} pagine in sitemap')
 
 
