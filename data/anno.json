@@ -2,7 +2,7 @@
  {
   "anno": "2026",
   "pubblicato": "2026-12-31T11:22:00+01:00",
-  "modificato": "2026-12-31T13:51:00+01:00",
+  "modificato": "2027-01-01T09:42:00+01:00",
   "in_apertura": true,
   "hero": "anno-2026",
   "credito": "Vatican Media",
@@ -439,7 +439,7 @@
        "#7D8C99"
       ]
      ],
-     "nota": "I viaggi: Monaco, quattro Paesi africani, Spagna, Francia, tre Paesi latinoamericani. Messaggi e lettere comprendono i videomessaggi. A questi testi si aggiunge l’enciclica Magnifica humanitas. Le udienze sono le voci dell’elenco \"Le Udienze\" del Bollettino. Tra i vescovi nominati non ci sono i nunzi che cambiano sede."
+     "nota": "I viaggi: Monaco, quattro Paesi africani, Spagna, Francia, tre Paesi latinoamericani. Messaggi e lettere comprendono i videomessaggi. La somma dei quattro generi, 592, è diversa dai 584 testi in italiano perché comprende anche quelli usciti solo sul Bollettino o in un’altra lingua, mentre lascia fuori l’enciclica Magnifica humanitas, le lettere apostoliche e alcune preghiere. Le udienze sono le voci dell’elenco \"Le Udienze\" del Bollettino. Tra i vescovi nominati non ci sono i nunzi che cambiano sede."
     },
     "nomi": {
      "titolo": "Una sola volta l’atto e il soggetto stanno insieme",
@@ -594,7 +594,7 @@
        "Nessuno di questi testi"
       ]
      ],
-     "oggi": "giornata in corso",
+     "oggi": "non ancora contato",
      "aria": "Calendario del 2026",
      "niente": "nessuna puntata",
      "nota": "I 255 giorni con almeno un testo comprendono 34 delle 35 giornate in viaggio e il 14 ottobre, quando in piazza San Pietro il cardinale Tagle legge l’omelia del Papa ricoverato."
@@ -900,7 +900,7 @@
        "#7D8C99"
       ]
      ],
-     "nota": "The journeys: Monaco, four African countries, Spain, France, three Latin American countries. Messages and letters include video messages. The encyclical Magnifica Humanitas comes on top of these. Audiences are the entries in the Bulletin’s “Audiences” list. Nuncios who move to another post are not among the bishops appointed."
+     "nota": "The journeys: Monaco, four African countries, Spain, France, three Latin American countries. Messages and letters include video messages. The four genres add up to 592, not to the 584 texts in Italian, because they also include texts published only in the Bulletin or in another language, while leaving out the encyclical Magnifica Humanitas, the apostolic letters and some prayers. Audiences are the entries in the Bulletin’s “Audiences” list. Nuncios who move to another post are not among the bishops appointed."
     },
     "nomi": {
      "titolo": "Only once do the act and the subject stand together",
@@ -1055,7 +1055,7 @@
        "None of these texts"
       ]
      ],
-     "oggi": "day in progress",
+     "oggi": "not yet counted",
      "aria": "Calendar of 2026",
      "niente": "no instalment",
      "nota": "The 255 days with at least one text include 34 of the 35 days spent travelling and 14 October, when in St Peter’s Square Cardinal Tagle read out the homily of the Pope, who was in hospital."
@@ -1361,7 +1361,7 @@
        "#7D8C99"
       ]
      ],
-     "nota": "Los viajes: Mónaco, cuatro países africanos, España, Francia, tres países latinoamericanos. Los mensajes y cartas incluyen los videomensajes. A estos textos se suma la encíclica Magnifica humanitas. Las audiencias son las entradas de la lista «Le Udienze» del Boletín. Entre los obispos nombrados no figuran los nuncios que cambian de sede."
+     "nota": "Los viajes: Mónaco, cuatro países africanos, España, Francia, tres países latinoamericanos. Los mensajes y cartas incluyen los videomensajes. La suma de los cuatro géneros, 592, es distinta de los 584 textos en italiano porque incluye también los publicados solo en el Boletín o en otro idioma, mientras que deja fuera la encíclica Magnifica humanitas, las cartas apostólicas y algunas oraciones. Las audiencias son las entradas de la lista «Le Udienze» del Boletín. Entre los obispos nombrados no figuran los nuncios que cambian de sede."
     },
     "nomi": {
      "titolo": "Una sola vez el acto y el sujeto están juntos",
@@ -1516,7 +1516,7 @@
        "Ninguno de estos textos"
       ]
      ],
-     "oggi": "jornada en curso",
+     "oggi": "aún sin contar",
      "aria": "Calendario de 2026",
      "niente": "sin entrega",
      "nota": "Los 255 días con al menos un texto incluyen 34 de las 35 jornadas de viaje y el 14 de octubre, cuando en la plaza de San Pedro el cardenal Tagle lee la homilía del Papa ingresado."
