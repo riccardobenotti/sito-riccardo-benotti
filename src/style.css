@@ -573,6 +573,17 @@ p.big { font-family: var(--display); font-weight: 600; font-size: clamp(1.4rem, 
 .voci.primo-piano h4 a, .voci.primo-piano h3 a, .voci.griglia h4 a, .voci.righe h4 a { color: inherit; text-decoration: none; }
 .voci h4 a:hover, .voci h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
 .voci.primo-piano p { font-size: 1.02rem; line-height: 1.6; max-width: 62ch; }
+.voci.primo-piano.tre { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.voci.primo-piano.tre .voce { padding-right: clamp(1rem, 2vw, 1.75rem); }
+.voci.primo-piano.tre .voce + .voce { padding-left: clamp(1rem, 2vw, 1.75rem); padding-right: clamp(1rem, 2vw, 1.75rem); }
+.voci.primo-piano.tre .voce:last-child { padding-right: 0; }
+.voci.primo-piano.tre h4 { font-size: clamp(1.35rem, 1.9vw, 1.6rem); }
+.voci.primo-piano.tre p { font-size: 0.98rem; line-height: 1.55; }
+@media (max-width: 960px) {
+  .voci.primo-piano.tre { grid-template-columns: minmax(0, 1fr); }
+  .voci.primo-piano.tre .voce, .voci.primo-piano.tre .voce + .voce { padding: 0 0 1.3rem; border-left: 0; }
+  .voci.primo-piano.tre .voce + .voce { border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+}
 .voci.primo-piano.uno { grid-template-columns: minmax(0, 1fr); }
 .voci.primo-piano.uno .voce { padding-right: 0; }
 .voci.primo-piano.uno h3 { max-width: 30ch; }
