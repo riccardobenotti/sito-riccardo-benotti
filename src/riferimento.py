@@ -652,8 +652,8 @@ def collegio(puntate=None, lang='it'):
   </main>
 </div>
 '''
-        title = f'Quanti sono i cardinali oggi: {len(el)} elettori e {len(ne)} non elettori'
-        desc = taglia(f'Il Collegio cardinalizio al {oggi_s}: {len(vivi)} cardinali, {len(el)} elettori. Chi compie 80 anni, il concistoro del 22 febbraio 2027, l’elenco completo.', 158)
+        title = f'Quanti sono i cardinali oggi: {len(vivi)}, di cui {len(el)} elettori. In Italia {it_tot}'
+        desc = taglia(f'Al {oggi_s} i cardinali sono {len(vivi)}, gli elettori {len(el)}. In Italia {it_tot} cardinali, di cui {it_el} elettori. L’elenco completo e il concistoro del 22 febbraio.', 158)
     graph = [{"@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": title, "inLanguage": lang, "dateModified": oggi.isoformat(),
               "isPartOf": {"@id": SITE + ("/en/filo/" if en else "/filo/")}, "author": {"@id": SITE + "/#riccardo-benotti"},
               "about": {"@type": "Organization", "name": "College of Cardinals" if en else "Collegio cardinalizio"},
