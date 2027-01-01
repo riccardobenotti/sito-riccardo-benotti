@@ -180,7 +180,7 @@ def filo_en(puntate_it, EN):
         body = f'''<div class="wrap">
   <main id="contenuto" class="pagina larga">
     {bric}
-    <span class="label gold">{SERIE_EN} · {len(lista)} instalments</span>
+    <span class="label gold">{SERIE_EN} · {len(lista)} {"instalment" if len(lista) == 1 else "instalments"}</span>
     <h1>The Thread of the Day, <em>{nome}</em></h1>
     {SEGNO}
     <p class="intro">The {nome} instalments of Riccardo Benotti’s daily column on Pope Leo XIV, in English. <a href="{path_it}" hreflang="it" lang="it">The Italian originals</a>.{_riga_mese_t('en', k)}</p>
@@ -195,7 +195,7 @@ def filo_en(puntate_it, EN):
                   "hasPart": [{"@type": "NewsArticle", "headline": p['titolo_txt'][:110], "url": SITE + p['url'], "datePublished": p['pubblicato']} for p in lista]},
                  bld]
         _pagina_en(f'Pope Leo XIV, {nome}: instalments of “{SERIE_EN}” | Riccardo Benotti',
-                   taglia(f'The {len(lista)} instalments of {nome} of “{SERIE_EN}”, Riccardo Benotti’s daily column on the pontificate of Leo XIV: '
+                   taglia(f'{"The first instalment" if len(lista) == 1 else f"The {len(lista)} instalments"} of {nome} of “{SERIE_EN}”, Riccardo Benotti’s daily column on the pontificate of Leo XIV: '
                           + '; '.join(p['titolo_txt'] for p in lista[:3]), 158), path, body, graph,
                    alt=[('it', path_it), ('en', path), ('x-default', path_it)], switch=path_it)
         urls.append((path, max([lista[0]['data']] + [q['aggiornato'] for q in lista if q.get('aggiornato')])))

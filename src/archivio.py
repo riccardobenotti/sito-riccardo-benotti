@@ -222,7 +222,7 @@ def archivio(puntate):
         body = f'''<div class="wrap">
   <main id="contenuto" class="pagina larga">
     {bric}
-    <span class="label gold">{SERIE} · {len(lista)} puntate</span>
+    <span class="label gold">{SERIE} · {len(lista)} {"puntata" if len(lista) == 1 else "puntate"}</span>
     <h1>Il filo del giorno, <em>{nome}</em></h1>
     {SEGNO}
     <p class="intro">Le puntate di {nome} della rubrica quotidiana di Riccardo Benotti su papa Leone XIV.</p>{_riga_mese(k)}
@@ -238,7 +238,7 @@ def archivio(puntate):
                   "hasPart": [{"@type": "NewsArticle", "headline": p['titolo_txt'][:110], "url": SITE + p['url'], "datePublished": p['pubblicato']} for p in lista]},
                  bld]
         _pagina(f'Papa Leone XIV, {nome}: le puntate de «{SERIE}» | Riccardo Benotti',
-                taglia(f'Le {len(lista)} puntate di {nome} di «{SERIE}», la rubrica quotidiana di Riccardo Benotti sul pontificato di Leone XIV: '
+                taglia(f'{"La prima puntata" if len(lista) == 1 else f"Le {len(lista)} puntate"} di {nome} di «{SERIE}», la rubrica quotidiana di Riccardo Benotti sul pontificato di Leone XIV: '
                        + '; '.join(p['titolo_txt'] for p in lista[:3]), 158), path, body, graph)
         urls.append((path, max([lista[0]['data']] + [q['aggiornato'] for q in lista if q.get('aggiornato')])))
 
