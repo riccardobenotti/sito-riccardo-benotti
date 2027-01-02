@@ -500,7 +500,7 @@ h2.big { font-weight: 600; font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
 .label { letter-spacing: 0.12em; }
 .label.gold { color: var(--link); }
 .prof-cred { margin: 1.6rem 0 0; color: var(--link); }
-#profilo .facts, #profile .facts { margin-top: 0.8rem; border-top: 1px solid var(--ink); }
+#profilo .facts, #profile .facts, #perfil .facts { margin-top: 0.8rem; border-top: 1px solid var(--ink); }
 .facts dd { font-family: var(--body); font-size: 1rem; }
 .tema { border-top: 1px solid var(--rule); }
 .arrivo { background: var(--paper-alt); border-color: var(--rule); border-radius: 0; }
@@ -1336,3 +1336,11 @@ details.altri > .scheda { margin-top: 0; padding-bottom: 1.1rem; }
 .conc-foto img { display: block; width: 100%; height: auto; border-radius: 3px; }
 .conc-foto figcaption { margin-top: 0.35rem; font-size: 0.72rem; line-height: 1.35; color: var(--ink-soft); }
 @media (min-width: 761px) { .concistoro:has(.conc-foto) { padding-left: 21.5rem; } .conc-foto { float: left; width: 20rem; margin: 0.35rem 0 0.6rem -21.5rem; } }
+/* Home da computer: Profilo su due colonne, biografia, contatti e tesi a tutta larghezza */
+@media (min-width: 900px) {
+  :is(#profilo, #profile, #perfil) p.big { max-width: none; }
+  :is(#profilo, #profile, #perfil) .prose { columns: 2; column-gap: 3.5rem; }
+  :is(#profilo, #profile, #perfil) .prose p { max-width: none; break-inside: avoid; text-wrap: pretty; }
+  :is(#contatti, #contact, #contacto) .prose p,
+  :is(#ricerca, #research, #investigacion) h3.titoletto + p { max-width: none; text-wrap: pretty; }
+}
