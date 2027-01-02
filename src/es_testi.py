@@ -169,6 +169,7 @@ ES = [
 '<p><i>Educating for Algorithmic Discernment: Responsibility, Relationship, and Professional Judgment in Catholic Journalism.</i> Adoptar la IA en el periodismo es ante todo una cuestión de formación profesional. El artículo propone el discernimiento algorítmico y lo pone a prueba con 19 entrevistas, entre ellas a los responsables de Avvenire, Tv2000, SIR y Vatican News.</p>',
 '<p><i>Artificial Intelligence and Journalism. Beyond Automation: Ethical Criteria and Alternative Integration Models.</i> La variable decisiva en la adopción de la IA en las redacciones es el gobierno editorial, no la tecnología. El artículo propone cinco variables y tres modelos de integración: instrumental, gobernado y basado en la ética.</p>',
 '<p>Problemi dell’informazione, n.º 3, diciembre de 2026, pp. 351–365. DOI 10.1445/122524</p>',
+'alt="Portada de IUSVEducation, n.º 30, noviembre de 2026"',
 '<p>IUSVEducation, n.º 30, noviembre de 2026, pp. 36–49. ISSN 2283-642X</p>',
 '<summary>Otros <!--n--> trabajos</summary>',
 '<p>Aceptado, pendiente de publicación.</p>',

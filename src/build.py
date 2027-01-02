@@ -659,7 +659,7 @@ def main():
     <h2 id="immagini">Crediti delle immagini</h2>
     <p>Il ritratto di Riccardo Benotti pubblicato su questo sito è di sua proprietà. Per utilizzarlo, ad esempio nei materiali di presentazione di un incontro, scrivere a <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>.</p>
     <p>Le fotografie delle puntate di «Leone, il filo del giorno» sono di Vatican Media, salvo diversa indicazione nella didascalia, e sono pubblicate a corredo dell’informazione con il credito dell’autore. I diritti restano ai titolari: per riutilizzarle occorre rivolgersi a Vatican Media.</p>
-    <p>Le copertine dei libri sono riprodotte per illustrare i volumi e appartengono ai rispettivi editori.</p>
+    <p>Le copertine dei libri e delle riviste sono riprodotte per illustrare le pubblicazioni e appartengono ai rispettivi editori.</p>
     <p lang="en">Image credits: the portrait belongs to Riccardo Benotti (contact info@riccardobenotti.it for use). Photos in “Leo, the Thread of the Day” (“Leone, il filo del giorno” in Italian) are by Vatican Media unless stated otherwise. Rights remain with the copyright holders.</p>
     <h2 id="privacy">Dati e privacy</h2>
     <p>Questo sito non usa cookie, non ha moduli da compilare e non chiede dati personali.</p>
@@ -673,7 +673,7 @@ def main():
     page = head('it', 'Crediti e privacy | Riccardo Benotti', 'Crediti delle immagini pubblicate su riccardobenotti.it (ritratto, fotografie del Filo del giorno, copertine) e informazioni su dati e privacy: nessun cookie.', '/crediti/')
     body = newsletter_privacy(body)
     write('/crediti/', page + nav('it', False, '/en/') + body + footer('it') + '</body>\n</html>\n')
-    urls.append(('/crediti/', '2026-12-28'))  # data dell'ultima modifica vera del testo: aggiornarla quando cambia
+    urls.append(('/crediti/', '2027-01-02'))  # data dell'ultima modifica vera del testo: aggiornarla quando cambia
 
     # 404
     body = '''<div class="wrap"><main id="contenuto" class="pagina"><span class="label gold">Errore 404</span>

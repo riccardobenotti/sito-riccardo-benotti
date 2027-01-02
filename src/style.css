@@ -1344,3 +1344,10 @@ details.altri > .scheda { margin-top: 0; padding-bottom: 1.1rem; }
   :is(#contatti, #contact, #contacto) .prose p,
   :is(#ricerca, #research, #investigacion) h3.titoletto + p { max-width: none; text-wrap: pretty; }
 }
+/* Ricerca: copertina della rivista accanto al primo articolo */
+.voci.primo-piano.uno .voce:has(.pp-cop) { display: flow-root; }
+.voci.primo-piano.uno .voce:has(.pp-cop) :is(h3, p) { max-width: none; }
+.pp-cop { float: right; width: 11.6rem; margin: 0.35rem 9px 10px clamp(2rem, 5vw, 4.5rem); }
+.pp-cop img { display: block; width: 100%; height: auto; box-shadow: 8px 9px 0 var(--cover-ombra); }
+@media (min-width: 900px) { .voci.primo-piano.uno .voce:has(.pp-cop) h3 { font-size: 2.3rem; margin: 0.6rem 0 0.9rem; } }
+@media (max-width: 760px) { .pp-cop { width: 5.9rem; margin: 0.3rem 6px 0.8rem 1.1rem; } .pp-cop img { box-shadow: 5px 6px 0 var(--cover-ombra); } }
