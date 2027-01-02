@@ -136,6 +136,25 @@
     }).observe(esito, { attributes: true, attributeFilter: ['hidden'] });
   });
 
+  // Crediti e privacy: chi non vuole essere contato da Umami lo decide qui. Umami legge da sé questa chiave.
+  const escluso = document.querySelector('[data-non-contare]');
+  if (escluso) try {
+    const CHIAVE = 'umami.disabled', bottone = escluso.querySelector('button'), stato = escluso.querySelector('[role=status]');
+    const mostra = () => {
+      const fuori = !!localStorage.getItem(CHIAVE);
+      bottone.textContent = fuori ? 'Torna a contare le mie visite' : 'Non contare le mie visite';
+      stato.textContent = fuori ? 'Le visite da questo browser non vengono contate.' : '';
+    };
+    bottone.addEventListener('click', () => {
+      if (localStorage.getItem(CHIAVE)) localStorage.removeItem(CHIAVE); else localStorage.setItem(CHIAVE, '1');
+      mostra();
+    });
+    mostra();
+    escluso.hidden = false;
+  } catch {
+    // Senza memoria del browser il pulsante resta nascosto.
+  }
+
   // Un solo segnale di ascolto per pagina, uguale per tutte le puntate del podcast.
   let ascolto = false;
   document.querySelectorAll('audio[data-podcast]').forEach(x => x.addEventListener('playing', () => {

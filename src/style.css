@@ -1351,3 +1351,6 @@ details.altri > .scheda { margin-top: 0; padding-bottom: 1.1rem; }
 .pp-cop img { display: block; width: 100%; height: auto; box-shadow: 8px 9px 0 var(--cover-ombra); }
 @media (min-width: 900px) { .voci.primo-piano.uno .voce:has(.pp-cop) h3 { font-size: 2.3rem; margin: 0.6rem 0 0.9rem; } }
 @media (max-width: 760px) { .pp-cop { width: 5.9rem; margin: 0.3rem 6px 0.8rem 1.1rem; } .pp-cop img { box-shadow: 5px 6px 0 var(--cover-ombra); } }
+/* Crediti e privacy: escludersi dal conteggio delle visite */
+.non-contare button { color: var(--link); background: none; border: 0; padding: 0; font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 0.22em; }
+.non-contare span { display: block; margin-top: 0.3rem; color: var(--ink-soft); font-size: 0.95rem; }

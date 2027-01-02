@@ -124,6 +124,7 @@ if con_modulo or any(u in pagine for u in conferme):
         elif u in conferme and (lette[u].script or not lette[u].noindex or 'umami' in lette[u].regola): err['pagina di conferma con statistiche o indicizzabile'].append((u, lette[u].script))
 for u, p in lette.items():  # le statistiche ci sono ovunque tranne che nelle pagine di conferma
     if u not in conferme and not any(x.startswith('/statistiche.js?v=') for x in p.script): err['manca lo script delle statistiche'].append(u)
+    if u not in conferme and not any(x.startswith('/conta-visite.js?v=') for x in p.script): err['manca il contatore delle visite'].append(u)
 for u, p in lette.items():  # il servizio si raggiunge solo dalle pagine che servono, e con il suo indirizzo esatto
     if (NL['servizio'] in p.regola) != (u in con_modulo or u in conferme): err['servizio della newsletter nella regola di sicurezza'].append(u)
     if 'workers.dev' in testi[u].replace(NL['servizio'], ''): err['indirizzo del servizio sbagliato'].append(u)

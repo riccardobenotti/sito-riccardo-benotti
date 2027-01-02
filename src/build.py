@@ -251,6 +251,7 @@ def home_mese():
 
 CSS_VER = None
 STAT_VER = None
+CONTA_VER = None
 
 
 ROBOTS = '<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">'
@@ -303,7 +304,7 @@ def head(lang, title, desc, path, alt=None, og_type='website', jsonld=None, extr
 <link rel="stylesheet" href="/style.css?v={CSS_VER}">
 <link rel="alternate" type="application/rss+xml" title="Leone, il filo del giorno" href="{SITE}/filo/feed.xml">
 {ld}{extra}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "5dbe16ea38a5458b937287b9e55afe86"}}'></script>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="0d3330b8-92c9-42f3-9a3a-1fcf07b22b20" data-domains="riccardobenotti.it" data-exclude-hash="true" data-performance="true" data-errors="true"></script>
+<script defer src="/conta-visite.js?v={CONTA_VER}" data-host-url="https://gateway.umami.is" data-website-id="0d3330b8-92c9-42f3-9a3a-1fcf07b22b20" data-domains="riccardobenotti.it" data-exclude-hash="true" data-performance="true" data-errors="true"></script>
 <script defer src="/statistiche.js?v={STAT_VER}"></script>
 </head>
 <body>
@@ -542,7 +543,7 @@ def csp(content):
     inline = re.findall(r'<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>(.*?)</script>', content, flags=re.S)
     impronte = ' '.join(sorted({"'sha256-" + base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in inline}))
     modulo, conferma = 'class="nl-form"' in content, 'class="nl-conferma"' in content  # newsletter: il servizio si raggiunge solo da queste pagine
-    stat_s, stat_c = ('', '') if conferma else (' https://static.cloudflareinsights.com https://cloud.umami.is', ' https://cloudflareinsights.com https://gateway.umami.is')
+    stat_s, stat_c = ('', '') if conferma else (' https://static.cloudflareinsights.com', ' https://cloudflareinsights.com https://gateway.umami.is')
     regola = (f"default-src 'self'; script-src 'self'{stat_s} " + impronte + "; "
               "style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; "
               f"connect-src 'self'{stat_c}{' ' + NL_SRV if modulo or conferma else ''}; manifest-src 'self'; "
@@ -561,7 +562,7 @@ def write(path, content):
 
 
 def main():
-    global CSS_VER, STAT_VER
+    global CSS_VER, STAT_VER, CONTA_VER
     css = (SRC / 'style.css').read_text()
     # il foglio pubblicato è compattato (senza commenti e spazi superflui); quello in src resta leggibile
     mini = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
@@ -573,6 +574,9 @@ def main():
     stat = (SRC / 'statistiche.js').read_text()
     (PUB / 'statistiche.js').write_text(stat)
     STAT_VER = hashlib.md5(stat.encode()).hexdigest()[:8]
+    conta = (SRC / 'conta-visite.js').read_text()
+    (PUB / 'conta-visite.js').write_text(conta)
+    CONTA_VER = hashlib.md5(conta.encode()).hexdigest()[:8]
 
     puntate = [puntata(p) for p in sorted(json.loads((ROOT / 'data' / 'filo.json').read_text()),
                                           key=lambda x: (x['data'], x.get('slug', '')), reverse=True)]
@@ -666,9 +670,11 @@ def main():
     <p>Le statistiche di visita sono aggregate e anonime. Le raccolgono Cloudflare Web Analytics e Umami (nella versione cloud con dati conservati nell’Unione europea): nessuno dei due salva cookie o altri dati nel browser, né identifica i singoli visitatori attraverso l’indirizzo IP o le caratteristiche del dispositivo.</p>
     <p>Per ogni puntata del podcast, Umami conta gli avvii del lettore, gli ascolti di almeno 30 e 60 secondi, le quote di audio riprodotto (50%, 75%, 90% e 100%) e i clic verso Spotify. I conteggi distinguono la pagina iniziale, l’elenco e la pagina della puntata. I clic verso Spotify non indicano se l’ascolto è proseguito sulla piattaforma.</p>
     <p>Umami conta anche le pagine tenute aperte almeno 20 secondi e lette fino a metà o fino in fondo, i clic verso altri siti, quelli sui libri, sui video, sugli indirizzi email e sui pulsanti di condivisione, e l’uso del modulo della newsletter. L’indirizzo email che scrivi non entra nelle statistiche. Per distinguere i lettori dai programmi automatici lo script verifica che ci sia stato un gesto, come uno scorrimento o un tocco, ma non lo registra. Umami riceve infine i tempi di caricamento delle pagine e la descrizione degli eventuali errori tecnici.</p>
+    <p id="conteggio">Lo script di Umami è servito da questo sito, quindi il conteggio anonimo funziona anche quando un’estensione del browser blocca i servizi di statistica esterni. Se non vuoi che Umami conti le tue visite da questo browser, puoi escluderti qui. La scelta è l’unico dato che resta salvato nel browser, e solo se premi il pulsante.</p>
+    <p class="non-contare" data-non-contare hidden><button type="button">Non contare le mie visite</button> <span role="status"></span></p>
     <p>Il sito è ospitato su GitHub Pages: GitHub registra l’indirizzo IP di chi visita le pagine, per ragioni di sicurezza. Nella pagina iniziale e negli editoriali del filo del mese le anteprime dei video sono caricate dai server di YouTube, che ricevono così l’indirizzo IP del visitatore. I video partono solo con un clic.</p>
     <p>Per qualsiasi domanda: <a href="mailto:info@riccardobenotti.it">info@riccardobenotti.it</a>.</p>
-    <p lang="en">Privacy: this site uses no cookies, has no forms and asks for no personal data. Visit statistics are aggregate and anonymous (Cloudflare Web Analytics and Umami, with data kept in the European Union: neither stores anything in the browser). For each podcast episode, Umami counts playback starts, 30 and 60 seconds of playback, the share played (50%, 75%, 90% and 100%) and clicks to Spotify by page type. The site cannot tell whether a click led to playback on Spotify. Umami also counts pages kept open for at least 20 seconds and read halfway or to the end, clicks to other websites and on books, videos, email addresses and sharing buttons, and use of the newsletter form. The email address you enter is never part of the statistics. To tell readers from automated programs, the script checks that a gesture such as a scroll or a tap has taken place, without recording it. Umami also receives page loading times and a description of any technical errors. The site is hosted on GitHub Pages, which logs visitors’ IP addresses for security purposes. Video thumbnails on the home page and in the monthly editorials are loaded from YouTube.</p></main></div>
+    <p lang="en">Privacy: this site uses no cookies, has no forms and asks for no personal data. Visit statistics are aggregate and anonymous (Cloudflare Web Analytics and Umami, with data kept in the European Union: neither stores anything in the browser). For each podcast episode, Umami counts playback starts, 30 and 60 seconds of playback, the share played (50%, 75%, 90% and 100%) and clicks to Spotify by page type. The site cannot tell whether a click led to playback on Spotify. Umami also counts pages kept open for at least 20 seconds and read halfway or to the end, clicks to other websites and on books, videos, email addresses and sharing buttons, and use of the newsletter form. The email address you enter is never part of the statistics. To tell readers from automated programs, the script checks that a gesture such as a scroll or a tap has taken place, without recording it. Umami also receives page loading times and a description of any technical errors. The Umami script is served from this website, so the anonymous count also works when a browser extension blocks external analytics services. You can opt out of Umami’s count with the button above (“Non contare le mie visite”): your choice is the only thing saved in your browser. The site is hosted on GitHub Pages, which logs visitors’ IP addresses for security purposes. Video thumbnails on the home page and in the monthly editorials are loaded from YouTube.</p></main></div>
 '''
     page = head('it', 'Crediti e privacy | Riccardo Benotti', 'Crediti delle immagini pubblicate su riccardobenotti.it (ritratto, fotografie del Filo del giorno, copertine) e informazioni su dati e privacy: nessun cookie.', '/crediti/')
     body = newsletter_privacy(body)
